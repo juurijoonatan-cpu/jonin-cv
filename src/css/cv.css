@@ -1,0 +1,118 @@
+/* The CV: one sheet of type. Three edges carry everything: the section, the years, the text. No lines, no boxes. */
+.cv{
+  --fig:clamp(29px,2.7vw,40px);--gap:clamp(84px,9vw,148px);--bar:54px;
+  position:relative;background:var(--paper);color:var(--ink);
+  padding:clamp(34px,5vw,56px) max(var(--gut),env(safe-area-inset-right,0px)) calc(var(--bar) + 88px + env(safe-area-inset-bottom,0px)) max(var(--gut),env(safe-area-inset-left,0px));
+}
+.cv-doc{max-width:1360px;margin:0 auto}
+.cv h1,.cv h2,.cv h3{text-wrap:balance}
+.cv h1:focus{outline:0}
+.cv h1 span span,.cv h3 span{display:block}
+.cv-soft{color:var(--slate)}
+.cv-fig{font-weight:320;font-size:var(--fig);line-height:1.06;letter-spacing:-.04em;text-wrap:balance}
+.cv-doc p,.cv-doc li{overflow-wrap:break-word}
+
+/* Masthead */
+.cv-name{display:block;font-weight:450;font-size:var(--t-item);line-height:1.2;letter-spacing:-.025em}
+.cv-title{display:block;margin:.16em 0 0 -.055em;font-weight:300;font-size:clamp(54px,18.4vw,132px);line-height:.88;letter-spacing:-.06em}
+.cv-id{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px 20px;margin-top:34px}
+.cv-face{width:clamp(76px,25vw,130px);height:auto;aspect-ratio:271/319;border-radius:20px;align-self:start}
+.cv-under{align-self:center}
+.cv-avail,.cv-contact{grid-column:1/-1}
+.cv-contact li{padding:5px 0}
+.cv-contact .link{display:inline-block;padding:2px 0}
+
+/* Sections */
+.cv-sec{margin-top:var(--gap)}
+.cv-sec h2{font-size:clamp(42px,11.6vw,64px);margin-left:-.04em}
+.cv-main{margin-top:28px}
+.cv-lead{font-weight:350;font-size:var(--t-lead);line-height:1.16;letter-spacing:-.032em;text-wrap:balance}
+.cv-body{margin-top:22px;max-width:36em}
+.cv-four{display:grid;gap:46px}
+.cv-four h3 .cv-soft{font-size:var(--t-body);font-weight:400;letter-spacing:-.008em;line-height:1.5}
+.cv-four li>p{margin-top:12px;max-width:34em}
+.cv-lines{display:grid;gap:13px;font-weight:350;font-size:clamp(22px,2.1vw,31px);line-height:1.16;letter-spacing:-.03em}
+
+/* Years on the left, what happened on the right */
+.cv-key{font-variant-numeric:tabular-nums}
+.cv-text{max-width:38em}
+.cv-roles{display:grid;gap:68px}
+.cv-seats{gap:36px}
+.cv-roles h3{margin:3px 0 5px;font-weight:520;font-size:clamp(23px,1.85vw,27px);line-height:1.14}
+.cv-roles h3 span+span{margin-top:5px}
+.cv-roles .cv-key{color:var(--slate)}
+.cv-stat{margin-top:26px}
+.cv-stat .cv-fig+p{margin-top:12px}
+.cv-points{display:grid;gap:14px;margin-top:22px}
+.cv-stat+.cv-points{margin-top:14px}
+.cv-rows{display:grid;gap:22px}
+.cv-rows .cv-row{display:grid;grid-template-columns:70px minmax(0,1fr)}
+.cv-rows .cv-key{color:var(--slate)}
+.cv-what{font-weight:520}
+.cv-sub{margin:52px 0 22px;font-weight:350;font-size:clamp(25px,2.1vw,31px)}
+.cv-tools .cv-rows .cv-row{grid-template-columns:1fr}
+.cv-tools .cv-rows .cv-key{color:inherit;font-weight:520}
+.cv-langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:26px 20px;margin-top:46px}
+.cv-langs span{display:block}
+
+/* The bar: at the thumb on a phone, on top on a laptop. The text goes into mist under it. */
+.cv-bar{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;
+  padding:0 max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));pointer-events:none}
+.cv-bar::before{content:"";position:absolute;z-index:-1;inset:-44px 0 0;background:linear-gradient(to top,var(--paper) 52%,rgba(245,246,245,.86) 68%,rgba(245,246,245,0))}
+.cv-bar>*{pointer-events:auto;flex:none}
+.cv-act{display:grid;place-items:center;width:var(--bar);height:var(--bar);border-radius:50%;background:var(--white);transition:transform .5s var(--out)}
+.cv-act:active{transform:scale(.94)}
+.cv-act svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cv-act-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cv-bar .go{margin-left:auto}
+.cv-say,.cv-link{position:absolute;bottom:calc(100% + 10px);right:14px}
+.cv-bar>.cv-say{padding:9px 16px;border-radius:99px;background:var(--ink);color:var(--white);font-size:16px;line-height:1.4;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .5s var(--out);pointer-events:none}
+.cv-say:empty{visibility:hidden}
+.cv-bar>.cv-say.on{opacity:1;transform:none}
+.cv-link{left:14px;width:auto;padding:14px 18px;border:0;border-radius:20px;background:var(--white);font-size:16px;box-shadow:0 10px 40px rgba(16,24,29,.14);-webkit-user-select:text;user-select:text}
+
+@media(max-width:379px){
+  .cv-long{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .cv-id{gap:22px 16px}
+}
+
+@media(min-width:760px){
+  .cv{padding-top:128px;padding-bottom:140px}
+  .cv-title{margin-top:.1em;font-size:min(8.3vw,126px);line-height:1;white-space:nowrap}
+  .cv h1 .cv-title span{display:inline}
+  .cv-id{grid-template-columns:170px minmax(0,1.25fr) minmax(0,1fr);gap:30px 32px;margin-top:clamp(36px,4vw,60px)}
+  .cv-face{width:130px;border-radius:24px;grid-row:1/3}
+  .cv-under{grid-column:2/-1;align-self:start;font-weight:350;font-size:clamp(23px,2vw,29px);line-height:1.22;letter-spacing:-.028em}
+  .cv-avail{grid-column:2}
+  .cv-contact{grid-column:3}
+  .cv-contact li{padding:0}
+  .cv-four{grid-template-columns:1fr 1fr;gap:60px 48px}
+  .cv-roles .cv-row,.cv-rows .cv-row,.cv-tools .cv-rows .cv-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 32px}
+  .cv-rows .cv-row{align-items:baseline}
+  .cv-roles{gap:92px}.cv-seats{gap:40px}
+  .cv-roles h3{margin-top:0}
+  .cv-roles .cv-key{line-height:clamp(26px,2.1vw,31px)}
+  .cv-rows .cv-text{display:grid;grid-template-columns:1.1fr 1fr;gap:0 28px;max-width:none}
+  .cv-tools .cv-rows .cv-text{display:block;max-width:34em}
+  .cv-sub{margin-left:202px}
+  .cv-langs{margin-left:202px;grid-template-columns:repeat(4,auto);justify-content:space-between}
+
+  .cv-bar{bottom:auto;top:0;gap:28px;padding:18px var(--gut) 0}
+  .cv-bar::before{inset:0 0 -34px;background:linear-gradient(to bottom,var(--paper) 58%,rgba(245,246,245,.86) 74%,rgba(245,246,245,0))}
+  .cv-act{display:flex;align-items:center;gap:9px;width:auto;border-radius:99px;background:none}
+  .cv-act-t{position:static;width:auto;height:auto;clip-path:none;overflow:visible}
+  .cv-back{margin-right:auto;margin-left:-2px}
+  .cv-bar .go{margin-left:0}
+  .cv-say,.cv-link{bottom:auto;top:calc(100% + 6px);right:var(--gut)}
+  .cv-link{left:auto;width:min(520px,70vw)}
+}
+@media(min-width:760px) and (hover:hover){.cv-back svg{transition:transform .5s var(--out)}.cv-back:hover svg{transform:translateX(-4px)}}
+
+@media(min-width:1100px){
+  .cv-sec{display:grid;grid-template-columns:25.5% minmax(0,1fr);align-items:start}
+  .cv-sec h2{position:sticky;top:112px;font-size:clamp(34px,3.15vw,48px);line-height:1.02;padding-right:24px}
+  .cv-main{margin-top:.2em}
+  .cv-id{grid-template-columns:25.5% minmax(0,1.25fr) minmax(0,1fr);column-gap:0}
+  .cv-contact{padding-left:32px}
+  .cv-roles .cv-key{position:sticky;top:114px;align-self:start}
+}
