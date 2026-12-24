@@ -1,33 +1,39 @@
 # Handoff: start here
 
-Last changed 24 Dec 2026, 13.10 (Paris).
+Last changed 24 Dec 2026, 13.45 (Paris).
 
-**State:** the whole new site runs on the branch `redesign` and passes its checks in Chrome. The live site (`main`) is untouched. Two reviewers are going through it; their findings are fixed next.
+**State:** the new site is whole on the branch `redesign` and passes 26 tests in Chrome (16 for the lock, 10 for the site). A design review (12 findings) and a break test (15 faults) are done and mended. The live site (`main`) is untouched. Nobody works on any file right now.
 
 **Next**
-1. Fix what the design jury and the breaker found (see `LOG.md`).
-2. Joonatan looks at it on his own phone. A private preview was given to him.
-3. Joni decides the open questions in `DECISIONS.md`.
-4. Go live: merge `redesign` into `main` when Joonatan says so, send Joni the new code. Old links and the old code stop working.
-5. Real photos from Joonatan or Joni (list below).
+1. Joonatan tries the private preview on his own iPhone: is the water smooth, does everything fit, is the map smooth?
+2. Mend what the real phone shows. Safari has never been tested: its engine could not be installed here.
+3. Joni reads it and decides the open questions in `DECISIONS.md`.
+4. Go live: merge `redesign` into `main` when Joonatan says so. The new code starts to work, the old code and old links stop. Send Joni the new code or a share link. Then send one real message and sign in once, to see that both mails arrive.
+5. Real photos (list below).
+
+**Known and left as it is**
+- For a few minutes at dusk no text colour reaches full contrast on the first screen (about 3:1).
+- Text at double size on a laptop: the intro runs into the role line on the first screen.
+- Joni's portrait is small because the only file is small.
+- What the lock does not protect: see the end of this file.
 
 | Part | Files | State |
 |---|---|---|
 | Base look, front page, start | `src/shell.html`, `base.css`, `profile.*`, `main.js` | done, looked at in Chrome at 320, 390, 1440 |
 | Living day | `day.js` | done, looked at at 10 moments in winter and summer |
 | Sea and lights | `sea.js` | done. Not tested: speed on a real phone |
-| Vault, lock, build, checks | `tools/vault.mjs`, `tools/check.mjs`, `vault.js`, `lock.*`, `build.mjs`, `tests/` | done, 16 tests pass |
+| Vault, lock, build, checks | `tools/vault.mjs`, `tools/check.mjs`, `vault.js`, `lock.*`, `build.mjs`, `tests/` | done |
 | Map | `map.*`, `land.js`, `tools/land.mjs` | done, 13 sizes checked |
 | CV | `cv.*` | done, prints on 3 pages |
 
-**Nobody has seen it on a real iPhone or in Safari yet.**
+**Not tested anywhere yet: Safari, a real phone, a screen reader, a real mail.**
 
 ## How to work
 
 ```
 npm run build      # src + v → index.html, a/ (needs no code). Always before a push
 npm run check      # nothing private in the commit, build is fresh
-npm test           # lock tests (Python Playwright, Chrome)
+npm test           # 26 tests (Python Playwright, Chrome)
 npm run unlock     # v/ → content/, needs the code in .pass or SITE_PASS
 npm run lock       # content/ → v/ after editing texts or photos
 npm run preview    # out/preview.html, everything open. Private, never commit
@@ -47,3 +53,12 @@ Real ones, originals and not screenshots. The file goes into `content/files/` as
 Free alternatives, seen only as pages, free under the Unsplash licence (check the page before use). An agent in the cloud workspace could not download them: Joonatan saves one and attaches it.
 - Rocks and trees in mist, Helsinki: https://unsplash.com/photos/misty-landscape-with-rocks-and-trees-by-water-VH41qQIf3e4
 - A lone sailing boat in fog: https://unsplash.com/photos/a-lone-sailboat-on-a-dark-foggy-body-of-water-MKdx9TPuqkA
+
+## What the lock protects, and what not
+
+Texts, photos and the PDF are AES-GCM files. Without the code nobody can read them from the site or from the new files here. But:
+
+- The old plain CV, photos and old code are in this repo's public history, and on `main` until the merge. Only a private repo or a rewritten history changes that.
+- One code for everybody: one person cannot be shut out. `node tools/vault.mjs new` makes a new code for all.
+- Anyone may download `v/` and guess. Always use a code made by `new`, never one that somebody thought up.
+- `docs/` is public and served on the site. Write nothing private here.

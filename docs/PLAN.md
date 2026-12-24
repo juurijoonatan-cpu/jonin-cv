@@ -32,7 +32,7 @@ src/shell.html      page skeleton
 src/css/*.css       base, lock, profile, map, cv
 src/js/*.js         sea, vault, lock, land, map, profile, day, cv, main (plain scripts, one global JJ)
 build.mjs           src + v → index.html, a/   (needs no code)
-tests/              Playwright checks
+tests/              lock.py and site.py, Playwright in Chrome
 ```
 
 ## Contracts (global `JJ`, every file `(function(){ … })()`)
