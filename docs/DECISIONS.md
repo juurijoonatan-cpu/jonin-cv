@@ -31,6 +31,7 @@
 | 24 Dec 2026 | A timeline ends today: the studies stand before the years on the map, never after 2025 | Joonatan, 16.59: it looks as if he studied now |
 | 24 Dec 2026 | One big sentence walks sideways and lights up, as in the Pinterest pin | Joonatan, 16.59 |
 | 24 Dec 2026 | The family photo hides behind words, it does not stand open on the page | Joonatan, 17.07 and 17.37 (the family agrees) |
+| 24 Dec 2026 | Capital planning stands in snow, so that the three cards differ | Joonatan, 18.04 |
 
 ## Open, for Joni or Joonatan
 

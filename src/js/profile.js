@@ -185,7 +185,7 @@
   }
 
   /* A priority. `art` names its picture, all three on the same misty morning: `shore` a real photo with mist going through it, `flight` a butterfly
-     whose reflection in the lake becomes an eagle, `coins` three stacks that grow until the first sun takes the tallest. Everything stands still
+     whose reflection in the lake becomes an eagle, `coins` three stacks in the snow that grow until the first sun takes the tallest. Everything stands still
      while the card is out of sight, and a tap holds it. */
   function card(it) {
     var pic = function (n, cls) { var i = JJ.img && JJ.img[n]; return i ? h('img' + (cls || ''), { loading: 'lazy', src: i.src, alt: '', decoding: 'async', draggable: 'false' }) : null; };
@@ -248,7 +248,17 @@
   function coins(pic) {
     var land = LAND.map(function (c) { var e = pic('coin'); e.style.left = c[0] + '%'; e.style.top = c[1] + '%'; return e; });
     var after = pic('coins-after'), warm = pic('coins-sun'), fall = h('div.fall', land), n = land.length;
-    return clock(h('div.table', pic('coins'), fall, after, warm), function (t) {
+    /* snow: a flake is [x, y, how near], and its way down is only a sum of the time, so nothing has to be remembered */
+    var sky = h('canvas.flakes', { width: 500, height: 700 }), g = sky.getContext('2d'), F = [], odd = 0; for (var i = 0; i < 74; i++) F.push([(i * .61803) % 1, (i * .7548) % 1, Math.pow((i * .5698) % 1, 2.2)]);
+    function snow(t) {
+      g.clearRect(0, 0, 500, 700); g.fillStyle = '#fff';
+      F.forEach(function (f, i) {
+        var z = f[2], y = (f[1] + t * (.030 + .075 * z)) % 1, x = (f[0] + .02 * Math.sin(t * (.5 + z * .5) + i) + t * (.006 + .016 * z)) % 1, r = .9 + 2.5 * z;
+        g.globalAlpha = (.80 - .38 * z) * Math.min(1, y * 9) * Math.max(0, Math.min(1, (.74 - y) * 6)); g.beginPath(); g.arc(x * 500, y * 700, r, 0, 7); g.fill();
+      });
+    }
+    return clock(h('div.table', pic('coins'), fall, after, warm, sky), function (t) {
+      if (!(odd++ % 2)) snow(t);
       var c = t % 16, end = 1.4 + n * .36 + .5, out = 1 - ease(c, 14.2, 15.8);
       land.forEach(function (e, i) {
         var u = (c - 1.4 - i * .36) / .46, y = u <= 0 ? 1 : u < 1 ? 1 - u * u : u < 1.4 ? .035 * Math.sin((u - 1) / .4 * 3.1416) : 0;

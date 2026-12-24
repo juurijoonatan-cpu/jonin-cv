@@ -15,7 +15,7 @@
     var words = say.split(' '), names = (opt && opt.pics || []).filter(function(n){ return JJ.img && JJ.img[n]; }).slice(0, Math.max(0, words.length - 1));
     var letters = [], cards = [], still = matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window);
     el.classList.add('line');
-    var below = rest && h('p.lead.line-rest', rest);
+    var below = rest && h('div.line-rest', JJ.drop ? JJ.drop() : null, h('p.lead', rest));
     if (still) { el.classList.add('plain'); el.append(h('p.line-say', say), below || ''); return { destroy: function(){} }; }
 
     var run = h('span.line-run', { 'aria-hidden': 'true' });

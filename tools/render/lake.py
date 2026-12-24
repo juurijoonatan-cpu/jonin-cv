@@ -10,25 +10,32 @@ def noise(w, h, cx, cy, seed, oct=5):
         a = r.normal(size=(max(2, int(cy * 2 ** i)) + 3, max(2, int(cx * 2 ** i)) + 3)).astype(np.float32); o += cv2.resize(a, (w, h), interpolation=cv2.INTER_CUBIC) * amp; amp *= .5
     return o
 
-def trees(seed, x0, x1, base, tall, dens, dip):
-    """a wooded shore as a mask: spruces and pines standing on a low line of rock"""
-    S = 2; m = np.zeros((H * S, W * S), np.float32); r = np.random.default_rng(seed); xs = np.sort(r.uniform(x0, x1, int((x1 - x0) * dens * 2.4)))
+def trees(seed, x0, x1, base, tall, dens, dip, snow=False):
+    """a wooded shore as a mask: spruces and pines standing on a low line of rock. With snow: spruces only, and a second mask of what lies on their branches"""
+    S = 2; m = np.zeros((H * S, W * S), np.float32); s = m.copy(); r = np.random.default_rng(seed); xs = np.sort(r.uniform(x0, x1, int((x1 - x0) * dens * 2.4)))
     line = lambda x: base - dip * math.sin(math.pi * np.clip((x - x0) / (x1 - x0), 0, 1)) ** .6
     pts = [(x * W * S, line(x) * H * S) for x in np.linspace(x0, x1, 60)]; cv2.fillPoly(m, [np.int32(pts + [(x1 * W * S, base * H * S), (x0 * W * S, base * H * S)])], 1.0)
+    if snow: cv2.fillPoly(s, [np.int32(pts + [(x1 * W * S, base * H * S), (x0 * W * S, base * H * S)])], 1.0)
     for x in xs:
         e = min(1, 3.2 * min(x - x0 + .02, max(.0, x1 - x) + .02) / (x1 - x0) + .25); t = tall * H * S * r.uniform(.34, 1) * e; X, Y = x * W * S, line(x) * H * S + 4
         cv2.line(m, (int(X), int(Y)), (int(X), int(Y - t)), 1.0, max(2, int(t * .016)))
-        if r.random() < .8:                                        # spruce: tiers that hang a little
+        if snow or r.random() < .8:                                        # spruce: tiers that hang a little
             n = int(13 + t / 22)
             for k in range(n):
                 q = k / n; y = Y - t * (1 - q * .9); w = t * .185 * (q ** .8 + .03) * r.uniform(.6, 1.12); dl, dr = r.uniform(.6, 1.1, 2)
                 cv2.fillPoly(m, [np.int32([(X, y - t * .055), (X + w * dr, y + t * .035), (X + w * .3, y + t * .02), (X, y + t * .035), (X - w * .3, y + t * .02), (X - w * dl, y + t * .035)])], 1.0)
+                if snow:                                            # every tier hides the one behind it and carries its own load, broken here and there
+                    cv2.fillPoly(s, [np.int32([(X, y - t * .055), (X + w * dr, y + t * .035), (X, y + t * .035), (X - w * dl, y + t * .035)])], 0.0); g = t * .020
+                    for side, d in ((1, dr), (-1, dl)):
+                        a = r.uniform(.0, .22); b = r.uniform(.72, 1.04); P = lambda q, o: (X + side * w * d * q, y - t * .055 + t * .09 * q + o)
+                        cv2.fillPoly(s, [np.int32([P(a, 0), P((a + b) / 2, -g * .35), P(b, 0), P(b * .92, g * r.uniform(.5, 1)), P(b * .66, g * r.uniform(.9, 1.7)), P(b * .4, g * r.uniform(.5, 1.1)), P(a, g * r.uniform(.8, 1.5))])], 1.0)
         else:                                                       # pine: a crown of soft lumps high on the trunk
             t *= .86
             for k in range(44):
                 a = r.uniform(0, 6.3); q = r.uniform(0, 1) ** .6; cx, cy = X + math.cos(a) * q * t * .15 * (1.25 - q * .3), Y - t * .72 + math.sin(a) * q * t * .27
                 cv2.ellipse(m, (int(cx), int(cy)), (int(t * r.uniform(.03, .062)), int(t * r.uniform(.016, .034))), r.uniform(-20, 20), 0, 360, 1.0, -1)
-    return cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA)
+    small = lambda a: cv2.resize(a, (W, H), interpolation=cv2.INTER_AREA)
+    return (small(m), small(s)) if snow else small(m)
 
 def plate(hz, shores, sun, sx, seed, wind=1.0, focus=1.0):
     """hz: the waterline. shores: [(mask, haze 0..1, blur)]. sun 0..1: how much of the first light has come, at sx"""
@@ -54,6 +61,28 @@ def plate(hz, shores, sun, sx, seed, wind=1.0, focus=1.0):
     e = sm(v, hz - .0015, hz + .0015)[..., None]; im = im * (1 - e) + water * e
     veil = np.exp(-((v - hz) / .05) ** 2) * (.55 + .16 * noise(W, H, 2.2, 5, seed + 4, 3)); veil = np.clip(veil, 0, 1)[..., None]; im = im * (1 - veil * .55) + (low * 1.05 * (1 - .3 * sun) + sun * .3 * np.float32([.95, .78, .62])) * veil * .55
     return im
+
+def winter(hz, shores, sun, sx, seed, focus=1.0):
+    """the same place in the blue hour of winter: snow on the trees, the lake frozen and white. Arguments as in plate()"""
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32); u, v = x / W, y / H; asp = H / W
+    top, low = np.float32([.36, .455, .565]), np.float32([.655, .725, .785])
+    sky = top + (low - top) * (sm(v, -.05, hz) ** 1.15)[..., None]; sky = sky * (1 + .04 * noise(W, H, 1.3, 1.6, seed, 4))[..., None]
+    d = np.sqrt((u - sx) ** 2 + ((v - hz + .05) * asp * 1.2) ** 2); glow = np.exp(-(d / .40) ** 1.3); core = np.exp(-(d / .066) ** 2)
+    sky = sky + sun * (glow[..., None] * (np.float32([1.0, .755, .60]) - sky * .92) * .82 + core[..., None] * np.float32([.20, .20, .16]))
+    im = sky.copy()
+    for (m, load), haze, b in shores:
+        a = blur(m, b * focus); mist = 1 - .45 * sm(v, hz - .04, hz)
+        white = blur(load, b * focus)
+        dark = np.float32([.115, .165, .215]) * (1 - haze) + sky * haze; pale = np.float32([.70, .775, .85]) * (1 - haze * .8) + sky * haze * .8; pale = pale + sun * .30 * glow[..., None] * np.float32([1, .42, .12])
+        w = np.clip(white / np.maximum(a, .08), 0, 1)[..., None] * .9; ink = dark * (1 - w) + pale * w; k = (a * mist)[..., None]; im = im * (1 - k) + ink * k
+    # the ice under its snow: long low drifts, shaded on the side away from the light
+    dep = np.clip(v - hz, 1e-4, 1); Z = .02 / dep; n1 = noise(2048, 2048, 12, 40, seed + 1, 5)
+    q = lambda k: cv2.remap(n1, ((u - .5 + k) * .32 * np.clip(Z, .035, 2) * 2048 * 5 + 1024).astype(np.float32) % 2047, (np.log(dep * 60 + .25) * 512).astype(np.float32) % 2047, cv2.INTER_LINEAR)
+    drift = blur(q(0), 26, 5); lit = blur(q(.02) - q(-.02), 14, 3)
+    snow = np.float32([.735, .80, .86]) * (1 - .16 * sm(v, hz, hz + .30))[..., None] * (1 + .010 * drift + .016 * lit)[..., None]
+    if sun: snow = snow * (1 - .05 * sun) + sun * (np.exp(-((u - sx) / (.09 + .55 * dep)) ** 2) * np.exp(-dep / .20) * (.62 + .10 * np.clip(drift, -1, 1.6)))[..., None] * np.float32([.40, .20, .06])
+    e = sm(v, hz - .006, hz + .005)[..., None]; im = im * (1 - e) + snow * e
+    veil = np.clip(np.exp(-((v - hz) / .04) ** 2) * (.6 + .16 * noise(W, H, 2.2, 5, seed + 4, 3)), 0, 1)[..., None]; return im * (1 - veil * .62) + (low * 1.05 * (1 - .3 * sun) + sun * .3 * np.float32([1, .78, .60])) * veil * .62
 
 def foot(im, a=.50, b=.80):
     v = (np.mgrid[0:H, 0:W][0] / H).astype(np.float32); f = sm(v, a, b)[..., None]; return im * (1 - f) + np.float32([.046, .069, .086]) * f
@@ -85,5 +114,5 @@ if __name__ == '__main__':
     A = [(far, .80, 3.2), (pen, .62, 2.0), (isl, .42, 1.3)]
     for n, s in (('lake', 0), ('lake-sun', 1)): save(f'src/img/{n}.webp', foot(plate(hz, A, s, .40, 21)), 78)
     wing('src/img/wing.webp')
-    hz = .30; far = trees(5, -.1, 1.1, hz, .04, 90, .012); isl = trees(27, -.32, .37, hz + .003, .13, 60, .018); B = [(far, .80, 3.2), (isl, .46, 2.0)]
-    for n, s in (('plate', 0), ('plate-sun', 1)): np.save(f'{D}/{n}.npy', plate(hz, B, s, .70, 44, 1, 2.6))
+    hz = .30; far = trees(5, -.1, 1.1, hz, .055, 120, .012, True); isl = trees(31, -.35, .40, hz + .004, .19, 62, .018, True); rim = trees(14, .78, 1.3, hz + .002, .10, 60, .012, True); B = [(far, .74, 2.6), (rim, .55, 1.8), (isl, .30, 1.5)]
+    for n, s in (('plate', 0), ('plate-sun', 1)): np.save(f'{D}/{n}.npy', winter(hz, B, s, .70, 44, 2.0))

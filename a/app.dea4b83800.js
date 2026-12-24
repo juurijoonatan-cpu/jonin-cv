@@ -1,4 +1,4 @@
-(function(){var JJ=window.JJ=window.JJ||{},i=JJ.img={"coin":{"src":"a/coin.d424f3ff35.webp","ar":3.5769},"coins-after":{"src":"a/coins-after.2c1707814d.webp","ar":0.7143},"coins-sun":{"src":"a/coins-sun.5b02e7bc67.webp","ar":0.7143},"coins":{"src":"a/coins.bbddf71f3b.webp","ar":0.7143},"eagle-body":{"src":"a/eagle-body.08d51a508a.webp","ar":0.6452},"eagle-wing":{"src":"a/eagle-wing.d0604ce579.webp","ar":2.4},"earth":{"src":"a/earth.239480d976.webp","ar":2},"essex":{"src":"a/essex.c40ec34647.webp","ar":1.925},"europe":{"src":"a/europe.abeb51ce26.webp","ar":1.1429},"flight":{"src":"a/flight.56fa5912e6.webp","ar":0.717},"fortum-colour":{"src":"a/fortum-colour.a505768302.webp","ar":4.2348},"fortum":{"src":"a/fortum.c50c886669.webp","ar":4.2417},"harvard":{"src":"a/harvard.845f7a089d.webp","ar":3.425},"imd":{"src":"a/imd.30f55353b7.webp","ar":2.725},"lake-sun":{"src":"a/lake-sun.c905542bc0.webp","ar":0.7143},"lake":{"src":"a/lake.d4dc5b380e.webp","ar":0.7143},"line-forest":{"src":"a/line-forest.1aac935671.webp","ar":0.8602},"line-reef":{"src":"a/line-reef.b935535c3b.webp","ar":1.2418},"neste-colour":{"src":"a/neste-colour.42b345813e.webp","ar":5.9437},"neste":{"src":"a/neste.73a2a894f4.webp","ar":5.9417},"nokia-colour":{"src":"a/nokia-colour.386611d40a.webp","ar":5.9242},"nokia":{"src":"a/nokia.bebfc601d3.webp","ar":5.925},"posiva":{"src":"a/posiva.554dd60580.webp","ar":2.3333},"shore-far-sun":{"src":"a/shore-far-sun.77ef83ff94.webp","ar":0.7166},"shore-far":{"src":"a/shore-far.3cc79d181f.webp","ar":0.7166},"shore-mid-sun":{"src":"a/shore-mid-sun.570a6223c2.webp","ar":0.7166},"shore-mid":{"src":"a/shore-mid.8fe91be3d1.webp","ar":0.7166},"shore-near-sun":{"src":"a/shore-near-sun.fa2787f58c.webp","ar":0.7166},"shore-near":{"src":"a/shore-near.6e460c5006.webp","ar":0.7166},"siemens-colour":{"src":"a/siemens-colour.b5a4a9b351.webp","ar":6.25},"siemens":{"src":"a/siemens.51fdd75ee8.webp","ar":6.25},"tvo-colour":{"src":"a/tvo-colour.5acc07a957.webp","ar":2.0198},"tvo":{"src":"a/tvo.88ef1ab388.webp","ar":2.0167},"uhelsinki":{"src":"a/uhelsinki.6ef7ef45ca.webp","ar":1.0417},"valencia":{"src":"a/valencia.59494906ef.webp","ar":1},"wing-shadow":{"src":"a/wing-shadow.ae5506cf55.webp","ar":1},"wing":{"src":"a/wing.e2d0940855.webp","ar":1},"winwind-colour":{"src":"a/winwind-colour.f16d25b5e4.webp","ar":3.0703},"winwind":{"src":"a/winwind.145e857b4a.webp","ar":3.0667}};for(var k in i)i[k].src=new URL(i[k].src,document.baseURI).href;JJ.hand=["a/00.91de9e110e.webp","a/01.154cb94bdd.webp","a/02.10c749d45a.webp","a/03.9011cb5a99.webp","a/04.7ea06ac3c0.webp","a/05.e8ee93f388.webp","a/06.8ce8d903eb.webp","a/07.a96f3f1b07.webp","a/08.cce50a0b39.webp","a/09.f8210090ac.webp","a/10.29529c4e56.webp","a/11.9b91bd50f1.webp","a/12.f17620458e.webp","a/13.0d46115182.webp","a/14.79e70add54.webp","a/15.db2bb2b810.webp","a/16.aaa4d15d71.webp","a/17.835312fba9.webp","a/18.3d3b3e8484.webp","a/19.383c87d719.webp","a/20.4b1367fb92.webp","a/21.a7bfa562a7.webp","a/22.2820365f68.webp","a/23.e1381fd7f1.webp","a/24.b2dd0b3762.webp","a/25.c65057d36e.webp","a/26.5602241dd1.webp","a/27.94042614e0.webp","a/28.efeeff84d4.webp","a/29.bff5f85ff5.webp","a/30.4d1f6ba40c.webp","a/31.af7da2cd25.webp","a/32.67dfa5c9ae.webp","a/33.f393885a13.webp","a/34.d15c876b85.webp","a/35.9793aa7afa.webp","a/36.af269a6bff.webp","a/37.4a3e09b077.webp","a/38.d408b1097b.webp","a/39.af217c96fb.webp","a/40.70fdea0cc5.webp","a/41.fdb16d3b48.webp","a/42.09fc307a47.webp","a/43.743ff7d590.webp","a/44.1c574f0360.webp","a/45.c6318f13fe.webp","a/46.a1e4600212.webp","a/47.7e8036afc6.webp","a/48.e935b2aab3.webp"].map(function(s){return{src:new URL(s,document.baseURI).href}})})();
+(function(){var JJ=window.JJ=window.JJ||{},i=JJ.img={"coin":{"src":"a/coin.930e3af4e6.webp","ar":3.5769},"coins-after":{"src":"a/coins-after.2637704d1c.webp","ar":0.7143},"coins-sun":{"src":"a/coins-sun.640d3d720f.webp","ar":0.7143},"coins":{"src":"a/coins.59df5b551c.webp","ar":0.7143},"eagle-body":{"src":"a/eagle-body.08d51a508a.webp","ar":0.6452},"eagle-wing":{"src":"a/eagle-wing.d0604ce579.webp","ar":2.4},"earth":{"src":"a/earth.239480d976.webp","ar":2},"essex":{"src":"a/essex.c40ec34647.webp","ar":1.925},"europe":{"src":"a/europe.abeb51ce26.webp","ar":1.1429},"flight":{"src":"a/flight.56fa5912e6.webp","ar":0.717},"fortum-colour":{"src":"a/fortum-colour.a505768302.webp","ar":4.2348},"fortum":{"src":"a/fortum.c50c886669.webp","ar":4.2417},"harvard":{"src":"a/harvard.845f7a089d.webp","ar":3.425},"imd":{"src":"a/imd.30f55353b7.webp","ar":2.725},"lake-sun":{"src":"a/lake-sun.c905542bc0.webp","ar":0.7143},"lake":{"src":"a/lake.d4dc5b380e.webp","ar":0.7143},"line-forest":{"src":"a/line-forest.1aac935671.webp","ar":0.8602},"line-reef":{"src":"a/line-reef.b935535c3b.webp","ar":1.2418},"neste-colour":{"src":"a/neste-colour.42b345813e.webp","ar":5.9437},"neste":{"src":"a/neste.73a2a894f4.webp","ar":5.9417},"nokia-colour":{"src":"a/nokia-colour.386611d40a.webp","ar":5.9242},"nokia":{"src":"a/nokia.bebfc601d3.webp","ar":5.925},"posiva":{"src":"a/posiva.554dd60580.webp","ar":2.3333},"shore-far-sun":{"src":"a/shore-far-sun.77ef83ff94.webp","ar":0.7166},"shore-far":{"src":"a/shore-far.3cc79d181f.webp","ar":0.7166},"shore-mid-sun":{"src":"a/shore-mid-sun.570a6223c2.webp","ar":0.7166},"shore-mid":{"src":"a/shore-mid.8fe91be3d1.webp","ar":0.7166},"shore-near-sun":{"src":"a/shore-near-sun.fa2787f58c.webp","ar":0.7166},"shore-near":{"src":"a/shore-near.6e460c5006.webp","ar":0.7166},"siemens-colour":{"src":"a/siemens-colour.b5a4a9b351.webp","ar":6.25},"siemens":{"src":"a/siemens.51fdd75ee8.webp","ar":6.25},"tvo-colour":{"src":"a/tvo-colour.5acc07a957.webp","ar":2.0198},"tvo":{"src":"a/tvo.88ef1ab388.webp","ar":2.0167},"uhelsinki":{"src":"a/uhelsinki.6ef7ef45ca.webp","ar":1.0417},"valencia":{"src":"a/valencia.59494906ef.webp","ar":1},"wing-shadow":{"src":"a/wing-shadow.ae5506cf55.webp","ar":1},"wing":{"src":"a/wing.e2d0940855.webp","ar":1},"winwind-colour":{"src":"a/winwind-colour.f16d25b5e4.webp","ar":3.0703},"winwind":{"src":"a/winwind.145e857b4a.webp","ar":3.0667}};for(var k in i)i[k].src=new URL(i[k].src,document.baseURI).href;JJ.hand=["a/00.91de9e110e.webp","a/01.154cb94bdd.webp","a/02.10c749d45a.webp","a/03.9011cb5a99.webp","a/04.7ea06ac3c0.webp","a/05.e8ee93f388.webp","a/06.8ce8d903eb.webp","a/07.a96f3f1b07.webp","a/08.cce50a0b39.webp","a/09.f8210090ac.webp","a/10.29529c4e56.webp","a/11.9b91bd50f1.webp","a/12.f17620458e.webp","a/13.0d46115182.webp","a/14.79e70add54.webp","a/15.db2bb2b810.webp","a/16.aaa4d15d71.webp","a/17.835312fba9.webp","a/18.3d3b3e8484.webp","a/19.383c87d719.webp","a/20.4b1367fb92.webp","a/21.a7bfa562a7.webp","a/22.2820365f68.webp","a/23.e1381fd7f1.webp","a/24.b2dd0b3762.webp","a/25.c65057d36e.webp","a/26.5602241dd1.webp","a/27.94042614e0.webp","a/28.efeeff84d4.webp","a/29.bff5f85ff5.webp","a/30.4d1f6ba40c.webp","a/31.af7da2cd25.webp","a/32.67dfa5c9ae.webp","a/33.f393885a13.webp","a/34.d15c876b85.webp","a/35.9793aa7afa.webp","a/36.af269a6bff.webp","a/37.4a3e09b077.webp","a/38.d408b1097b.webp","a/39.af217c96fb.webp","a/40.70fdea0cc5.webp","a/41.fdb16d3b48.webp","a/42.09fc307a47.webp","a/43.743ff7d590.webp","a/44.1c574f0360.webp","a/45.c6318f13fe.webp","a/46.a1e4600212.webp","a/47.7e8036afc6.webp","a/48.e935b2aab3.webp"].map(function(s){return{src:new URL(s,document.baseURI).href}})})();
 /* sea.js: the open sea behind the lock, the hero and the contact section.
 
    JJ.sea.mount(canvas)        -> { set(state, ms), get(), resize(), pause(on), destroy() }
@@ -1334,6 +1334,45 @@
     return { destroy: function(){ dead = true; cancelAnimationFrame(frame); clearTimeout(later); clearTimeout(wait); document.documentElement.classList.remove('stops'); if (eye) eye.disconnect(); if (body) body.disconnect(); ears.forEach(function(x){ x[0].removeEventListener(x[1], x[2]); }); } };
   };
 })();
+/* A drop falls on the paper, and the paper answers with rings. JJ.drop() → an element; it plays only while it is seen.
+   The rings are light and shade on a small field: how steep the paper is at each distance from the middle, seen from the light's side. */
+(function(){
+  var JJ = window.JJ = window.JJ || {};
+  var W = 300, H = 200, X = 150, Y = 134, FLAT = .36, FAR = 146, LOOP = 5.2, FALL = .62, HOP = .66;
+
+  JJ.drop = function(){
+    var box = JJ.h('div.drop', { 'aria-hidden': 'true' }), cv = JJ.h('canvas', { width: W * 2, height: H * 2 }), g = cv.getContext('2d'); box.append(cv);
+    var low = document.createElement('canvas'), f = low.getContext('2d'); low.width = W; low.height = H;
+    var img = f.createImageData(W, H), px = img.data, R = new Uint8Array(W * H), L = new Float32Array(W * H), S = new Float32Array(FAR + 2), E = new Float32Array(FAR + 2);
+    for (var y = 0, k = 0; y < H; y++) for (var x = 0; x < W; x++, k++) {
+      var dx = x - X, dy = (y - Y) / FLAT, r = Math.sqrt(dx * dx + dy * dy), e = Math.max(0, 1 - r / FAR);
+      R[k] = Math.min(FAR + 1, r); L[k] = r < .5 ? 0 : (dx * .5 + dy * .87) / r * e * e * (3 - 2 * e);
+    }
+    function wave(r, t, a){ if (t <= 0) return 0; var d = r - 58 * t, w = 17 + 15 * t; return a * Math.cos(d * (.27 - .025 * Math.min(2, t))) * Math.exp(-d * d / (w * w)) * Math.exp(-t * .62) * Math.min(1, t * 9); }
+    function ball(x, y, r, long, a){
+      var c = g.createRadialGradient(x - r * .35, y - r * .5, r * .1, x, y, r * long * 1.1); c.addColorStop(0, '#ffd3a6'); c.addColorStop(.35, '#ff8a35'); c.addColorStop(1, '#d9520a');
+      g.globalAlpha = a; g.fillStyle = c; g.beginPath(); g.moveTo(x, y - r * (2 * long - 1)); g.bezierCurveTo(x + r * .55, y - r * (.9 * long), x + r, y - r * .5, x + r, y); g.arc(x, y, r, 0, Math.PI); g.bezierCurveTo(x - r, y - r * .5, x - r * .55, y - r * (.9 * long), x, y - r * (2 * long - 1)); g.fill(); g.globalAlpha = 1;
+    }
+    function shade(k, r){ g.save(); g.translate(X, Y); g.scale(1, FLAT); var c = g.createRadialGradient(0, 0, 0, 0, 0, r * 1.7); c.addColorStop(0, 'rgba(96,52,28,' + .42 * k + ')'); c.addColorStop(1, 'rgba(96,52,28,0)'); g.fillStyle = c; g.fillRect(-40, -40, 80, 80); g.restore(); }
+    function draw(t){
+      var c = t % LOOP, a = c - FALL, b = a - HOP;
+      for (var r = 0; r < FAR + 2; r++) { S[r] = wave(r, a, 1) + wave(r, b, .5); E[r] = a > 0 ? Math.exp(-r / (16 + 30 * a)) * Math.exp(-a * 1.1) : 0; }
+      for (var i = 0, p = 0; i < L.length; i++, p += 4) {
+        var q = R[i], s = S[q] * L[i], w = E[q];
+        if (s > 0) { px[p] = 52 + 203 * w; px[p + 1] = 78 + 44 * w; px[p + 2] = 92 - 61 * w; px[p + 3] = Math.min(170, s * (165 + 60 * w)); }
+        else { px[p] = px[p + 1] = px[p + 2] = 255; px[p + 3] = Math.min(255, -s * 420); }
+      }
+      f.putImageData(img, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W * 2, H * 2); g.imageSmoothingQuality = 'high'; g.drawImage(low, 0, 0, W * 2, H * 2); g.setTransform(2, 0, 0, 2, 0, 0);
+      if (a < 0) { var u = c / FALL, h = (Y - 6) * (1 - u * u); shade(u * u, 15 - 6 * u); ball(X, Y - 6 - h, 7.4, 1 + .24 * u, Math.min(1, u * 5)); }
+      else if (b < 0) { var v = a / HOP, j = 4 * v * (1 - v); shade(.75, 4 + 2 * (1 - j)); ball(X, Y - 2 - 44 * j, 3.9, 1 + .16 * Math.abs(1 - 2 * v), 1); }
+    }
+    var t = 0, last = 0, id = 0, odd = 0, held = false, still = matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window);
+    function tick(now){ t += last ? Math.min(.05, (now - last) / 1000) : 0; last = now; if (!(odd++ % 2) && !held) draw(t); id = requestAnimationFrame(tick); }
+    draw(still ? 1.75 : 0);
+    if (!still) new IntersectionObserver(function(e){ cancelAnimationFrame(id); last = 0; if (e[e.length - 1].isIntersecting) id = requestAnimationFrame(tick); }).observe(box);
+    box.at = function(t){ held = true; draw(t); }; return box;
+  };
+})();
 /* One sentence on one line, far wider than the screen. The reader's scroll carries it past, and its letters go from mist to ink one after another.
    JJ.line(el, text, {pics}) → {destroy()}. The first sentence of `text` rides; what follows it stands under the stage as an ordinary paragraph, so nothing is said twice.
    `pics` are names in JJ.img: small cards that ride between the words. With reduced motion or on paper the sentence is large, whole and dark, and nothing is held. */
@@ -1351,7 +1390,7 @@
     var words = say.split(' '), names = (opt && opt.pics || []).filter(function(n){ return JJ.img && JJ.img[n]; }).slice(0, Math.max(0, words.length - 1));
     var letters = [], cards = [], still = matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window);
     el.classList.add('line');
-    var below = rest && h('p.lead.line-rest', rest);
+    var below = rest && h('div.line-rest', JJ.drop ? JJ.drop() : null, h('p.lead', rest));
     if (still) { el.classList.add('plain'); el.append(h('p.line-say', say), below || ''); return { destroy: function(){} }; }
 
     var run = h('span.line-run', { 'aria-hidden': 'true' });
@@ -1665,7 +1704,7 @@
   }
 
   /* A priority. `art` names its picture, all three on the same misty morning: `shore` a real photo with mist going through it, `flight` a butterfly
-     whose reflection in the lake becomes an eagle, `coins` three stacks that grow until the first sun takes the tallest. Everything stands still
+     whose reflection in the lake becomes an eagle, `coins` three stacks in the snow that grow until the first sun takes the tallest. Everything stands still
      while the card is out of sight, and a tap holds it. */
   function card(it) {
     var pic = function (n, cls) { var i = JJ.img && JJ.img[n]; return i ? h('img' + (cls || ''), { loading: 'lazy', src: i.src, alt: '', decoding: 'async', draggable: 'false' }) : null; };
@@ -1728,7 +1767,17 @@
   function coins(pic) {
     var land = LAND.map(function (c) { var e = pic('coin'); e.style.left = c[0] + '%'; e.style.top = c[1] + '%'; return e; });
     var after = pic('coins-after'), warm = pic('coins-sun'), fall = h('div.fall', land), n = land.length;
-    return clock(h('div.table', pic('coins'), fall, after, warm), function (t) {
+    /* snow: a flake is [x, y, how near], and its way down is only a sum of the time, so nothing has to be remembered */
+    var sky = h('canvas.flakes', { width: 500, height: 700 }), g = sky.getContext('2d'), F = [], odd = 0; for (var i = 0; i < 74; i++) F.push([(i * .61803) % 1, (i * .7548) % 1, Math.pow((i * .5698) % 1, 2.2)]);
+    function snow(t) {
+      g.clearRect(0, 0, 500, 700); g.fillStyle = '#fff';
+      F.forEach(function (f, i) {
+        var z = f[2], y = (f[1] + t * (.030 + .075 * z)) % 1, x = (f[0] + .02 * Math.sin(t * (.5 + z * .5) + i) + t * (.006 + .016 * z)) % 1, r = .9 + 2.5 * z;
+        g.globalAlpha = (.80 - .38 * z) * Math.min(1, y * 9) * Math.max(0, Math.min(1, (.74 - y) * 6)); g.beginPath(); g.arc(x * 500, y * 700, r, 0, 7); g.fill();
+      });
+    }
+    return clock(h('div.table', pic('coins'), fall, after, warm, sky), function (t) {
+      if (!(odd++ % 2)) snow(t);
       var c = t % 16, end = 1.4 + n * .36 + .5, out = 1 - ease(c, 14.2, 15.8);
       land.forEach(function (e, i) {
         var u = (c - 1.4 - i * .36) / .46, y = u <= 0 ? 1 : u < 1 ? 1 - u * u : u < 1.4 ? .035 * Math.sin((u - 1) / .4 * 3.1416) : 0;
