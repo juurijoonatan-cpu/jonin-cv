@@ -58,7 +58,7 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
 .table{position:absolute;left:50%;top:0;height:max(100cqh,140cqw);aspect-ratio:1000/1400;transform:translateX(-50%)}
 .table>img,.fall{position:absolute;inset:0;width:100%;height:100%}
 .table>canvas{position:absolute;left:0;top:33.5%;width:100%;height:auto;aspect-ratio:720/324}
-.fall img{position:absolute;width:18.70%;height:auto}
+.fall img{position:absolute;width:18.60%;height:auto}
 .fly{--u:clamp(62px,17cqw,96px);position:absolute;left:52%;top:20%;width:0;height:0;perspective:900px}
 .turn{position:absolute;width:0;height:0;transform-style:preserve-3d;transform:rotateX(46deg) rotateY(-30deg) rotateZ(34deg)}
 .turn img{position:absolute;left:0;top:calc(var(--u)*-.53);width:var(--u);height:var(--u);transform-origin:0 50%}

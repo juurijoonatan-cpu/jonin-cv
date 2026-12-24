@@ -205,7 +205,7 @@
   }
 
   /* Three stacks. The coins and their places come from tools/render/coins.py: [left %, top %], in the order they land */
-  var LAND = [[65.04, 37.15], [38.11, 41.24], [65.30, 35.91], [38.22, 40.01], [65.31, 34.70], [38.56, 38.86], [65.54, 33.44], [65.58, 32.22], [64.79, 31.00], [65.58, 29.80]];
+  var LAND = [[65.09, 37.15], [38.16, 41.24], [65.35, 35.91], [38.27, 40.01], [65.36, 34.70], [38.61, 38.86], [65.59, 33.44], [65.63, 32.22], [64.84, 31.00], [65.63, 29.80]];
   function coins(pic) {
     var land = LAND.map(function (c) { var e = pic('coin'); e.style.left = c[0] + '%'; e.style.top = c[1] + '%'; return e; });
     var after = pic('coins-after'), warm = pic('coins-sun'), fall = h('div.fall', land), n = land.length;

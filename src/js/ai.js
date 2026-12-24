@@ -1,5 +1,5 @@
 /* AI: a robot hand holds a small sun. The reader's scroll opens it, and the sun rises.
-   JJ.ai(el, data) → {destroy()}. The frames are JJ.hand (made by tools/render/hand_film.py), drawn on one canvas; two neighbours are mixed, so the hand never steps.
+   JJ.ai(el, data) → {destroy()}. The frames are JJ.hand (made by tools/render/hand_film.py), drawn on one canvas; two neighbours are mixed while it moves, one sharp frame stands when it rests.
    The words are ordinary elements: with reduced motion or on paper they stand under one another beside the open hand. */
 (function(){
   var JJ = window.JJ = window.JJ || {};
@@ -24,7 +24,7 @@
     function pic(i){ for (var d = 0; d < n; d++) { if (pics[i - d] && pics[i - d].ok) return pics[i - d]; if (pics[i + d] && pics[i + d].ok) return pics[i + d]; } return null; }
     function draw(){
       if (!n) return;
-      var t = clamp((pos - OPEN[0]) / (OPEN[1] - OPEN[0]), 0, 1) * (n - 1), a = Math.floor(t), f = clamp((t - a - .3) / .4, 0, 1), A = pic(a), B = f > 0 && a + 1 < n ? pic(a + 1) : null;
+      var t = clamp((pos - OPEN[0]) / (OPEN[1] - OPEN[0]), 0, 1) * (n - 1), go = Math.abs(vel) > .06, a = go ? Math.floor(t) : Math.round(t), f = go ? clamp((t - a - .35) / .3, 0, 1) : 0, A = pic(a), B = f > 0 && a + 1 < n ? pic(a + 1) : null;
       if (!A) return; var key = pics.indexOf(A) + '/' + pics.indexOf(B) + '/' + (B && B !== A ? f.toFixed(2) : 0);
       if (key !== last) { last = key; g.globalAlpha = 1; g.drawImage(A, 0, 0); if (B && B !== A) { g.globalAlpha = f; g.drawImage(B, 0, 0); } cv.classList.add('seen'); }
       var b = 0; CUTS.forEach(function(c){ if (pos > c) b++; }); b = Math.min(b, beats.length - 1);
