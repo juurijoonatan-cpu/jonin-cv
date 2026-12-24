@@ -37,9 +37,13 @@ npm run preview    # out/preview.html, everything open. Private, never commit
 
 ## Photos we would like
 
-Real ones, from the family's own gallery, originals and not screenshots. A new photo goes into `content/files/` as webp, then `npm run lock`.
+Real ones, originals and not screenshots. The file goes into `content/files/` as webp (longest side 2400), its name without ending into `outside.photo` and a short `outside.photoAlt` in `content/site.json`, then `npm run lock` and `npm run build`. It then stands wide above "Outside the role".
 
 1. Joni's portrait in full size. The one we have is only 271 by 319 pixels, so it is shown small.
 2. The catamaran under sail, wide, with a clear horizon.
-3. The sea or the shore at Suvisaaristo in any season, with a clear horizon.
+3. The shore at Suvisaaristo in any season, with a clear horizon.
 4. Joni at work or speaking, not posed.
+
+Free alternatives, seen only as pages, free under the Unsplash licence (check the page before use). An agent in the cloud workspace could not download them: Joonatan saves one and attaches it.
+- Rocks and trees in mist, Helsinki: https://unsplash.com/photos/misty-landscape-with-rocks-and-trees-by-water-VH41qQIf3e4
+- A lone sailing boat in fog: https://unsplash.com/photos/a-lone-sailboat-on-a-dark-foggy-body-of-water-MKdx9TPuqkA

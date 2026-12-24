@@ -104,7 +104,7 @@
       requestAnimationFrame(function () { setTimeout(function () {
         tryCode(8).then(function (data) { opened(data, who); }, function (err) {
           working(false); sunk = 0; light(1400);
-          if (err.message === 'code') say('Incorrect password.');
+          say(err.message === 'code' ? 'Incorrect password.' : 'No connection. Try again.');
           code.input.focus(); code.input.select();
         });
       }); });

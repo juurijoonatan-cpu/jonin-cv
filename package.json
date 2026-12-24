@@ -10,6 +10,6 @@
     "lock": "node tools/vault.mjs lock",
     "unlock": "node tools/vault.mjs unlock",
     "check": "node tools/check.mjs",
-    "test": "python3 tests/lock.py"
+    "test": "python3 tests/lock.py && python3 tests/site.py"
   }
 }

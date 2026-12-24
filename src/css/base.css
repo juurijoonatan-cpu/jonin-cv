@@ -36,6 +36,7 @@ p{text-wrap:pretty}
   -webkit-mask:radial-gradient(circle 9px at 50% -1px,transparent 96%,#000) top/100% 50% no-repeat,radial-gradient(circle 9px at 50% calc(100% + 1px),transparent 96%,#000) bottom/100% 50% no-repeat;
   mask:radial-gradient(circle 9px at 50% -1px,transparent 96%,#000) top/100% 50% no-repeat,radial-gradient(circle 9px at 50% calc(100% + 1px),transparent 96%,#000) bottom/100% 50% no-repeat}
 .go svg{position:relative;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.go:focus-visible{outline-color:var(--b)}
 .go.lite{--b:var(--white);--f:var(--ink)}
 @media(hover:hover){.go:hover .o{transform:translateX(4px)}}
 .go:active .o{transform:translateX(6px)}

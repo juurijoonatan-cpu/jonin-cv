@@ -33,7 +33,7 @@
     clock.append(place, ' ', digits); hero.append(clock);
 
     function state(ms) {
-      var a = altitude(ms), long = day.down - day.up, q = (ms - day.up) / long;      /* 0 at sunrise, 1 at sunset */
+      var a = altitude(ms), long = day.down - day.up, m0 = day.noon - 12 * H; ms = m0 + ((ms - m0) % (24 * H) + 24 * H) % (24 * H); var q = (ms - day.up) / long;      /* 0 at sunrise, 1 at sunset */
       var tall = high * (.42 + .58 * clamp(day.top / 45, 0, 1));
       if (innerWidth < 760) tall = high;                                            /* on a phone the sun stands over the photo */
       /* After sunset it passes under the horizon from right to left, so the night keeps a glow and the morning begins where the glow ends. */
@@ -44,7 +44,7 @@
     function draw() {
       var ms = Date.now() + off, s = state(ms), txt = fmt.format(ms);
       if (sea) sea.set(s, 0);
-      var d = s.night > .33; if (d !== dark) { dark = d; hero.dataset.dark = d; }
+      var d = s.night > .42; if (d !== dark) { dark = d; hero.dataset.dark = d; }
       hero.style.setProperty('--night', s.night.toFixed(2));
       if (txt !== shown) { shown = txt; digits.textContent = txt; clock.setAttribute('aria-valuetext', txt); clock.setAttribute('aria-valuenow', +txt.slice(0, 2) * 60 + +txt.slice(3)); }
     }
@@ -65,7 +65,7 @@
 
     /* One width of the screen is the day from edge to edge, so the sun stays with the finger. */
     var from = null;
-    hero.addEventListener('pointerdown', function (e) { if (e.button || e.target.closest('a,button')) return; from = { id: e.pointerId, x: e.clientX, y: e.clientY, off: off, on: false }; });
+    hero.addEventListener('pointerdown', function (e) { if (from || e.button || e.target.closest('a,button')) return; from = { id: e.pointerId, x: e.clientX, y: e.clientY, off: off, on: false }; });
     addEventListener('pointermove', function (e) {
       if (!from || e.pointerId !== from.id) return;
       var dx = e.clientX - from.x;
@@ -79,6 +79,7 @@
       if (k) { e.preventDefault(); to(goal + k * H); later(); } else if (e.key === 'Escape' || e.key === 'Home') { e.preventDefault(); home(1200); }
     });
     clock.addEventListener('blur', function () { if (goal) later(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && !paused && !off) draw(); });
     setInterval(function () { if (!off && !document.hidden && !paused) { if (Date.now() > day.noon + 12 * H) day = dayOf(Date.now()); draw(); } }, 15e3);
 
     function measure() {

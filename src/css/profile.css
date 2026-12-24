@@ -15,7 +15,7 @@ html[data-open=still] #sea{transition:none}
 .h-note{position:absolute;right:104%;bottom:3%;font:600 clamp(30px,2.6vw,42px)/1 Note,cursive;letter-spacing:0;color:var(--white);rotate:-6deg;white-space:nowrap}
 .h-intro{position:absolute;left:calc(var(--edge) + var(--gut));bottom:calc(var(--edge) + var(--gut)*.55);width:min(35ch,44vw);color:var(--white);font-size:clamp(18px,1.55vw,23px);line-height:1.4;letter-spacing:-.015em}
 /* the living day (day.js): pull sideways and the sun follows */
-#hero{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;transition:color .7s}#hero.pull{cursor:grabbing}
+#hero{touch-action:pan-y pinch-zoom;cursor:grab;-webkit-user-select:none;user-select:none;transition:color .7s}#hero.pull{cursor:grabbing}
 #hero::before{content:"";position:absolute;inset:auto var(--edge) var(--edge);height:36%;border-radius:0 0 var(--r-frame) var(--r-frame);background:linear-gradient(transparent,rgba(14,27,34,.34));pointer-events:none}
 #hero[data-dark=true]{color:var(--foam)}
 .clock{position:absolute;z-index:2;top:calc(var(--top) + 18px);left:calc(var(--edge) + var(--gut));font-size:16px;letter-spacing:-.01em;border-radius:6px}
@@ -38,9 +38,9 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
 
 .pri{padding-left:0;padding-right:0}.pri h2{padding:0 calc(var(--edge) + var(--gut))}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--edge);margin-top:clamp(40px,5vw,80px);padding:0 var(--edge)}
-.card{position:relative;min-height:clamp(480px,44vw,660px);border-radius:var(--r-card);overflow:hidden;isolation:isolate;color:var(--white);background:var(--deep)}
+.card{position:relative;display:flex;align-items:flex-end;min-height:clamp(480px,44vw,660px);border-radius:var(--r-card);overflow:hidden;isolation:isolate;color:var(--white);background:var(--deep)}
 .card canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.card-t{position:absolute;inset:auto 0 0;padding:clamp(24px,2.4vw,38px)}
+.card-t{position:relative;width:100%;padding:clamp(24px,2.4vw,38px)}
 .card h3{font-weight:350;font-size:clamp(32px,3.1vw,48px);line-height:1;letter-spacing:-.045em}
 .card p{margin-top:16px;max-width:36ch;line-height:1.42}
 .card.noon{color:var(--ink)}
@@ -107,3 +107,15 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
 }
 @media(max-width:359px){.clock{letter-spacing:-.03em}.clock .t{margin-left:.1em}.notch .w{padding:0 14px}}
 @media(min-width:760px) and (max-width:1023px){.role{grid-template-columns:minmax(0,1fr)}.h-photo{--w:min(46vw,calc(44*var(--sh)))}.cards .card p{font-size:16px}}
+@media(max-width:759px){
+  #hero::before{height:42%;background:linear-gradient(transparent,rgba(14,27,34,.38) 50%)}
+  #stage{height:auto;min-height:max(100svh,calc(620px + env(safe-area-inset-top,0px)))}#hero{position:relative;min-height:max(100svh,calc(620px + env(safe-area-inset-top,0px)))}
+}
+.card.dusk .card-t{background:linear-gradient(transparent,rgba(10,21,27,.5) 30%)}
+/* colours chosen by the system */
+@media(forced-colors:active){.go .w,.go .o,.why span,.cv-act{border:1px solid ButtonText}.why :checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}.logo{forced-color-adjust:none;background:CanvasText}}
+/* on paper: only the words and the photo */
+@media print{#sea,.touch>canvas,.card canvas,.map-stage,.notch,.touch-do,.clock,.h-note,#hero::before{display:none!important}
+#stage,#hero{height:auto;min-height:0;position:static;display:block}#hero,#hero *,#rest,#rest *{color:#000!important;text-shadow:none!important}
+.h-top{padding:0}.h-photo{position:static;width:60mm;margin:8mm 0}.h-intro{position:static;width:auto}
+.abroad,.touch,.card{background:none!important}.role,.pri,.track,.out,.map-text,.map-studied,.map-stops,.touch-in{padding:8mm 0 0!important}.card,.touch,.map-top{min-height:0!important}.card,.track li,.out article,.map-places li{break-inside:avoid}}

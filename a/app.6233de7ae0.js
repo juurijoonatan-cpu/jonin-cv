@@ -951,7 +951,7 @@
       requestAnimationFrame(function () { setTimeout(function () {
         tryCode(8).then(function (data) { opened(data, who); }, function (err) {
           working(false); sunk = 0; light(1400);
-          if (err.message === 'code') say('Incorrect password.');
+          say(err.message === 'code' ? 'Incorrect password.' : 'No connection. Try again.');
           code.input.focus(); code.input.select();
         });
       }); });
@@ -1473,7 +1473,7 @@
 
     /* First screen */
     var img = h('img', { alt: s.hero.photoAlt, width: 1100, height: 1001, draggable: 'false' });
-    data.url(s.hero.photo).then(function (u) { img.src = u; });
+    load(img, data, s.hero.photo);
     at.hero.append(
       h('div.h-top', h('h1', s.hero.title), h('p', s.hero.lines[0], h('br'), s.hero.lines[1])),
       h('div.h-photo', h('div.h-pic', img), h('span.h-note', s.hero.note)),
@@ -1491,7 +1491,7 @@
     if (JJ.map) JJ.map(abroad, s.abroad);
 
     /* Three lights */
-    var cards = h('ul.cards', { tabindex: '0', 'aria-label': s.priorities.title });
+    var cards = h('ul.cards', { 'aria-label': s.priorities.title });
     s.priorities.items.forEach(function (it) {
       var c = h('canvas', { 'aria-hidden': 'true' });
       cards.append(h('li.card.' + it.light, c, h('div.card-t', h('h3', it.title), h('p', it.body))));
@@ -1505,7 +1505,7 @@
 
     /* The rest of life */
     var pic = null;
-    if (s.outside.photo) { pic = h('img', { alt: s.outside.photoAlt || '', loading: 'lazy' }); data.url(s.outside.photo).then(function (u) { pic.src = u; }); }
+    if (s.outside.photo) { pic = h('img', { alt: s.outside.photoAlt || '', loading: 'lazy' }); load(pic, data, s.outside.photo); }
     var out = h('section.out', pic && h('figure.out-pic', pic), h('h2', s.outside.title), h('div.out-g', s.outside.items.map(function (it) {
       return h('article', h('h3', it.title), h('p', it.body), it.tags ? h('p.tags', it.tags.join(', ')) : null);
     })));
@@ -1516,7 +1516,7 @@
       h('div.touch-in',
         h('h2', c.title),
         h('div.touch-mid', h('a.mail', { href: 'mailto:' + c.email }, c.email), h('p', c.reply)),
-        h('div.touch-do', JJ.goBtn(c.message, { onclick: function () { sheet.showModal(); } }, '.lite'), h('button.link', { type: 'button', onclick: cv }, c.cv)),
+        h('div.touch-do', JJ.goBtn(c.message, { onclick: function () { sheet.say.textContent = ''; sheet.showModal(); } }, '.lite'), h('button.link', { type: 'button', onclick: cv }, c.cv)),
         h('div.touch-end', h('a.link', { href: c.linkedin[1], target: '_blank', rel: 'noopener noreferrer' }, 'LinkedIn'), h('span', c.location),
           h('span.credit', s.credit))),
       sheet);
@@ -1525,7 +1525,7 @@
 
     /* Pictures of light are drawn when they come near; the night sea runs only while it is seen. */
     if (JJ.sea) {
-      var draw = function () { cards.querySelectorAll('canvas').forEach(function (e, i) { try { JJ.sea.light(e, s.priorities.items[i].light); } catch (x) {} }); };
+      var draw = function () { if (cards.scrollWidth > cards.clientWidth + 4) cards.tabIndex = 0; else cards.removeAttribute('tabindex'); cards.querySelectorAll('canvas').forEach(function (e, i) { try { JJ.sea.light(e, s.priorities.items[i].light); } catch (x) {} }); };
       near(cards, draw, '900px');
       var w = innerWidth; addEventListener('resize', function () { if (innerWidth !== w) { w = innerWidth; clearTimeout(draw.t); draw.t = setTimeout(draw, 250); } });
       /* The page opened with a sunrise. It ends with a sunset, at the pace of the reader's own hand. */
@@ -1541,6 +1541,11 @@
       }, { rootMargin: '120px' }).observe(touch);
     }
   };
+  /* A photo that did not arrive comes when the connection is back; until then its place is quiet water, not a broken picture. */
+  function load(img, data, name) {
+    img.style.visibility = 'hidden';
+    data.url(name).then(function (u) { img.src = u; img.style.visibility = ''; }, function () { addEventListener('online', function () { load(img, data, name); }, { once: true }); });
+  }
   function nightState() { return { horizon: innerWidth < 760 ? .5 : .56, sun: -.1, sunX: innerWidth < 760 ? .72 : .74, mist: .1, night: 1 }; }
   function near(el, fn, m) {
     var o = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { o.disconnect(); fn(); } }, { rootMargin: m }); o.observe(el);
@@ -1558,18 +1563,19 @@
       field('Message', h('textarea', { name: 'message', rows: 4, required: '' })),
       h('div.sheet-do', JJ.goBtn('Send', { type: 'submit' }), say));
     var d = h('dialog.sheet', { 'aria-label': c.message }, h('div.sheet-in', h('div.sheet-top', h('h3', c.message), h('button.x', { type: 'button', 'aria-label': 'Close', onclick: function () { d.close(); } }, JJ.icon('M6 6l12 12M18 6L6 18'))), f));
-    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    d.addEventListener('click', function (e) { if (e.target === d && down === d) d.close(); }); var down = null; d.addEventListener('pointerdown', function (e) { down = e.target; });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
+      ['name', 'message'].forEach(function (k) { f.elements[k].value = f.elements[k].value.trim(); });
       var bad = f.querySelector('input:invalid,textarea:invalid'); if (bad) { bad.focus(); say.textContent = bad.type === 'email' && bad.value ? 'Check the email address.' : 'Fill in every field.'; return; }
       var b = f.querySelector('.go'); b.disabled = true; say.textContent = 'Sending';
-      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      fetch('https://api.web3forms.com/submit', { method: 'POST', signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ access_key: s.mailKey, subject: '[juuri.me] ' + f.why.value, from_name: 'juuri.me contact form', name: f.elements.name.value, email: f.email.value, message: f.message.value }) })
         .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw 0; }); })
         .then(function () { say.textContent = 'Message sent.'; f.reset(); }, function () { say.textContent = 'Could not send. Email ' + c.email + ' directly.'; })
         .then(function () { b.disabled = false; });
     });
-    return d;
+    d.say = say; return d;
   }
   function field(name, input) { return h('label.field', h('span', name), input); }
 })();
@@ -1608,7 +1614,7 @@
     clock.append(place, ' ', digits); hero.append(clock);
 
     function state(ms) {
-      var a = altitude(ms), long = day.down - day.up, q = (ms - day.up) / long;      /* 0 at sunrise, 1 at sunset */
+      var a = altitude(ms), long = day.down - day.up, m0 = day.noon - 12 * H; ms = m0 + ((ms - m0) % (24 * H) + 24 * H) % (24 * H); var q = (ms - day.up) / long;      /* 0 at sunrise, 1 at sunset */
       var tall = high * (.42 + .58 * clamp(day.top / 45, 0, 1));
       if (innerWidth < 760) tall = high;                                            /* on a phone the sun stands over the photo */
       /* After sunset it passes under the horizon from right to left, so the night keeps a glow and the morning begins where the glow ends. */
@@ -1619,7 +1625,7 @@
     function draw() {
       var ms = Date.now() + off, s = state(ms), txt = fmt.format(ms);
       if (sea) sea.set(s, 0);
-      var d = s.night > .33; if (d !== dark) { dark = d; hero.dataset.dark = d; }
+      var d = s.night > .42; if (d !== dark) { dark = d; hero.dataset.dark = d; }
       hero.style.setProperty('--night', s.night.toFixed(2));
       if (txt !== shown) { shown = txt; digits.textContent = txt; clock.setAttribute('aria-valuetext', txt); clock.setAttribute('aria-valuenow', +txt.slice(0, 2) * 60 + +txt.slice(3)); }
     }
@@ -1640,7 +1646,7 @@
 
     /* One width of the screen is the day from edge to edge, so the sun stays with the finger. */
     var from = null;
-    hero.addEventListener('pointerdown', function (e) { if (e.button || e.target.closest('a,button')) return; from = { id: e.pointerId, x: e.clientX, y: e.clientY, off: off, on: false }; });
+    hero.addEventListener('pointerdown', function (e) { if (from || e.button || e.target.closest('a,button')) return; from = { id: e.pointerId, x: e.clientX, y: e.clientY, off: off, on: false }; });
     addEventListener('pointermove', function (e) {
       if (!from || e.pointerId !== from.id) return;
       var dx = e.clientX - from.x;
@@ -1654,6 +1660,7 @@
       if (k) { e.preventDefault(); to(goal + k * H); later(); } else if (e.key === 'Escape' || e.key === 'Home') { e.preventDefault(); home(1200); }
     });
     clock.addEventListener('blur', function () { if (goal) later(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && !paused && !off) draw(); });
     setInterval(function () { if (!off && !document.hidden && !paused) { if (Date.now() > day.noon + 12 * H) day = dayOf(Date.now()); draw(); } }, 15e3);
 
     function measure() {
@@ -1794,7 +1801,7 @@
     return b;
   }
 
-  function pdfButton(cv, data){
+  function pdfButton(cv, data, say){
     var a = h('a', 'go', [
       h('span', 'w', h('span', '', [h('span', 'cv-long', 'Download '), 'CV (PDF)'])),
       h('span', 'o', icon('down'))
@@ -1822,7 +1829,7 @@
         navigator.share({files: [file]}).catch(function(err){ if (err.name !== 'AbortError') { file = null; a.click(); } });
       } else if (!url) {
         e.preventDefault();
-        get().then(function(){ a.click(); }, function(){});
+        get().then(function(){ a.click(); }, function(){ say.text('No connection. Try again.'); });
       }
     });
     get().catch(function(){});
@@ -1875,7 +1882,7 @@
   function bar(cv, data, go){
     var back = round('cv-back', 'back', 'Back'), say = answer();
     back.addEventListener('click', function(){ go('profile'); });
-    return h('div', 'cv-bar', [back].concat(data.site.share ? h('div', 'cv-pass', [shareButton(cv, data, say), say.live]) : [], pdfButton(cv, data), say.field));
+    return h('div', 'cv-bar', [back].concat(data.site.share ? h('div', 'cv-pass', [shareButton(cv, data, say), say.live]) : [], pdfButton(cv, data, say), say.field));
   }
 
   JJ.cv = function(el, data, opt){
@@ -1890,7 +1897,7 @@
 (function () {
   var JJ = window.JJ = window.JJ || {};
   var $ = function (id) { return document.getElementById(id); };
-  var root = document.documentElement, data = null, sea = null, day = null, homeY = 0, cvDone = false;
+  var root = document.documentElement, data = null, sea = null, day = null, opener = null, homeY = 0, cvDone = false;
   var still = matchMedia('(prefers-reduced-motion:reduce)');
 
   JJ.MIST = { horizon: .6, sun: .34, sunX: .5, mist: 1, night: 0 };
@@ -1904,30 +1911,31 @@
   }
 
   function go(where) {
-    if (where === 'cv') { if (location.hash !== '#cv') { homeY = scrollY; location.hash = 'cv'; } }
+    if (where === 'cv') { location.hash = 'cv'; }
     else if (history.state && history.state.fromHome) history.back();
     else { history.replaceState(null, '', location.pathname + location.search); show(); }
   }
   function show() {
     var cv = location.hash === '#cv';
-    if (cv === show.at) return; show.at = cv;      /* hashchange and popstate both call */
+    if (cv === show.at) return; show.at = cv; if (cv && show.ran) { homeY = scrollY; opener = document.activeElement; }      /* hashchange and popstate both call */
     if (cv && !cvDone) { cvDone = true; JJ.cv($('cv'), data, { go: go }); }
     if (cv && !(history.state && history.state.fromHome) && show.ran) history.replaceState({ fromHome: 1 }, '');
     show.ran = true;
     var swap = function () {
-      $('home').hidden = cv; $('cv').hidden = !cv;
+      var d = document.querySelector('dialog[open]'); if (d) d.close(); $('home').hidden = cv; $('cv').hidden = !cv;
       if (day) day.pause(cv);
       if (!cv && sea) sea.resize();
       if (!cv && day) day.place();
-      scrollTo(0, cv ? 0 : homeY);
-      if (cv) { var t = $('cv').querySelector('h1'); if (t) t.focus({ preventScroll: true }); }
+      scrollTo(0, cv ? 0 : homeY); document.title = data.site.name + (cv ? ', CV' : '');
+      setTimeout(function () { var t = cv ? $('cv').querySelector('h1') : opener; if (t && t !== document.body) t.focus({ preventScroll: true }); });
     };
-    if (document.startViewTransition && !still.matches && data && show.swapped) document.startViewTransition(swap); else swap();
+    if (document.startViewTransition && !still.matches && data && show.swapped) document.startViewTransition(swap).ready.catch(function () {}); else swap();
     show.swapped = true;
   }
 
   function open(d, quiet) {
     data = d;
+    if (/^#k=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     JJ.profile({ hero: $('hero'), rest: $('rest') }, d, { go: go });
     root.dataset.open = quiet ? 'still' : 'rise';
     $('lock').inert = true;
@@ -1939,6 +1947,7 @@
   }
 
   function start() {
+    addEventListener('hashchange', function () { if (/^#k=./.test(location.hash)) location.reload(); });
     history.scrollRestoration = 'manual';
     if (JJ.sea) try { sea = JJ.sea.mount($('sea')); sea.set(JJ.MIST, 0); } catch (e) { sea = null; }
     var tick = 0;
@@ -1952,8 +1961,8 @@
     var m = /^#k=(.+)$/.exec(location.hash), key = '';
     if (m) try { key = decodeURIComponent(m[1]); } catch (e) { key = m[1]; }
     if (m) {
-      history.replaceState(null, '', location.pathname + location.search);
-      return JJ.vault.open(key, true).then(function (d) { open(d); if (JJ.lock.notify) JJ.lock.notify(d.site, 'Shared link'); }, ask);
+      var clean = function () { history.replaceState(null, '', location.pathname + location.search); };
+      return JJ.vault.open(key, true).then(function (d) { clean(); open(d); if (JJ.lock.notify) JJ.lock.notify(d.site, 'Shared link'); }, function (e) { if (e.message === 'code') clean(); ask(); });
     }
     JJ.vault.saved().then(function (d) { d ? open(d, true) : ask(); }, ask);
   }

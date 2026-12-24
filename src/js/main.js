@@ -2,7 +2,7 @@
 (function () {
   var JJ = window.JJ = window.JJ || {};
   var $ = function (id) { return document.getElementById(id); };
-  var root = document.documentElement, data = null, sea = null, day = null, homeY = 0, cvDone = false;
+  var root = document.documentElement, data = null, sea = null, day = null, opener = null, homeY = 0, cvDone = false;
   var still = matchMedia('(prefers-reduced-motion:reduce)');
 
   JJ.MIST = { horizon: .6, sun: .34, sunX: .5, mist: 1, night: 0 };
@@ -16,30 +16,31 @@
   }
 
   function go(where) {
-    if (where === 'cv') { if (location.hash !== '#cv') { homeY = scrollY; location.hash = 'cv'; } }
+    if (where === 'cv') { location.hash = 'cv'; }
     else if (history.state && history.state.fromHome) history.back();
     else { history.replaceState(null, '', location.pathname + location.search); show(); }
   }
   function show() {
     var cv = location.hash === '#cv';
-    if (cv === show.at) return; show.at = cv;      /* hashchange and popstate both call */
+    if (cv === show.at) return; show.at = cv; if (cv && show.ran) { homeY = scrollY; opener = document.activeElement; }      /* hashchange and popstate both call */
     if (cv && !cvDone) { cvDone = true; JJ.cv($('cv'), data, { go: go }); }
     if (cv && !(history.state && history.state.fromHome) && show.ran) history.replaceState({ fromHome: 1 }, '');
     show.ran = true;
     var swap = function () {
-      $('home').hidden = cv; $('cv').hidden = !cv;
+      var d = document.querySelector('dialog[open]'); if (d) d.close(); $('home').hidden = cv; $('cv').hidden = !cv;
       if (day) day.pause(cv);
       if (!cv && sea) sea.resize();
       if (!cv && day) day.place();
-      scrollTo(0, cv ? 0 : homeY);
-      if (cv) { var t = $('cv').querySelector('h1'); if (t) t.focus({ preventScroll: true }); }
+      scrollTo(0, cv ? 0 : homeY); document.title = data.site.name + (cv ? ', CV' : '');
+      setTimeout(function () { var t = cv ? $('cv').querySelector('h1') : opener; if (t && t !== document.body) t.focus({ preventScroll: true }); });
     };
-    if (document.startViewTransition && !still.matches && data && show.swapped) document.startViewTransition(swap); else swap();
+    if (document.startViewTransition && !still.matches && data && show.swapped) document.startViewTransition(swap).ready.catch(function () {}); else swap();
     show.swapped = true;
   }
 
   function open(d, quiet) {
     data = d;
+    if (/^#k=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     JJ.profile({ hero: $('hero'), rest: $('rest') }, d, { go: go });
     root.dataset.open = quiet ? 'still' : 'rise';
     $('lock').inert = true;
@@ -51,6 +52,7 @@
   }
 
   function start() {
+    addEventListener('hashchange', function () { if (/^#k=./.test(location.hash)) location.reload(); });
     history.scrollRestoration = 'manual';
     if (JJ.sea) try { sea = JJ.sea.mount($('sea')); sea.set(JJ.MIST, 0); } catch (e) { sea = null; }
     var tick = 0;
@@ -64,8 +66,8 @@
     var m = /^#k=(.+)$/.exec(location.hash), key = '';
     if (m) try { key = decodeURIComponent(m[1]); } catch (e) { key = m[1]; }
     if (m) {
-      history.replaceState(null, '', location.pathname + location.search);
-      return JJ.vault.open(key, true).then(function (d) { open(d); if (JJ.lock.notify) JJ.lock.notify(d.site, 'Shared link'); }, ask);
+      var clean = function () { history.replaceState(null, '', location.pathname + location.search); };
+      return JJ.vault.open(key, true).then(function (d) { clean(); open(d); if (JJ.lock.notify) JJ.lock.notify(d.site, 'Shared link'); }, function (e) { if (e.message === 'code') clean(); ask(); });
     }
     JJ.vault.saved().then(function (d) { d ? open(d, true) : ask(); }, ask);
   }

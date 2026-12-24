@@ -14,6 +14,11 @@
 | 24 Dec 2026 | "off the clock" stays, photo and handwriting | Joonatan likes it. The sailing text says the photo is at the top of the page, so it must stay there |
 | 24 Dec 2026 | **The living day.** The first screen shows the real light in Suvisaaristo at this minute (sun worked out from the date, no request). Pull sideways and the sun goes through its day, the clock with it. It returns to now by itself | Joonatan: it must be special, not a presentation. It is Joni's own view, and it gives "off the clock" a second meaning |
 | 24 Dec 2026 | One new small line: `Suvisaaristo` and the time | The wallpaper reference has it, and without it nobody would know that the light is real |
+| 24 Dec 2026 | Credit at the foot: `Made by his son, Joonatan`. No company name | Joonatan |
+| 24 Dec 2026 | The page ends with a sunset that follows the reader's scroll | It opens with a sunrise. Design review |
+| 24 Dec 2026 | One horizon at the same height through the three priority cards; the sun's path stays beside the sailing photo | Design review: the line jumped and the sun hid behind the photo |
+| 24 Dec 2026 | The sailing photo is shown a little darker as evening falls. CSS only, the file is untouched | A noon photo on a night sea broke the idea |
+| 24 Dec 2026 | Each logo once. "Write a message" is the button at the end, the CV a link there | Design review |
 
 ## Open, for Joni or Joonatan
 

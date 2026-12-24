@@ -114,7 +114,7 @@
     return b;
   }
 
-  function pdfButton(cv, data){
+  function pdfButton(cv, data, say){
     var a = h('a', 'go', [
       h('span', 'w', h('span', '', [h('span', 'cv-long', 'Download '), 'CV (PDF)'])),
       h('span', 'o', icon('down'))
@@ -142,7 +142,7 @@
         navigator.share({files: [file]}).catch(function(err){ if (err.name !== 'AbortError') { file = null; a.click(); } });
       } else if (!url) {
         e.preventDefault();
-        get().then(function(){ a.click(); }, function(){});
+        get().then(function(){ a.click(); }, function(){ say.text('No connection. Try again.'); });
       }
     });
     get().catch(function(){});
@@ -195,7 +195,7 @@
   function bar(cv, data, go){
     var back = round('cv-back', 'back', 'Back'), say = answer();
     back.addEventListener('click', function(){ go('profile'); });
-    return h('div', 'cv-bar', [back].concat(data.site.share ? h('div', 'cv-pass', [shareButton(cv, data, say), say.live]) : [], pdfButton(cv, data), say.field));
+    return h('div', 'cv-bar', [back].concat(data.site.share ? h('div', 'cv-pass', [shareButton(cv, data, say), say.live]) : [], pdfButton(cv, data, say), say.field));
   }
 
   JJ.cv = function(el, data, opt){
