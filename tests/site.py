@@ -79,14 +79,19 @@ def the_flight_says_every_place(b, c):
     v, p = home(b, c); assert p.evaluate("document.querySelector('.map').classList.contains('plain')") and all(p.locator(".map-stop h3").nth(i).is_visible() for i in range(3)) and p.locator(".map-what").nth(1).is_visible(); v.x.close()
     for w, h in ((1440, 900), (390, 844)):
         x = b.new_context(viewport={"width": w, "height": h}); p = x.new_page(); err = []; p.on("pageerror", lambda e: err.append(str(e))); p.goto(c.url + "#k=" + c.code); p.wait_for_selector("#hero h1"); p.wait_for_timeout(4500)
-        at = lambda k: p.evaluate("k=>JJ.map.at()[k]", k); assert at("pos") == 0, "it plays before anybody sees it"
-        p.evaluate("scrollTo(0,document.querySelector('.map').getBoundingClientRect().top+scrollY)"); until(lambda: at("pos") > .3, 60)      # by itself
-        p.click(".map-hold"); s = at("pos"); p.wait_for_timeout(500); assert not at("playing") and abs(at("pos") - s) < .01
-        p.locator(".map-go").nth(1).click(); until(lambda: not at("jumping") and "2003" in p.inner_text(".map-p.on"), 30); assert p.locator(".map-go[aria-current]").inner_text() == "2003"      # a tap flies there
-        said = []
-        for s, on in at("keys"): p.evaluate("s=>JJ.map.at(s)", s); assert p.locator(".map-p.on").count() == 1; said.append(p.locator(".map-p.on").text_content())
-        assert all(any(t in q for q in said) for t in ("Some years away", "2001", "2003", "2005", "Studied")), said
-        p.click(".map-hold"); until(lambda: at("pos") < 2 or at("jumping"), 20); assert not err, err; x.close()
+        at = lambda k: p.evaluate("k=>JJ.map.at()[k]", k); assert at("on") == -1, "it begins before anybody sees it"
+        keys, on = at("keys"), lambda: p.inner_text(".map-p.on"); assert keys == ["studies", "title", "2001", "2003", "2005"], "the years end today, the studies come first"
+        go = lambda s: p.evaluate("s=>scrollTo(0,document.querySelector('.map').getBoundingClientRect().top+scrollY+s*document.querySelector('.map-stage').clientHeight)", s)
+        go(0); until(lambda: at("ready")[0] and at("on") == 0 and "Studied" in on(), 60)      # the scroll chooses the chapter
+        go(at("long")); until(lambda: at("on") == 4 and at("chapter") == 4 and "2005" in on(), 30); go(at("long") * .3); until(lambda: at("on") == 1 and "Some years away" in on(), 30)
+        assert p.locator(".map-go[aria-current]").count() == 0
+        p.locator(".map-years .map-go").nth(1).click(); until(lambda: at("on") == 3 and "2003" in on() and p.locator(".map-go[aria-current]").inner_text() == "2003", 30)      # a tap scrolls the page there
+        def still():
+            was = -1
+            while was != p.evaluate("scrollY"): was = p.evaluate("scrollY"); p.wait_for_timeout(400)
+        still(); assert at("chapter") == at("target") == 3; p.keyboard.press("ArrowRight"); until(lambda: at("chapter") == 4 and at("on") == 4, 30); still()
+        for i, t in enumerate(("Studied", "Some years away", "2001", "2003", "2005")): p.evaluate("i=>JJ.map.at(i)", i); assert p.locator(".map-p.on").count() == 1 and t in on() and at("chapter") == i and not at("moving"), (i, on(), p.evaluate("JJ.map.at()"))
+        assert all(q["width"] >= 43.5 and q["height"] >= 44 for q in (p.locator(".map-go").nth(i).bounding_box() for i in range(4))); assert not err, err; x.close()
 
 
 @test
