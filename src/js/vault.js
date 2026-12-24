@@ -94,13 +94,21 @@
     return { site: p.site, cv: p.cv, url: function (n) { var f = pick(p.files, n); return f ? Promise.resolve(f) : Promise.reject(new Error('no file ' + n)); } };
   }
 
+  /* The key in the share link is another one than the code: it opens the content key that lies in key.json. */
+  function byLink(key, k) {
+    if (!k.link) return Promise.reject(new Error('code'));
+    return decrypt(key, k, 'link', bytes(k.link).buffer).then(function (raw) { return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']); });
+  }
+
   JJ.vault = {
     warm: function () { load().catch(function () {}); },
     open: function (code, remember) {
       return load().then(function (v) {
         return derive(code, v.k).then(function (key) {
-          return data(key, v).catch(function () { throw new Error('code'); }).then(function (d) {
-            if (remember) keep(key, v.k);
+          return data(key, v).catch(function () {
+            return byLink(key, v.k).then(function (k2) { key = k2; return data(key, v); }).catch(function () { throw new Error('code'); });
+          }).then(function (d) {
+            if (remember) d.kept = keep(key, v.k);
             return d;
           });
         });

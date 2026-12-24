@@ -66,11 +66,12 @@
     if (sea && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { sea.pause(!e[0].isIntersecting); if (day && location.hash !== '#cv') day.pause(!e[0].isIntersecting); }).observe($('stage'));
 
     if (window.JJ_PREVIEW && location.hash !== '#lock') return JJ.vault.saved().then(function (d) { open(d, true); });
-    var m = /^#k=(.+)$/.exec(location.hash), key = '';
+    var m = /^#k=(.+)$/.exec(location.hash) || /[?&]k=([^&]+)/.exec(location.search), key = '';
     if (m) try { key = decodeURIComponent(m[1]); } catch (e) { key = m[1]; }
     if (m) {
-      var clean = function () { history.replaceState(null, '', location.pathname + location.search); };
-      return JJ.vault.open(key, true).then(function (d) { clean(); open(d); if (JJ.lock.notify) JJ.lock.notify(d.site, 'Shared link'); }, function (e) { if (e.message === 'code') clean(); ask(); });
+      var clean = function () { history.replaceState(history.state, '', location.pathname + (location.hash === '#cv' ? '#cv' : '')); };
+      return JJ.vault.open(key, true).then(function (d) { open(d); d.kept.then(function (kept) { if (kept) clean(); });      /* a browser that keeps nothing needs the key again on a reload */
+        if (JJ.lock.notify) JJ.lock.notify(d.site, 'Shared link'); }, function (e) { if (e.message === 'code') clean(); ask(); });
     }
     JJ.vault.saved().then(function (d) { d ? open(d, true) : ask(); }, ask);
   }

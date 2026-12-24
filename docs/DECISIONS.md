@@ -6,8 +6,8 @@
 | 24 Dec 2026 | One idea carries the design: **one horizon**. See `PLAN.md` | Joni sails, lives in the archipelago and works with energy. Sea and sun say both without a stock photo |
 | 24 Dec 2026 | The whole site stays behind the code, as before | It was changed to that on purpose in May 2026. One switch if Joni wants the front page open |
 | 24 Dec 2026 | The lock is real: content, photos and the PDF are AES-GCM files, opened in the browser | The old check compared the code in the page source, and everything lay open beside it |
-| 24 Dec 2026 | The old access code and old share link are retired for good | They were readable in the public source and still are in the history |
-| 24 Dec 2026 | A share link is `/#k=<code>`. The part after `#` never reaches a server or its logs | The old one used `?k=` |
+| 24 Dec 2026 | **The old share link goes on working**, the old password does not | Joonatan, 22.06: it has to stay the same link. The cost: its key can be read in this repo's public history, so whoever looks there can open the site. Before, this row said both were retired |
+| 24 Dec 2026 | The share link is `/?k=<key>`, its own key and not the password. `node tools/vault.mjs link` sets it, `new` carries it over | The link Joni has already sent looks like that. `/#k=<code>` works as well |
 | 24 Dec 2026 | The build writes `index.html`, `a/` and `v/` into the repo root and they are committed | Merge to `main` is the release on today's GitHub Pages, with no hosting change |
 | 24 Dec 2026 | Stock photos (plant in a banknote, stairs, light bulb) are gone, drawn light instead | They were what dated the page most |
 | 24 Dec 2026 | The running logo strip is gone. Each logo stands once, beside the job or school it belongs to | Movement without meaning |

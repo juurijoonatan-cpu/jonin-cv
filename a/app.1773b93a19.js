@@ -799,13 +799,21 @@
     return { site: p.site, cv: p.cv, url: function (n) { var f = pick(p.files, n); return f ? Promise.resolve(f) : Promise.reject(new Error('no file ' + n)); } };
   }
 
+  /* The key in the share link is another one than the code: it opens the content key that lies in key.json. */
+  function byLink(key, k) {
+    if (!k.link) return Promise.reject(new Error('code'));
+    return decrypt(key, k, 'link', bytes(k.link).buffer).then(function (raw) { return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']); });
+  }
+
   JJ.vault = {
     warm: function () { load().catch(function () {}); },
     open: function (code, remember) {
       return load().then(function (v) {
         return derive(code, v.k).then(function (key) {
-          return data(key, v).catch(function () { throw new Error('code'); }).then(function (d) {
-            if (remember) keep(key, v.k);
+          return data(key, v).catch(function () {
+            return byLink(key, v.k).then(function (k2) { key = k2; return data(key, v); }).catch(function () { throw new Error('code'); });
+          }).then(function (d) {
+            if (remember) d.kept = keep(key, v.k);
             return d;
           });
         });
@@ -2067,7 +2075,7 @@
   }
 
   function shareButton(cv, data, say){
-    var link = location.origin + location.pathname + '#k=' + data.site.share;
+    var link = location.origin + location.pathname + data.site.share;
     var sheet = !!navigator.share && matchMedia('(pointer:coarse)').matches;
     var label = sheet ? 'Share link' : 'Copy share link', timer;
     var b = tool('cv-share', label, [JJ.icon(sheet ? SHARE : CHAIN), JJ.icon(DONE)]);
@@ -2203,11 +2211,12 @@
     if (sea && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { sea.pause(!e[0].isIntersecting); if (day && location.hash !== '#cv') day.pause(!e[0].isIntersecting); }).observe($('stage'));
 
     if (window.JJ_PREVIEW && location.hash !== '#lock') return JJ.vault.saved().then(function (d) { open(d, true); });
-    var m = /^#k=(.+)$/.exec(location.hash), key = '';
+    var m = /^#k=(.+)$/.exec(location.hash) || /[?&]k=([^&]+)/.exec(location.search), key = '';
     if (m) try { key = decodeURIComponent(m[1]); } catch (e) { key = m[1]; }
     if (m) {
-      var clean = function () { history.replaceState(null, '', location.pathname + location.search); };
-      return JJ.vault.open(key, true).then(function (d) { clean(); open(d); if (JJ.lock.notify) JJ.lock.notify(d.site, 'Shared link'); }, function (e) { if (e.message === 'code') clean(); ask(); });
+      var clean = function () { history.replaceState(history.state, '', location.pathname + (location.hash === '#cv' ? '#cv' : '')); };
+      return JJ.vault.open(key, true).then(function (d) { open(d); d.kept.then(function (kept) { if (kept) clean(); });      /* a browser that keeps nothing needs the key again on a reload */
+        if (JJ.lock.notify) JJ.lock.notify(d.site, 'Shared link'); }, function (e) { if (e.message === 'code') clean(); ask(); });
     }
     JJ.vault.saved().then(function (d) { d ? open(d, true) : ask(); }, ask);
   }

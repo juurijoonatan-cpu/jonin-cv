@@ -1,5 +1,5 @@
 """python3 tests/lock.py [part of a name]: the lock, in a throwaway copy with an invented person."""
-import http.server, json, re, sys, time, traceback, urllib.parse
+import http.server, json, re, subprocess, sys, time, traceback, urllib.parse
 from playwright.sync_api import sync_playwright
 from person import ARGS, CHROME, CV, ROOT, SITE, Copy, run, wrong
 
@@ -94,6 +94,23 @@ def share_link(b, c):
     v = Page(b, c); p = v.go("#k=" + wrong(c.code)); p.wait_for_selector(".lk"); assert "k=" not in p.url; v.clean()
     v = Page(b, c); p = v.go("#k=%E0%A4%A"); p.wait_for_selector(".lk", timeout=5000); v.clean()
     assert not any(c.code in h for h in c.hits), "the code reached the server"
+
+
+@test
+def the_old_link_goes_on(b, c):
+    key = "Old-link_key7"
+    subprocess.run(["node", "tools/vault.mjs", "link"], cwd=c.at, input=key, text=True, check=True, capture_output=True)
+    v = Page(b, c); p = v.go("?k=" + key); v.opened(); p.wait_for_timeout(400); assert "k=" not in p.url
+    p.evaluate("scrollTo(0, 3000)"); p.wait_for_timeout(300); p.reload(); v.opened(); p.wait_for_timeout(500)
+    assert p.evaluate("scrollY") == 0, "a reload does not start from the top"
+    assert p.locator(".lk").count() == 0; v.clean()
+    v = Page(b, c); v.go(); v.sign(c.code); v.opened(); v.clean()                 # the password still works beside it
+    v = Page(b, c); p = v.go("?k=" + wrong(key)); p.wait_for_selector(".lk"); assert "k=" not in p.url; v.clean()
+    v = Page(b, c, init="Object.defineProperty(window,'indexedDB',{get(){throw 0}})"); p = v.p
+    v.go("?k=" + key); v.opened(); p.wait_for_timeout(300); p.reload(); v.opened(); v.clean()     # nothing can be kept: the reload still opens
+    was = (c.at / "v/key.json").read_text(); run(c.at, "node", "tools/vault.mjs", "new"); c.code = (c.at / ".pass").read_text().strip()
+    assert was != (c.at / "v/key.json").read_text()
+    v = Page(b, c); v.go("?k=" + key); v.opened(); v.clean()                        # a new password does not break the link
 
 
 @test

@@ -143,7 +143,7 @@
   }
 
   function shareButton(cv, data, say){
-    var link = location.origin + location.pathname + '#k=' + data.site.share;
+    var link = location.origin + location.pathname + data.site.share;
     var sheet = !!navigator.share && matchMedia('(pointer:coarse)').matches;
     var label = sheet ? 'Share link' : 'Copy share link', timer;
     var b = tool('cv-share', label, [JJ.icon(sheet ? SHARE : CHAIN), JJ.icon(DONE)]);

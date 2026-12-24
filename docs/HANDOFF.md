@@ -9,7 +9,7 @@ Last changed 24 Dec 2026, 17.35 (Paris).
 1. Joonatan tries the private preview on his own iPhone: is the water smooth, does everything fit, is the map smooth?
 2. Mend what the real phone shows. **Look at every phone change in WebKit too** (`tests/webkit.py`, how to is in the file).
 3. Joni reads it and decides the open questions in `DECISIONS.md`. New among them: the last line of the AI section (that he uses Claude himself, chores included; the words come from Joonatan), and Olkiluoto as the place for 2025.
-4. Go live: merge `redesign` into `main` when Joonatan says so. The new code starts to work, the old code and old links stop. Send Joni the new code or a share link. Then sign in once, to see that the mail arrives.
+4. **Live since 24 Dec 2026, 22.30.** `main` is the live site: work on `redesign`, merge when Joonatan says so. Still to do by a person: sign in once and see that the mail comes to Joni.
 5. Real photos (list below).
 
 **Known and left as it is**

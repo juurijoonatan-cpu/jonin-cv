@@ -33,12 +33,15 @@ if (c) {
   }
   for (const b of c.files.values()) originals.add(hash(b));
 }
+let link = '';
+if (code) try { link = ((await openVault(code)).index.site.share || '').replace(/^\?k=|^#k=.*/, ''); } catch { /* told further down */ }
 const secrets = codeN ? [code, codeN].flatMap((s) => [Buffer.from(s).toString('base64').replace(/=+$/, ''), Buffer.from(s).toString('hex')]) : [];
 
 function look(where, buf) {
   if (originals.has(hash(buf))) bad.add(`${where}: is an open copy of a file in content/files/`);
   const text = buf.toString('utf8'), p = plain(text);
   if (codeN && (p.includes(codeN) || secrets.some((s) => text.includes(s)))) bad.add(`${where}: holds the access code`);
+  if (link && text.includes(link)) bad.add(`${where}: holds the key of the share link`);
   if (/\bk=[a-z]{4}-?[a-z]{4}-?[a-z]{4}\b/i.test(text)) bad.add(`${where}: looks like it holds a share link`);
   if (buf.includes(0)) return; // the rest is about words
   if (/(?:\+|00)358[\s()-]*\d(?:[\s-]?\d){6,}|(?<![\w.,-])0(?:4\d|50)[ -]?\d{3}[ -]?\d{3,4}(?![\w.])/.test(text)) bad.add(`${where}: holds a phone number`);
@@ -96,7 +99,7 @@ const V = path.join(ROOT, 'v');
 if (!fs.existsSync(path.join(V, 'key.json'))) bad.add('There is no v/: the page would have nothing to open. Run "node tools/vault.mjs new".');
 else {
   const k = JSON.parse(fs.readFileSync(path.join(V, 'key.json'), 'utf8'));
-  if (Object.keys(k).join() !== 'v,salt,iter,index' || k.iter < 600000) bad.add('v/key.json is not what tools/vault.mjs writes.');
+  if (!/^v,salt,iter,index(,link)?$/.test(Object.keys(k).join()) || k.iter < 600000 || ('link' in k && Buffer.from(k.link, 'base64').length !== 60)) /* link: IV 12, key 32, tag 16 */ bad.add('v/key.json is not what tools/vault.mjs writes.');
   if (code) try {
     const vault = await openVault(code), names = new Set(['key.json', vault.k.index]);
     for (const n of Object.keys(vault.index.files)) { await vault.file(n); names.add(vault.index.files[n].f); }
