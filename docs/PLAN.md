@@ -46,6 +46,8 @@ tests/              lock.py and site.py, Playwright in Chrome
 | `vault.js` | `JJ.vault.open(code, remember)` → Promise `{site, cv, url(name)}`, rejects with `Error('code')` on a wrong code. `JJ.vault.saved()` → same or null. `JJ.vault.forget()`. `url(name)` → Promise of a blob URL |
 | `lock.js` | `JJ.lock.show(el, {sea, onOpen(data)})` |
 | `map.js` | `JJ.map(el, site.abroad)` |
+| `line.js` | `JJ.line(el, text, {pics})`: the first sentence walks, the rest stands under it |
+| `profile.js` | `JJ.track(el, fn(top, height, H, W))`: everything that follows the scroll; `JJ.grow(el)`: a dark stage grows to the whole screen |
 | `ai.js` | `JJ.ai(el, site.ai)`, frames in `JJ.hand` |
 | `profile.js` | `JJ.profile(el, data, {go})`; also `JJ.grow(el)`: a dark stage grows from a card to the whole screen |
 | `cv.js` | `JJ.cv(el, data, {go})` |

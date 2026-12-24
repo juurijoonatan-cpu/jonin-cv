@@ -31,13 +31,13 @@
 
     /* in screens of scroll: held for LONG; the line is already moving while its stage comes in, and still moving when it leaves */
     var LONG = 1.2, IN = -.6, OUT = .45, S = 11;
-    var W = 0, V = 0, edge = 0, from = 0, to = 0, soft = 1, pos = IN, want = IN, vel = 0, frame = 0, before = 0, near = false, dead = false, first = true;
+    var END = 1, fit = 1, tail = 0, home = 0, W = 0, V = 0, edge = 0, from = 0, to = 0, soft = 1, pos = IN, want = IN, vel = 0, frame = 0, before = 0, near = false, dead = false, first = true;
 
     function measure(){
       if (dead || !stage.clientHeight) return;
-      V = stage.clientWidth; LONG = V < 700 ? 1 : 1.2; IN = V < 700 ? -.2 : -.6; hold.style.setProperty('--long', LONG);
+      V = stage.clientWidth; LONG = V < 700 ? 1.35 : 1.2; END = LONG - (V < 700 ? .45 : .12); IN = V < 700 ? -.2 : -.6; hold.style.setProperty('--long', LONG);
       var fs = parseFloat(getComputedStyle(run).fontSize), last = run.lastChild.offsetWidth, gut = Math.max(28, V * .06, (V - last) / 2);
-      W = run.offsetWidth; soft = fs * 1.5;
+      W = run.offsetWidth; soft = fs * 1.5; fit = Math.min(1, (V - 48) / last); tail = run.lastChild.offsetLeft; home = (V - last * fit) / 2 - tail * fit;
       letters.forEach(function(l){ l.x = l.e.offsetLeft + l.e.offsetWidth / 2; });
       cards.forEach(function(c){ c.x = c.e.offsetLeft + c.e.offsetWidth / 2; c.fs = fs; });
       edge = stage.firstChild.offsetLeft; from = V * .9; to = Math.min(gut, V - gut - W);
@@ -46,10 +46,12 @@
     function draw(){
       if (!W) return;
       /* even until the last word stands whole on the screen, then it only drifts: d is how far past that point the reader is */
-      var p = (pos - IN) / (LONG + OUT - IN), end = LONG - .12, d = Math.max(0, pos - end), x = from + (to - from) * (Math.min(pos, end) - IN) / (end - IN) - V * .025 * (1 - Math.exp(-d * 5));
+      var p = (pos - IN) / (LONG + OUT - IN), end = END, d = Math.max(0, pos - end), x = from + (to - from) * (Math.min(pos, end) - IN) / (end - IN) - V * .025 * (1 - Math.exp(-d * 5));
       /* the light: it waits near the left edge for the first letter, walks across the screen faster than the line goes, and is past the last one when the line has come */
-      var q = clamp((pos + .12) / (LONG + .04), 0, 1), f = V * .2 + (W + soft + to - V * .2) * q - x;
-      run.style.transform = 'translate3d(' + (x - edge).toFixed(1) + 'px,0,0)';
+      var q = clamp((pos + .12) / (end + .16), 0, 1), f = V * .2 + (W + soft + to - V * .2) * q - x;
+      /* where the last word is wider than the screen, the reader steps back until all of it is there */
+      var e = fit < 1 ? clamp((pos - end) / (LONG - .06 - end), 0, 1) : 0; e = e * e * (3 - 2 * e);
+      run.style.transform = 'translate3d(' + (x + (home - x) * e - edge).toFixed(1) + 'px,0,0)' + (e ? ' scale(' + (1 + (fit - 1) * e).toFixed(4) + ')' : '');
       for (var i = 0; i < letters.length; i++) { var l = letters[i], s = Math.round(clamp((f - l.x) / soft, 0, 1) * STEPS); if (s !== l.s) { l.s = s; l.e.style.color = INK[s]; } }
       cards.forEach(function(c){
         var u = (x + c.x) / V - .5, on = u > -.9 && u < .9; if (!on && !c.on) return; c.on = on;

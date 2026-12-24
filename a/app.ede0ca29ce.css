@@ -364,7 +364,7 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
 .line-card i:nth-child(2){right:-46vmax;top:44%;width:124vmax;height:124vmax;background:linear-gradient(196deg,#fff 3%,#e9eef0 40%);box-shadow:0 -2vmax 7vmax rgba(74,98,110,.13)}
 .line-card i:nth-child(3){left:-20vmax;top:72%;width:132vmax;height:132vmax;background:linear-gradient(176deg,#fff 2%,#eff3f4 26%);box-shadow:0 -2vmax 6vmax rgba(74,98,110,.12)}
 .line-say{position:absolute;left:0;top:50%;margin:0;white-space:nowrap;font-size:clamp(118px,min(16.5vw,34vh),320px);font-weight:330;line-height:1;letter-spacing:-.058em;text-wrap:nowrap;translate:0 -54%}
-.line-run{position:relative;display:block;width:max-content;will-change:transform;-webkit-user-select:none;user-select:none}
+.line-run{position:relative;transform-origin:0 50%;display:block;width:max-content;will-change:transform;-webkit-user-select:none;user-select:none}
 .line-pic{display:inline-block;height:.86em;aspect-ratio:var(--ar);margin:0 .03em 0 .07em;vertical-align:-.13em;will-change:transform}
 .line-pic>span{display:block;height:100%;border-radius:.1em;overflow:hidden;background:var(--deep);box-shadow:0 .05em .1em rgba(20,34,42,.14),0 .16em .36em rgba(20,34,42,.24)}
 .line-pic img{width:112%;max-width:none;height:100%;margin-left:-6%;object-fit:cover}

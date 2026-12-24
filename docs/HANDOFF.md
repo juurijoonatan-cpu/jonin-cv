@@ -1,14 +1,14 @@
 # Handoff: start here
 
-Last changed 24 Dec 2026, 16.20 (Paris).
+Last changed 24 Dec 2026, 17.35 (Paris).
 
-**State:** the new site is whole on the branch `redesign` and has 28 tests in Chrome (16 for the lock, 12 for the site; after the last change only those it touches were run). A design review (12 findings) and a break test (15 faults) are done and mended. The live site (`main`) is untouched. After that: new priority cards (shore, butterfly and eagle, coins), the map became a flight over the Earth at night, the CV went back to the old layout, a robot hand for AI, colour logos, a contact part without a form. Nobody works on any file right now.
+**State:** the new site is whole on the branch `redesign` and has 29 tests in Chrome (16 for the lock, 13 for the site, all passed on 24 Dec 2026, 17.30). A design review (12 findings) and a break test (15 faults) are done and mended. The live site (`main`) is untouched. After that: new priority cards (shore, butterfly and eagle, coins), all three on one misty morning, one sentence that walks across the screen (`line.*`), the map became a flight over the Earth at night, the CV went back to the old layout, a robot hand for AI, colour logos, a contact part without a form. Nobody works on any file right now.
 
 **Next**
 0. **Open: the family photo.** `hidden()` in `profile.js` lets words of a text hold a photo (`"hide": {"words", "photo", "alt"}` on an item of `outside.items`, the file in `content/files/`). None is set. Joonatan tried one that shows a child and the home: it goes in only after a yes from everyone in it, as v/ is in a public repo and stays in its history.
 1. Joonatan tries the private preview on his own iPhone: is the water smooth, does everything fit, is the map smooth?
 2. Mend what the real phone shows. Safari has never been tested: its engine could not be installed here.
-3. Joni reads it and decides the open questions in `DECISIONS.md`. New among them: the fourth line of the AI section, and Olkiluoto as the place for 2025.
+3. Joni reads it and decides the open questions in `DECISIONS.md`. New among them: the last line of the AI section (that he uses Claude himself, chores included; the words come from Joonatan), and Olkiluoto as the place for 2025.
 4. Go live: merge `redesign` into `main` when Joonatan says so. The new code starts to work, the old code and old links stop. Send Joni the new code or a share link. Then sign in once, to see that the mail arrives.
 5. Real photos (list below).
 
@@ -25,7 +25,9 @@ Last changed 24 Dec 2026, 16.20 (Paris).
 | Sea and lights | `sea.js` | done. Not tested: speed on a real phone |
 | Vault, lock, build, checks | `tools/vault.mjs`, `tools/check.mjs`, `vault.js`, `lock.*`, `build.mjs`, `tests/` | done |
 | Earth and the flight | `map.*`, `tools/render/earth.py` | done, looked at in 6 sizes. Not tested: speed on a real phone |
-| AI, the hand | `ai.*`, `src/hand/`, `tools/render/hand.py` | done, looked at at 390 and 1440. Not tested: speed on a real phone |
+| Walking sentence | `line.*` | done, looked at at 390, 820 and 1440 |
+| Priority cards | `card()`, `flight()`, `coins()` in `profile.js`, `tools/render/lake.py`, `coins.py` | done, looked at at 390 and 1440 |
+| AI, the hand | `ai.*`, `src/hand/`, `tools/render/hand_film.py`, `sharpen.py` (`hand.py` is the old render) | done, looked at at 390 and 1440. Not tested: speed on a real phone |
 | CV | `cv.*` | the old layout, prints on 3 pages |
 
 **Not tested anywhere yet: Safari, a real phone, a screen reader, a real mail.**
@@ -35,7 +37,7 @@ Last changed 24 Dec 2026, 16.20 (Paris).
 ```
 npm run build      # src + v → index.html, a/ (needs no code). Always before a push
 npm run check      # nothing private in the commit, build is fresh
-npm test           # 28 tests (Python Playwright, Chrome)
+npm test           # 29 tests (Python Playwright, Chrome)
 npm run unlock     # v/ → content/, needs the code in .pass or SITE_PASS
 npm run lock       # content/ → v/ after editing texts or photos
 npm run preview    # out/preview.html, everything open. Private, never commit

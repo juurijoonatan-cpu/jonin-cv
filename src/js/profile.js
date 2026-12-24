@@ -64,7 +64,7 @@
     var p = ['l', 'r', 'tl', 'tr', 'bl', 'br'].map(function (n) { return h('i.' + n); }), box = h('div.sides', { 'aria-hidden': 'true' }, p), was = '';
     el.append(box);
     JJ.track(el, function (top, high, H, W) {
-      var k = Math.max(0, Math.min(1, Math.max(top / H, (H - top - high) / H))), m = Math.max(12, Math.min(90, W * .055)) * k * (2 - k), r = Math.min(1, k * 3.2) * Math.max(28, Math.min(52, W * .034));
+      var k = Math.max(0, Math.min(1, Math.max(top / H, (H - top - high) / H))), m = (W < 700 ? 11 : Math.min(90, W * .055)) * k * (2 - k), r = Math.min(1, k * 3.2) * Math.max(28, Math.min(52, W * .034));
       var now = k < .001 ? '' : m.toFixed(1) + ' ' + r.toFixed(1); if (now === was) return;
       if (!now !== !was) box.style.visibility = now ? 'visible' : 'hidden'; was = now; if (!now) return;
       p.forEach(function (e, i) { e.style.transform = i < 2 ? 'scaleX(' + (m / 100).toFixed(4) + ')' : 'translate3d(' + (i % 2 ? -m : m).toFixed(1) + 'px,0,0) scale(' + (r / 52).toFixed(4) + ')'; });
