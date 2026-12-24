@@ -107,7 +107,7 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
   .role,.out-g{grid-template-columns:minmax(0,1fr)}
   .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--edge);scrollbar-width:none;overscroll-behavior-x:contain}
   .cards::-webkit-scrollbar{display:none}
-  .card{flex:0 0 min(82vw,340px);min-height:500px;scroll-snap-align:center}
+  .card{flex:0 0 min(82vw,340px);min-height:570px;scroll-snap-align:center}
   .track li{grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:start}
   .track li>div{grid-column:1/-1;grid-row:2}.track .marks{grid-row:1;grid-column:2;min-height:26px;--k:.8}
   .track .marks .logo{height:calc(var(--lh)*.78)}
@@ -115,7 +115,7 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
   .sheet{width:100%;margin:auto 0 0;border-radius:var(--r-card) var(--r-card) 0 0}
 }
 @media(max-width:359px){.clock{letter-spacing:-.03em}.clock .t{margin-left:.1em}.notch .w{padding:0 14px}}
-@media(min-width:760px) and (max-width:1023px){.role{grid-template-columns:minmax(0,1fr)}.h-photo{--w:min(46vw,calc(44*var(--sh)))}.cards .card p{font-size:16px}}
+@media(min-width:760px) and (max-width:1099px){.card{min-height:630px}.role{grid-template-columns:minmax(0,1fr)}.h-photo{--w:min(46vw,calc(44*var(--sh)))}.cards .card p{font-size:16px}}
 @media(max-width:759px){
   #hero::before{height:42%;background:linear-gradient(transparent,rgba(14,27,34,.38) 50%)}
   #stage{height:auto;min-height:max(100svh,calc(620px + env(safe-area-inset-top,0px)))}#hero{position:relative;min-height:max(100svh,calc(620px + env(safe-area-inset-top,0px)))}
