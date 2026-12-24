@@ -32,6 +32,12 @@
     return loading;
   }
 
+  // The texts may name a file with or without its ending: joni-sailing is joni-sailing.webp
+  function pick(files, name) {
+    var k = Object.keys(files).filter(function (f) { return f === name || f.replace(/\.\w+$/, '') === name; })[0];
+    return k && files[k];
+  }
+
   function decrypt(key, k, name, buf) {
     return crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(buf, 0, 12), additionalData: enc.encode('jj:' + k.v + ':' + name) }, key, new Uint8Array(buf, 12));
   }
@@ -46,7 +52,7 @@
       return {
         site: d.site, cv: d.cv,
         url: function (name) {
-          var f = Object.prototype.hasOwnProperty.call(d.files, name) && d.files[name];
+          var f = pick(d.files, name);
           if (!f) return Promise.reject(new Error('no file ' + name));
           if (!urls[name]) {
             urls[name] = get(f.f).then(function (b) { return decrypt(key, v.k, f.f, b); }).then(function (p) {
@@ -85,7 +91,7 @@
   function preview() {
     var p = window.JJ_PREVIEW;
     if (!p || location.hash === '#lock') return null;
-    return { site: p.site, cv: p.cv, url: function (n) { return p.files[n] ? Promise.resolve(p.files[n]) : Promise.reject(new Error('no file ' + n)); } };
+    return { site: p.site, cv: p.cv, url: function (n) { var f = pick(p.files, n); return f ? Promise.resolve(f) : Promise.reject(new Error('no file ' + n)); } };
   }
 
   JJ.vault = {

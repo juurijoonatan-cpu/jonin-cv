@@ -22,6 +22,7 @@
   }
   function show() {
     var cv = location.hash === '#cv';
+    if (cv === show.at) return; show.at = cv;      /* hashchange and popstate both call */
     if (cv && !cvDone) { cvDone = true; JJ.cv($('cv'), data, { go: go }); }
     if (cv && !(history.state && history.state.fromHome) && show.ran) history.replaceState({ fromHome: 1 }, '');
     show.ran = true;

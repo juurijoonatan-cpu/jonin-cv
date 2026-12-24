@@ -21,7 +21,7 @@ html[data-open=still] #sea{transition:none}
 .clock{position:absolute;z-index:2;top:calc(var(--edge) + 18px);left:calc(var(--edge) + var(--gut));font-size:16px;letter-spacing:-.01em;border-radius:6px}
 .clock .t{font-variant-numeric:tabular-nums;margin-left:.35em}
 /* the corner: paper comes in, with two round inner edges */
-.notch{--n:clamp(24px,2vw,32px);position:absolute;top:calc(var(--edge) - 1px);right:calc(var(--edge) - 1px);padding:0 0 12px 12px;background:var(--paper);border-bottom-left-radius:calc(27px + 12px)}
+.notch{z-index:3;--n:clamp(24px,2vw,32px);position:absolute;top:calc(var(--edge) - 1px);right:calc(var(--edge) - 1px);padding:0 0 12px 12px;background:var(--paper);border-bottom-left-radius:calc(27px + 12px)}
 .notch::before,.notch::after{content:"";position:absolute;width:var(--n);height:var(--n);background:radial-gradient(circle at 0 100%,transparent calc(var(--n) - .5px),var(--paper) var(--n))}
 .notch::before{top:0;right:100%}.notch::after{top:100%;right:0}
 html[data-open=rise] :is(.h-top,.h-photo,.h-intro,.notch){animation:come 1.3s .35s var(--out) both}

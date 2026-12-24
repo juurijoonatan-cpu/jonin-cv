@@ -67,6 +67,8 @@
       root.style.setProperty('--h', typing ? vv.height + 'px' : '');
       root.style.setProperty('--y', typing ? vv.offsetTop + 'px' : '');
       place(600);
+      // With reduced motion base.css gives everything a .01 ms transition, so the layout is a frame late.
+      if (still) setTimeout(function () { if (!done) place(0); }, 60);
     }
     var stop = new AbortController(), on = { signal: stop.signal };
     if (vv) { vv.addEventListener('resize', fit, on); vv.addEventListener('scroll', fit, on); }
