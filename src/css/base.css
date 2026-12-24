@@ -1,0 +1,44 @@
+/* Tokens and the few shared parts. One horizon: mist, paper, deep water, one ember sun. */
+@font-face{font-family:"Albert Sans";src:url(albert-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Note";src:url(caveat-note.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --mist:#e9eef0;--paper:#f5f6f5;--white:#fff;--ink:#10181d;--slate:#56656d;--line:rgba(16,24,29,.13);
+  --deep:#0e1b22;--deep-2:#16272f;--foam:#e8eff1;--foam-2:rgba(232,239,241,.68);--line-d:rgba(232,239,241,.17);
+  --ember:#ff7a1f;--ember-text:#b84a00;
+  --font:"Albert Sans",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --r-frame:clamp(28px,3vw,44px);--r-card:clamp(24px,2.2vw,32px);
+  --edge:max(clamp(10px,1.1vw,16px),env(safe-area-inset-left,0px));
+  --gut:clamp(22px,5.4vw,88px);
+  --t-giant:clamp(60px,12.4vw,196px);--t-title:clamp(40px,6vw,92px);--t-lead:clamp(24px,2.7vw,40px);--t-item:clamp(21px,1.75vw,26px);--t-body:clamp(17px,1.2vw,19px);--t-small:15px;
+  --out:cubic-bezier(.16,1,.3,1);--soft:cubic-bezier(.3,.1,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--paper)}
+body{margin:0;min-height:100dvh;color:var(--ink);font:400 var(--t-body)/1.5 var(--font);letter-spacing:-.008em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+img,svg,canvas{display:block}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+h2{font-weight:350;font-size:var(--t-title);line-height:.98;letter-spacing:-.045em;text-wrap:balance}
+h3{font-weight:450;font-size:var(--t-item);line-height:1.18;letter-spacing:-.025em;text-wrap:balance}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:12px}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* The button: a pill joined to a round arrow by a drop of ink. The two move apart under a finger and the neck stretches. */
+.go{--b:var(--ink);--f:var(--white);display:inline-flex;align-items:center;color:var(--f);font-weight:480;font-size:17px;line-height:1;letter-spacing:-.015em;white-space:nowrap;border-radius:99px}
+.go .w{display:grid;place-items:center;height:54px;padding:0 24px;border-radius:99px;background:var(--b)}
+.go .o{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--b);margin-left:-3px;transition:transform .5s var(--out)}
+.go .o::before{content:"";position:absolute;left:-13px;top:50%;width:26px;height:22px;margin-top:-11px;background:var(--b);
+  -webkit-mask:radial-gradient(circle 9px at 50% -1px,transparent 96%,#000) top/100% 50% no-repeat,radial-gradient(circle 9px at 50% calc(100% + 1px),transparent 96%,#000) bottom/100% 50% no-repeat;
+  mask:radial-gradient(circle 9px at 50% -1px,transparent 96%,#000) top/100% 50% no-repeat,radial-gradient(circle 9px at 50% calc(100% + 1px),transparent 96%,#000) bottom/100% 50% no-repeat}
+.go svg{position:relative;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.go.lite{--b:var(--white);--f:var(--ink)}
+@media(hover:hover){.go:hover .o{transform:translateX(4px)}}
+.go:active .o{transform:translateX(6px)}
+.link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);transition:text-decoration-color .3s}
+@media(hover:hover){.link:hover{text-decoration-color:currentColor}}
+.logo{display:block;height:var(--lh,22px);aspect-ratio:var(--ar);background:currentColor;-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
