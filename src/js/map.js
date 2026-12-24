@@ -143,7 +143,7 @@
   JJ.map = function(el, abroad){
     var still = matchMedia('(prefers-reduced-motion:reduce)'), legs = abroad.legs, last = legs.length, N = abroad.studied.length;
     /* The chapters: 0 the places studied, 1 the title, then one for every year. How long each lasts, in screens of scroll */
-    var C = last + 2, LONG = [.6, 1.25].concat(legs.map(function(l, i){ return i < last - 1 ? .5 : .7; })), START = [0], long = 0;
+    var C = last + 2, LONG = [.6, 1.25].concat(legs.map(function(l, i){ return i < last - 1 ? .5 : .7; })).map(function(n){ return innerWidth < 700 ? n * .84 : n; }), START = [0], long = 0;
     LONG.forEach(function(n, i){ long += n; START[i + 1] = long; });
 
     /* ── the words ── */

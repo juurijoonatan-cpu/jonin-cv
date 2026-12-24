@@ -35,7 +35,7 @@
 
     function measure(){
       if (dead || !stage.clientHeight) return;
-      V = stage.clientWidth; LONG = V < 700 ? 1.35 : 1.2; END = LONG - (V < 700 ? .45 : .12); IN = V < 700 ? -.2 : -.6; hold.style.setProperty('--long', LONG);
+      V = stage.clientWidth; LONG = V < 700 ? 1.1 : 1.2; END = LONG - (V < 700 ? .38 : .12); IN = V < 700 ? -.2 : -.6; hold.style.setProperty('--long', LONG);
       var fs = parseFloat(getComputedStyle(run).fontSize), last = run.lastChild.offsetWidth, gut = Math.max(28, V * .06, (V - last) / 2);
       W = run.offsetWidth; soft = fs * 1.5; fit = Math.min(1, (V - 48) / last); tail = run.lastChild.offsetLeft; home = (V - last * fit) / 2 - tail * fit;
       letters.forEach(function(l){ l.x = l.e.offsetLeft + l.e.offsetWidth / 2; });

@@ -1095,7 +1095,7 @@
   JJ.map = function(el, abroad){
     var still = matchMedia('(prefers-reduced-motion:reduce)'), legs = abroad.legs, last = legs.length, N = abroad.studied.length;
     /* The chapters: 0 the places studied, 1 the title, then one for every year. How long each lasts, in screens of scroll */
-    var C = last + 2, LONG = [.6, 1.25].concat(legs.map(function(l, i){ return i < last - 1 ? .5 : .7; })), START = [0], long = 0;
+    var C = last + 2, LONG = [.6, 1.25].concat(legs.map(function(l, i){ return i < last - 1 ? .5 : .7; })).map(function(n){ return innerWidth < 700 ? n * .84 : n; }), START = [0], long = 0;
     LONG.forEach(function(n, i){ long += n; START[i + 1] = long; });
 
     /* ── the words ── */
@@ -1334,37 +1334,33 @@
     return { destroy: function(){ dead = true; cancelAnimationFrame(frame); clearTimeout(later); clearTimeout(wait); document.documentElement.classList.remove('stops'); if (eye) eye.disconnect(); if (body) body.disconnect(); ears.forEach(function(x){ x[0].removeEventListener(x[1], x[2]); }); } };
   };
 })();
-/* A drop falls on the paper, and the paper answers with rings. JJ.drop() → an element; it plays only while it is seen.
+/* A dot falls on the paper, and the paper answers with rings. Only where there is room beside the text: null on a phone. JJ.drop() → an element; it plays only while it is seen.
    The rings are light and shade on a small field: how steep the paper is at each distance from the middle, seen from the light's side. */
 (function(){
   var JJ = window.JJ = window.JJ || {};
-  var W = 300, H = 200, X = 150, Y = 134, FLAT = .36, FAR = 146, LOOP = 5.2, FALL = .62, HOP = .66;
+  var W = 300, H = 200, X = 150, Y = 134, FLAT = .36, FAR = 146, LOOP = 5.2, FALL = .62;
 
   JJ.drop = function(){
+    if (innerWidth < 960) return null;
     var box = JJ.h('div.drop', { 'aria-hidden': 'true' }), cv = JJ.h('canvas', { width: W * 2, height: H * 2 }), g = cv.getContext('2d'); box.append(cv);
     var low = document.createElement('canvas'), f = low.getContext('2d'); low.width = W; low.height = H;
-    var img = f.createImageData(W, H), px = img.data, R = new Uint8Array(W * H), L = new Float32Array(W * H), S = new Float32Array(FAR + 2), E = new Float32Array(FAR + 2);
+    var img = f.createImageData(W, H), px = img.data, R = new Uint8Array(W * H), L = new Float32Array(W * H), S = new Float32Array(FAR + 2);
     for (var y = 0, k = 0; y < H; y++) for (var x = 0; x < W; x++, k++) {
       var dx = x - X, dy = (y - Y) / FLAT, r = Math.sqrt(dx * dx + dy * dy), e = Math.max(0, 1 - r / FAR);
       R[k] = Math.min(FAR + 1, r); L[k] = r < .5 ? 0 : (dx * .5 + dy * .87) / r * e * e * (3 - 2 * e);
     }
     function wave(r, t, a){ if (t <= 0) return 0; var d = r - 58 * t, w = 17 + 15 * t; return a * Math.cos(d * (.27 - .025 * Math.min(2, t))) * Math.exp(-d * d / (w * w)) * Math.exp(-t * .62) * Math.min(1, t * 9); }
-    function ball(x, y, r, long, a){
-      var c = g.createRadialGradient(x - r * .35, y - r * .5, r * .1, x, y, r * long * 1.1); c.addColorStop(0, '#ffd3a6'); c.addColorStop(.35, '#ff8a35'); c.addColorStop(1, '#d9520a');
-      g.globalAlpha = a; g.fillStyle = c; g.beginPath(); g.moveTo(x, y - r * (2 * long - 1)); g.bezierCurveTo(x + r * .55, y - r * (.9 * long), x + r, y - r * .5, x + r, y); g.arc(x, y, r, 0, Math.PI); g.bezierCurveTo(x - r, y - r * .5, x - r * .55, y - r * (.9 * long), x, y - r * (2 * long - 1)); g.fill(); g.globalAlpha = 1;
-    }
-    function shade(k, r){ g.save(); g.translate(X, Y); g.scale(1, FLAT); var c = g.createRadialGradient(0, 0, 0, 0, 0, r * 1.7); c.addColorStop(0, 'rgba(96,52,28,' + .42 * k + ')'); c.addColorStop(1, 'rgba(96,52,28,0)'); g.fillStyle = c; g.fillRect(-40, -40, 80, 80); g.restore(); }
+    function dot(y, a){ g.globalAlpha = a; g.fillStyle = '#ff7a1f'; g.beginPath(); g.arc(X, y, 5, 0, 7); g.fill(); g.globalAlpha = 1; }
     function draw(t){
-      var c = t % LOOP, a = c - FALL, b = a - HOP;
-      for (var r = 0; r < FAR + 2; r++) { S[r] = wave(r, a, 1) + wave(r, b, .5); E[r] = a > 0 ? Math.exp(-r / (16 + 30 * a)) * Math.exp(-a * 1.1) : 0; }
+      var c = t % LOOP, a = c - FALL;
+      for (var r = 0; r < FAR + 2; r++) { S[r] = wave(r, a, 1); }
       for (var i = 0, p = 0; i < L.length; i++, p += 4) {
-        var q = R[i], s = S[q] * L[i], w = E[q];
-        if (s > 0) { px[p] = 52 + 203 * w; px[p + 1] = 78 + 44 * w; px[p + 2] = 92 - 61 * w; px[p + 3] = Math.min(170, s * (165 + 60 * w)); }
+        var q = R[i], s = S[q] * L[i];
+        if (s > 0) { px[p] = 52; px[p + 1] = 78; px[p + 2] = 92; px[p + 3] = Math.min(150, s * 165); }
         else { px[p] = px[p + 1] = px[p + 2] = 255; px[p + 3] = Math.min(255, -s * 420); }
       }
       f.putImageData(img, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W * 2, H * 2); g.imageSmoothingQuality = 'high'; g.drawImage(low, 0, 0, W * 2, H * 2); g.setTransform(2, 0, 0, 2, 0, 0);
-      if (a < 0) { var u = c / FALL, h = (Y - 6) * (1 - u * u); shade(u * u, 15 - 6 * u); ball(X, Y - 6 - h, 7.4, 1 + .24 * u, Math.min(1, u * 5)); }
-      else if (b < 0) { var v = a / HOP, j = 4 * v * (1 - v); shade(.75, 4 + 2 * (1 - j)); ball(X, Y - 2 - 44 * j, 3.9, 1 + .16 * Math.abs(1 - 2 * v), 1); }
+      if (a < 0) { var u = c / FALL; dot(Y - (Y - 8) * (1 - u * u), Math.min(1, u * 5)); } else if (a < .09) dot(Y, 1 - a / .09);
     }
     var t = 0, last = 0, id = 0, odd = 0, held = false, still = matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window);
     function tick(now){ t += last ? Math.min(.05, (now - last) / 1000) : 0; last = now; if (!(odd++ % 2) && !held) draw(t); id = requestAnimationFrame(tick); }
@@ -1410,7 +1406,7 @@
 
     function measure(){
       if (dead || !stage.clientHeight) return;
-      V = stage.clientWidth; LONG = V < 700 ? 1.35 : 1.2; END = LONG - (V < 700 ? .45 : .12); IN = V < 700 ? -.2 : -.6; hold.style.setProperty('--long', LONG);
+      V = stage.clientWidth; LONG = V < 700 ? 1.1 : 1.2; END = LONG - (V < 700 ? .38 : .12); IN = V < 700 ? -.2 : -.6; hold.style.setProperty('--long', LONG);
       var fs = parseFloat(getComputedStyle(run).fontSize), last = run.lastChild.offsetWidth, gut = Math.max(28, V * .06, (V - last) / 2);
       W = run.offsetWidth; soft = fs * 1.5; fit = Math.min(1, (V - 48) / last); tail = run.lastChild.offsetLeft; home = (V - last * fit) / 2 - tail * fit;
       letters.forEach(function(l){ l.x = l.e.offsetLeft + l.e.offsetWidth / 2; });
@@ -1472,7 +1468,7 @@
     el.classList.add('ai'); el.append(stage);
 
     /* how far the scroll is, in screens: the words change at these points, the hand opens between OPEN[0] and OPEN[1] */
-    var CUTS = [.5, 1.3, 1.95], LONG = 2.5, OPEN = [.25, 1.85];
+    var k = innerWidth < 700 ? .84 : 1, CUTS = [.5 * k, 1.3 * k, 1.95 * k], LONG = 2.5 * k, OPEN = [.25 * k, 1.85 * k];      // a phone's screens are taller: a little less of them
     el.style.setProperty('--long', LONG);
     var pics = [], pos = 0, want = 0, vel = 0, frame = 0, before = 0, near = false, dead = false, asked = false, shown = -1, said = -1, last = '';
 
@@ -1484,7 +1480,7 @@
       if (key !== last) { last = key; g.globalAlpha = 1; g.drawImage(A.p, 0, 0, cv.width, cv.height); if (B && B !== A) { g.globalAlpha = f; g.drawImage(B.p, 0, 0, cv.width, cv.height); } cv.classList.add('seen'); }
       var b = 0; CUTS.forEach(function(c){ if (pos > c) b++; }); b = Math.min(b, beats.length - 1);
       if (b !== shown) { shown = b; beats.forEach(function(e, i){ e.classList.toggle('on', i === b); e.classList.toggle('gone', i < b); }); }
-      if (fig) { var c = Math.round(100 * clamp((pos - CUTS[0] - .05) / .55, 0, 1)); if (c !== said) { said = c; fig.textContent = c; } }
+      if (fig) { var c = Math.round(100 * clamp((pos - CUTS[0] - .05) / (.55 * k), 0, 1)); if (c !== said) { said = c; fig.textContent = c; } }
     }
     function wake(){ if (!frame && near && !dead) { before = 0; frame = requestAnimationFrame(tick); } }
     function tick(t){
@@ -1768,7 +1764,7 @@
     var land = LAND.map(function (c) { var e = pic('coin'); e.style.left = c[0] + '%'; e.style.top = c[1] + '%'; return e; });
     var after = pic('coins-after'), warm = pic('coins-sun'), fall = h('div.fall', land), n = land.length;
     /* snow: a flake is [x, y, how near], and its way down is only a sum of the time, so nothing has to be remembered */
-    var sky = h('canvas.flakes', { width: 500, height: 700 }), g = sky.getContext('2d'), F = [], odd = 0; for (var i = 0; i < 74; i++) F.push([(i * .61803) % 1, (i * .7548) % 1, Math.pow((i * .5698) % 1, 2.2)]);
+    var sky = h('canvas.flakes', { width: 500, height: 700 }), g = sky.getContext('2d'), F = [], odd = 0; for (var i = 0; i < (innerWidth < 700 ? 40 : 74); i++) F.push([(i * .61803) % 1, (i * .7548) % 1, Math.pow((i * .5698) % 1, 2.2)]);
     function snow(t) {
       g.clearRect(0, 0, 500, 700); g.fillStyle = '#fff';
       F.forEach(function (f, i) {

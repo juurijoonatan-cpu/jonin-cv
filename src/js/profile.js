@@ -249,7 +249,7 @@
     var land = LAND.map(function (c) { var e = pic('coin'); e.style.left = c[0] + '%'; e.style.top = c[1] + '%'; return e; });
     var after = pic('coins-after'), warm = pic('coins-sun'), fall = h('div.fall', land), n = land.length;
     /* snow: a flake is [x, y, how near], and its way down is only a sum of the time, so nothing has to be remembered */
-    var sky = h('canvas.flakes', { width: 500, height: 700 }), g = sky.getContext('2d'), F = [], odd = 0; for (var i = 0; i < 74; i++) F.push([(i * .61803) % 1, (i * .7548) % 1, Math.pow((i * .5698) % 1, 2.2)]);
+    var sky = h('canvas.flakes', { width: 500, height: 700 }), g = sky.getContext('2d'), F = [], odd = 0; for (var i = 0; i < (innerWidth < 700 ? 40 : 74); i++) F.push([(i * .61803) % 1, (i * .7548) % 1, Math.pow((i * .5698) % 1, 2.2)]);
     function snow(t) {
       g.clearRect(0, 0, 500, 700); g.fillStyle = '#fff';
       F.forEach(function (f, i) {

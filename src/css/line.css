@@ -13,9 +13,9 @@
 .line-pic img{width:112%;max-width:none;height:100%;margin-left:-6%;object-fit:cover}
 .line-rest{position:relative;padding:clamp(72px,9vw,140px) calc(var(--edge) + var(--gut)) clamp(96px,13vw,200px)}
 @media(min-width:960px){.line-rest{padding-left:calc(var(--edge) + var(--gut) + (100% - 2*(var(--edge) + var(--gut)))*5/12 + 2vw)}}
-/* the drop beside it: small, on the page's own paper */
-.drop{width:240px;margin:-34px 0 10px -44px}.drop canvas{display:block;width:100%;aspect-ratio:3/2}
-@media(min-width:960px){.drop{position:absolute;margin:0;width:min(26vw,370px);top:50%;translate:0 -62%;left:calc(var(--edge) + var(--gut) + (100% - 2*(var(--edge) + var(--gut)))*5/24 - min(13vw,185px))}}
+/* the dot beside it, on the page's own paper. Not on a phone */
+.drop{display:none}.drop canvas{display:block;width:100%;aspect-ratio:3/2}
+@media(min-width:960px){.drop{display:block;position:absolute;width:min(26vw,370px);top:50%;translate:0 -62%;left:calc(var(--edge) + var(--gut) + (100% - 2*(var(--edge) + var(--gut)))*5/24 - min(13vw,185px))}}
 /* no movement */
 .line.plain .line-say{position:static;translate:none;white-space:normal;text-wrap:balance;padding:0 calc(var(--edge) + var(--gut));font-size:clamp(60px,12vw,180px);line-height:.95}
 @media print{.drop{display:none!important}.line-hold,.line-stage{height:auto!important;position:static!important;overflow:visible!important}.line-card,.line-pic,.line .unseen{display:none!important}.line-say,.line.plain .line-say{position:static!important;translate:none!important;white-space:normal!important;padding:8mm 0 0!important;font-size:24pt!important;letter-spacing:-.03em!important}

@@ -105,7 +105,7 @@ def the_line_walks_and_lights(b, c):
         at = lambda k: p.evaluate("k=>JJ.line.at()[k]", k); left = lambda: p.evaluate("document.querySelector('.line-run').getBoundingClientRect().left"); right = lambda: p.evaluate("document.querySelector('.line-run').getBoundingClientRect().right")
         go = lambda s: (p.evaluate("s=>scrollTo(0,document.querySelector('.line-hold').getBoundingClientRect().top+scrollY+s*document.querySelector('.line-stage').clientHeight)", s), until(lambda: not at("running") and abs(at("pos") - s) < .01, 20))
         assert not at("running") and at("lit") == 0; seen = []
-        for s in (-.2, .1, .5, .95): go(s); seen.append((at("lit"), left())); assert p.evaluate("document.documentElement.scrollWidth") <= w
+        for s in (-.2, .1, .4, .68): go(s); seen.append((at("lit"), left())); assert p.evaluate("document.documentElement.scrollWidth") <= w
         assert [q[0] for q in seen] == sorted({q[0] for q in seen}) and [q[1] for q in seen] == sorted({q[1] for q in seen}, reverse=True), seen      # more ink, further along
         go(at("long")); assert at("lit") == at("all") and 0 < right() < w, (at("lit"), right())      # the end of the sentence is there, and dark
         go(.1); assert at("lit") == seen[1][0]      # and back again
@@ -120,8 +120,9 @@ def the_hand_opens(b, c):
         x = b.new_context(viewport={"width": w, "height": h}); p = x.new_page(); err = []; p.on("pageerror", lambda e: err.append(str(e))); p.goto(c.url + "#k=" + c.code); p.wait_for_selector("#hero h1"); p.wait_for_timeout(4500)
         go = lambda s: p.evaluate("s=>scrollTo(0,document.querySelector('.ai').getBoundingClientRect().top+scrollY+s*document.querySelector('.ai-stage').clientHeight)", s); go(0)
         until(lambda: p.evaluate("JJ.ai.at().loaded>=(innerWidth<700?24:JJ.ai.at().all)"), 40)
-        for s, t in ((.2, "First"), (1.2, "Counted"), (1.7, "Third"), (2.4, "Last")): go(s); until(lambda: p.locator(".ai-p.on").count() == 1 and t in p.inner_text(".ai-p.on") and p.evaluate("s=>Math.abs(JJ.ai.at().pos-s)<.01", s), 20)
-        go(1.25); until(lambda: p.evaluate("document.querySelector('.ai-fig>span:nth-child(2)').textContent") == "100", 20); assert not err, err; x.close()
+        k = p.evaluate("JJ.ai.at().long") / 2.5
+        for s, t in ((.2 * k, "First"), (1.2 * k, "Counted"), (1.7 * k, "Third"), (2.4 * k, "Last")): go(s); until(lambda: p.locator(".ai-p.on").count() == 1 and t in p.inner_text(".ai-p.on") and p.evaluate("s=>Math.abs(JJ.ai.at().pos-s)<.01", s), 20)
+        go(1.25 * k); until(lambda: p.evaluate("document.querySelector('.ai-fig>span:nth-child(2)').textContent") == "100", 20); assert not err, err; x.close()
 
 
 @test
