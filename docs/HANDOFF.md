@@ -5,7 +5,7 @@ Last changed 24 Dec 2026, 17.35 (Paris).
 **State:** the new site is whole on the branch `redesign` and has 29 tests in Chrome (16 for the lock, 13 for the site, all passed on 24 Dec 2026, 17.30). A design review (12 findings) and a break test (15 faults) are done and mended. The live site (`main`) is untouched. After that: new priority cards (shore, butterfly and eagle, coins), all three on one misty morning, one sentence that walks across the screen (`line.*`), the map became a flight over the Earth at night, the CV went back to the old layout, a robot hand for AI, colour logos, a contact part without a form. Nobody works on any file right now.
 
 **Next**
-0. **Open: the family photo.** `hidden()` in `profile.js` lets words of a text hold a photo (`"hide": {"words", "photo", "alt"}` on an item of `outside.items`, the file in `content/files/`). None is set. Joonatan tried one that shows a child and the home: it goes in only after a yes from everyone in it, as v/ is in a public repo and stays in its history.
+0. **The family photo is in**, behind three words of the first text of "Outside the role" (`hidden()` in `profile.js`, `"hide"` on that item, file in `content/files/`). The family has said yes (Joonatan, 24 Dec 2026, 17.37). To take it out: remove `hide` and the file, then lock.
 1. Joonatan tries the private preview on his own iPhone: is the water smooth, does everything fit, is the map smooth?
 2. Mend what the real phone shows. Safari has never been tested: its engine could not be installed here.
 3. Joni reads it and decides the open questions in `DECISIONS.md`. New among them: the last line of the AI section (that he uses Claude himself, chores included; the words come from Joonatan), and Olkiluoto as the place for 2025.
