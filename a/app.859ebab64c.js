@@ -951,7 +951,7 @@
   JJ.lock = { show: show, notify: notify };
 })();
 /* The places studied, then seven years abroad and home again: a flight over the Earth at night that ends today, with the sun coming up.
-   The stage stays while the page scrolls about three screens. The scroll only chooses the chapter; the camera flies there on a clock of its own,
+   The stage stays while the page scrolls about four and a half screens. The title has the longest part and is never skipped: a flick past it still shows it (STAY), and on a touch screen the page itself stops there (.map-rest). The scroll only chooses the chapter; the camera flies there on a clock of its own,
    from wherever it is and at whatever speed it has, so nothing ever jumps. A tap on a year, a sideways swipe and ← → scroll the page to that chapter.
    JJ.map(el, abroad) → {destroy()}. The pictures are JJ.img.earth (the world) and JJ.img.europe (close by), made by tools/render/earth.py from
    NASA city lights, Natural Earth (both public domain) and GeoNames towns (geonames.org, CC BY 4.0).
@@ -1095,7 +1095,7 @@
   JJ.map = function(el, abroad){
     var still = matchMedia('(prefers-reduced-motion:reduce)'), legs = abroad.legs, last = legs.length, N = abroad.studied.length;
     /* The chapters: 0 the places studied, 1 the title, then one for every year. How long each lasts, in screens of scroll */
-    var C = last + 2, LONG = [.5, .42].concat(legs.map(function(l, i){ return i < last - 1 ? .42 : .5; })), START = [0], long = 0;
+    var C = last + 2, LONG = [.6, 1.25].concat(legs.map(function(l, i){ return i < last - 1 ? .5 : .7; })), START = [0], long = 0;
     LONG.forEach(function(n, i){ long += n; START[i + 1] = long; });
 
     /* ── the words ── */
@@ -1207,12 +1207,20 @@
 
     /* ── which chapter: the scroll says, and the page follows ── */
     var dead = false, near = false, begun = false, seenNow = false, top = 0, chapter = 0, part = 0, sent = -1, sentAt = 0, shown = -1, saidAt = -1e4, later = 0, frame = 0, before = 0, stir = 0, idle = 0;
+    var stops = [], STAY = 1500, met = 0, told = false, wait = 0;      // the title: since when it has been there, whether it has had its time
     function read(){
       if (dead || !H) return;
-      var s = (scrollY - top) / H, c = 0, was = seenNow; seenNow = s > -1 && s < long + 1; if (!seenNow) return;
+      var s = (scrollY - top) / H, c = 0, was = seenNow; seenNow = s > -1 && s < long + 1; if (s < -.95) stops.forEach(function(o){ clearTimeout(o.t); o.t = 0; o.e.classList.add('hold'); }); if (!seenNow) return;
+      stops.forEach(function(o){ if (!o.t && Math.abs(s - o.s) < .012) o.t = setTimeout(function(){ o.e.classList.remove('hold'); }, 220); });
       while (c < C - 1 && s >= START[c + 1]) c++;
       var p = clamp((s - START[c]) / LONG[c], 0, 1), start = begun; begun = begun || s > -.5;
       if (sent >= 0) { if (c === sent || performance.now() - sentAt > 1800) sent = -1; else { c = sent; p = .4; } }      // on the way after a tap: straight there
+      if (c === 0 && sent < 0) { told = false; met = 0; }
+      else if (sent >= 0) told = true;
+      else if (!told) {
+        var t = performance.now(); if (!met) met = t;
+        if (c > 1 && t - met < STAY && s < long + .1) { c = p = 1; clearTimeout(wait); wait = setTimeout(read, STAY + 20 - t + met); } else if (c > 1) told = true;
+      }
       if (c !== chapter || p !== part || start !== begun || !was) { chapter = c; part = p; aim(c, p); stir = idle = 0; if (!was) snap(); mark(); say(); }
       wake();
     }
@@ -1304,6 +1312,9 @@
     var ears = [[window, 'scroll', read], [window, 'wheel', own], [window, 'touchstart', own], [document, 'keydown', keys]];
     if (still.matches || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) plain();
     else {
+      /* a flick of the finger stops at the first place and at the title. Each holds once and lets go, so that a small swipe is never pulled back */
+      stops = [0, START[1] + LONG[1] * .4].map(function(s){ var e = h('i', 'map-rest hold'); e.style.top = (s / (long + 1) * 100).toFixed(3) + '%'; el.appendChild(e); return { e: e, s: s, t: 0 }; });
+      document.documentElement.classList.add('stops');
       size();
       eye = new IntersectionObserver(function(x){ near = x[x.length - 1].isIntersecting; if (near) { load(); size(); wake(); } }, { rootMargin: '200% 0px' }); eye.observe(el);
       ears.forEach(function(x){ x[0].addEventListener(x[1], x[2], { passive: x[1] !== 'keydown' }); });
@@ -1316,11 +1327,11 @@
     }
     /* For the tests: at() says how things stand, at(i) puts the page and the camera at rest in chapter i */
     JJ.map.at = function(c){
-      if (c != null && !dead) { sent = -1; begun = true; scrollTo({ top: rest(c), behavior: 'instant' }); read(); aim(chapter, part); snap(); stir = 9; lit = N + 3; say(true); draw(); }
+      if (c != null && !dead) { sent = -1; begun = told = true; scrollTo({ top: rest(c), behavior: 'instant' }); read(); aim(chapter, part); snap(); stir = 9; lit = N + 3; say(true); draw(); }
       return { chapter: chapter, target: sent < 0 ? chapter : sent, moving: stir < 2.6, ready: ready, on: shown, keys: ['studies', 'title'].concat(legs.map(function(l){ return l.year; })), long: long, level: level,
         cam: [s4[0], s4[1], s4[2], Math.exp(s4[UP]), s4[LOOK], s4[AT], fast] };
     };
-    return { destroy: function(){ dead = true; cancelAnimationFrame(frame); clearTimeout(later); if (eye) eye.disconnect(); if (body) body.disconnect(); ears.forEach(function(x){ x[0].removeEventListener(x[1], x[2]); }); } };
+    return { destroy: function(){ dead = true; cancelAnimationFrame(frame); clearTimeout(later); clearTimeout(wait); document.documentElement.classList.remove('stops'); if (eye) eye.disconnect(); if (body) body.disconnect(); ears.forEach(function(x){ x[0].removeEventListener(x[1], x[2]); }); } };
   };
 })();
 /* One sentence on one line, far wider than the screen. The reader's scroll carries it past, and its letters go from mist to ink one after another.
