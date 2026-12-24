@@ -1,4 +1,4 @@
-(function(){var JJ=window.JJ=window.JJ||{},i=JJ.img={"eagle-body":{"src":"a/eagle-body.08d51a508a.webp","ar":0.6452},"eagle-wing":{"src":"a/eagle-wing.d0604ce579.webp","ar":2.4},"flight":{"src":"a/flight.56fa5912e6.webp","ar":0.717},"fortum":{"src":"a/fortum.c50c886669.webp","ar":4.2417},"gates":{"src":"a/gates.6416bb385f.webp","ar":0.7142},"harvard":{"src":"a/harvard.845f7a089d.webp","ar":3.425},"imd":{"src":"a/imd.30f55353b7.webp","ar":2.725},"neste":{"src":"a/neste.73a2a894f4.webp","ar":5.9417},"nokia":{"src":"a/nokia.bebfc601d3.webp","ar":5.925},"posiva":{"src":"a/posiva.554dd60580.webp","ar":2.3333},"shore":{"src":"a/shore.568fd843fa.webp","ar":0.7166},"siemens":{"src":"a/siemens.51fdd75ee8.webp","ar":6.25},"tvo":{"src":"a/tvo.88ef1ab388.webp","ar":2.0167},"uhelsinki":{"src":"a/uhelsinki.6ef7ef45ca.webp","ar":1.0417},"wing-shadow":{"src":"a/wing-shadow.ae5506cf55.webp","ar":1},"wing":{"src":"a/wing.f35edde472.webp","ar":1},"winwind":{"src":"a/winwind.145e857b4a.webp","ar":3.0667}};for(var k in i)i[k].src=new URL(i[k].src,document.baseURI).href})();
+(function(){var JJ=window.JJ=window.JJ||{},i=JJ.img={"coin":{"src":"a/coin.9298721d23.webp","ar":1.7094},"coins-after":{"src":"a/coins-after.e011b29209.webp","ar":0.7142},"coins":{"src":"a/coins.0a9085d7b5.webp","ar":0.7142},"eagle-body":{"src":"a/eagle-body.08d51a508a.webp","ar":0.6452},"eagle-wing":{"src":"a/eagle-wing.d0604ce579.webp","ar":2.4},"flight":{"src":"a/flight.56fa5912e6.webp","ar":0.717},"fortum":{"src":"a/fortum.c50c886669.webp","ar":4.2417},"harvard":{"src":"a/harvard.845f7a089d.webp","ar":3.425},"imd":{"src":"a/imd.30f55353b7.webp","ar":2.725},"neste":{"src":"a/neste.73a2a894f4.webp","ar":5.9417},"nokia":{"src":"a/nokia.bebfc601d3.webp","ar":5.925},"posiva":{"src":"a/posiva.554dd60580.webp","ar":2.3333},"shore":{"src":"a/shore.568fd843fa.webp","ar":0.7166},"siemens":{"src":"a/siemens.51fdd75ee8.webp","ar":6.25},"tvo":{"src":"a/tvo.88ef1ab388.webp","ar":2.0167},"uhelsinki":{"src":"a/uhelsinki.6ef7ef45ca.webp","ar":1.0417},"wing-shadow":{"src":"a/wing-shadow.ae5506cf55.webp","ar":1},"wing":{"src":"a/wing.f35edde472.webp","ar":1},"winwind":{"src":"a/winwind.145e857b4a.webp","ar":3.0667}};for(var k in i)i[k].src=new URL(i[k].src,document.baseURI).href})();
 /* sea.js: the open sea behind the lock, the hero and the contact section.
 
    JJ.sea.mount(canvas)        -> { set(state, ms), get(), resize(), pause(on), destroy() }
@@ -1490,13 +1490,13 @@
   }
 
   /* A priority. `art` names its picture: `shore` a real photo with mist going through it, `flight` a butterfly that throws the shadow
-     of an eagle, `gates` a passage towards the light. One light for all three: cool mist, a dark foot, one touch of ember.
+     of an eagle, `coins` one stack that becomes three projects. One light for all three: cool mist, a dark foot, one touch of ember.
      Everything that moves is a transform in profile.css and stands still while the card is out of sight. A tap holds it. */
   function card(it) {
     var pic = function (n, cls) { var i = JJ.img && JJ.img[n]; return i ? h('img' + (cls || ''), { src: i.src, alt: '', decoding: 'async', draggable: 'false' }) : null; };
     var art = h('div.art', { 'aria-hidden': 'true' }, pic(it.art, '.ground'));
     if (it.art === 'shore') art.append(h('i.mist'), h('i.mist.b'));
-    if (it.art === 'gates') art.append(h('i.glow'));
+    if (it.art === 'coins') { art.textContent = ''; art.append(coins(pic)); }
     if (it.art === 'flight') art.append(
       h('div.cast', h('div.as-b', pic('wing-shadow', '.l'), pic('wing-shadow', '.r')), h('div.as-e', pic('eagle-wing', '.l'), pic('eagle-wing', '.r'), pic('eagle-body', '.eb'))),
       h('div.fly', h('div.turn', pic('wing', '.l'), pic('wing', '.r'), h('i.bd'))));
@@ -1504,6 +1504,17 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { li.classList.toggle('run', e[e.length - 1].isIntersecting); }, { rootMargin: '60px' }).observe(li);
     li.addEventListener('click', function () { li.classList.toggle('held'); });
     return li;
+  }
+
+  /* One stack becomes three projects. The coins and their places come from tools/render/coins.py: [stack, left %, top %], in the order they land */
+  function coins(pic) {
+    var land = [['l', 11.35, 27.77], ['r', 66.51, 31.21], ['l', 11.01, 26.46], ['f', 37.03, 41.16], ['r', 66.07, 30.02], ['l', 11.41, 25.09], ['r', 66.05, 28.6], ['f', 37.11, 40.07], ['l', 11.44, 23.82]];
+    var svg = function (n, a, kids) { var e = document.createElementNS('http://www.w3.org/2000/svg', n); for (var k in a) e.setAttribute(k, a[k]); (kids || []).forEach(function (c) { e.append(c); }); return e; };
+    var ways = ['M456 403C451 448 405 467 316 463', 'M456 403C461 464 507 487 591 493', 'M456 403C456 453 436 485 436 537'];
+    var lines = svg('svg', { viewBox: '0 0 912 1277' }, ['halo', 'line', 'spark'].map(function (c) { return svg('g', { 'class': c }, ways.map(function (d) { return svg('path', { d: d, pathLength: 1 }); })); }));
+    return h('div.table', pic('coins'), pic('coins-after', '.after'), lines, h('div.fall', land.map(function (c, i) {
+      var e = pic('coin', '.' + c[0] + '.c' + i); if (e) { e.style.left = c[1] + '%'; e.style.top = c[2] + '%'; } return e;
+    })));
   }
 
   /* The message sheet */

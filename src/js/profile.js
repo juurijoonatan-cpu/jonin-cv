@@ -113,13 +113,13 @@
   }
 
   /* A priority. `art` names its picture: `shore` a real photo with mist going through it, `flight` a butterfly that throws the shadow
-     of an eagle, `gates` a passage towards the light. One light for all three: cool mist, a dark foot, one touch of ember.
+     of an eagle, `coins` one stack that becomes three projects. One light for all three: cool mist, a dark foot, one touch of ember.
      Everything that moves is a transform in profile.css and stands still while the card is out of sight. A tap holds it. */
   function card(it) {
     var pic = function (n, cls) { var i = JJ.img && JJ.img[n]; return i ? h('img' + (cls || ''), { src: i.src, alt: '', decoding: 'async', draggable: 'false' }) : null; };
     var art = h('div.art', { 'aria-hidden': 'true' }, pic(it.art, '.ground'));
     if (it.art === 'shore') art.append(h('i.mist'), h('i.mist.b'));
-    if (it.art === 'gates') art.append(h('i.glow'));
+    if (it.art === 'coins') { art.textContent = ''; art.append(coins(pic)); }
     if (it.art === 'flight') art.append(
       h('div.cast', h('div.as-b', pic('wing-shadow', '.l'), pic('wing-shadow', '.r')), h('div.as-e', pic('eagle-wing', '.l'), pic('eagle-wing', '.r'), pic('eagle-body', '.eb'))),
       h('div.fly', h('div.turn', pic('wing', '.l'), pic('wing', '.r'), h('i.bd'))));
@@ -127,6 +127,17 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { li.classList.toggle('run', e[e.length - 1].isIntersecting); }, { rootMargin: '60px' }).observe(li);
     li.addEventListener('click', function () { li.classList.toggle('held'); });
     return li;
+  }
+
+  /* One stack becomes three projects. The coins and their places come from tools/render/coins.py: [stack, left %, top %], in the order they land */
+  function coins(pic) {
+    var land = [['l', 11.35, 27.77], ['r', 66.51, 31.21], ['l', 11.01, 26.46], ['f', 37.03, 41.16], ['r', 66.07, 30.02], ['l', 11.41, 25.09], ['r', 66.05, 28.6], ['f', 37.11, 40.07], ['l', 11.44, 23.82]];
+    var svg = function (n, a, kids) { var e = document.createElementNS('http://www.w3.org/2000/svg', n); for (var k in a) e.setAttribute(k, a[k]); (kids || []).forEach(function (c) { e.append(c); }); return e; };
+    var ways = ['M456 403C451 448 405 467 316 463', 'M456 403C461 464 507 487 591 493', 'M456 403C456 453 436 485 436 537'];
+    var lines = svg('svg', { viewBox: '0 0 912 1277' }, ['halo', 'line', 'spark'].map(function (c) { return svg('g', { 'class': c }, ways.map(function (d) { return svg('path', { d: d, pathLength: 1 }); })); }));
+    return h('div.table', pic('coins'), pic('coins-after', '.after'), lines, h('div.fall', land.map(function (c, i) {
+      var e = pic('coin', '.' + c[0] + '.c' + i); if (e) { e.style.left = c[1] + '%'; e.style.top = c[2] + '%'; } return e;
+    })));
   }
 
   /* The message sheet */

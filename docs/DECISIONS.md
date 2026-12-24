@@ -17,7 +17,7 @@
 | 24 Dec 2026 | Credit at the foot: `Made by his son, Joonatan`. No company name | Joonatan |
 | 24 Dec 2026 | The page ends with a sunset that follows the reader's scroll | It opens with a sunrise. Design review |
 | 24 Dec 2026 | The sun's path stays beside the sailing photo | Design review: the sun hid behind the photo |
-| 24 Dec 2026 | **The three priorities have three pictures in one light**: cool mist, a dark foot, white words, one touch of ember. Green finance = a real photo of a misty Helsinki shore. Enterprise transformation = a butterfly whose shadow grows into an eagle. Capital planning = a passage of gates towards the sun | Joonatan, 13.54 to 14.36: a different background each, transformation as a butterfly after his picture, but not in different styles |
+| 24 Dec 2026 | **The three priorities have three pictures in one light**: cool mist, a dark foot, white words, one touch of ember. Green finance = a real photo of a misty Helsinki shore. Enterprise transformation = a butterfly whose shadow grows into an eagle. Capital planning = one stack of gold coins, gold lines, and coins that land on three projects (14.49; the gates before it are in git) | Joonatan, 13.54 to 14.36: a different background each, transformation as a butterfly after his picture, but not in different styles |
 | 24 Dec 2026 | The cards move with CSS transforms on drawn pictures, no video | A photoreal film took about an hour to render for 5 seconds. This is sharp at any size, light, and changes in minutes. Tried and dropped: wooden cubes rolling from PLAN to MAKE (good, but another style) |
 
 ## Open, for Joni or Joonatan

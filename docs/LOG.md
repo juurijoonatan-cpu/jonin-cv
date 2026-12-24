@@ -1,5 +1,6 @@
 # Log, newest first
 
+- **24 Dec 2026, 15.05: capital planning is coins.** Joonatan sent a stock picture (coins and pawns) for the idea. It is not free to use, so nothing of it is in the repo: `tools/render/coins.py` draws our own scene and coin in Blender (two stills and one coin, about 6 minutes in all), the page lets the coins land with CSS. The gates are gone. Looked at in Chrome at 390 and 1440, card test passed, the rest of the tests not run again. Not seen on a real phone.
 - **24 Dec 2026, 14.50: new priority cards.** Shore photo with drifting mist, butterfly with an eagle's shadow in CSS 3D, gates still from Blender regraded to the common light. Looked at in Chrome at 390, 820 and 1440. Not seen on a real phone.
 - **24 Dec 2026, 13.45: break test done and mended.** 15 faults, the worst: the CV froze when a message was open behind it, and a share link could be lost on a bad connection. Ten of them are now tests in `tests/site.py`. Tried and not possible from the cloud workspace: downloading free photos, reaching juuri.me, installing Safari's engine.
 - **24 Dec 2026, 13.30: design review done and mended.** A reviewer who had not seen the work gave 12 findings; all are in. Also new: room for the notch and an app's top bar, layout for a phone on its side, credit line, a place for a real photo above "Outside the role" (`outside.photo` in the content).
