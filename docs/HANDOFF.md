@@ -1,8 +1,8 @@
 # Handoff: start here
 
-Last changed 24 Dec 2026, 13.45 (Paris).
+Last changed 24 Dec 2026, 14.05 (Paris).
 
-**State:** the new site is whole on the branch `redesign` and passes 26 tests in Chrome (16 for the lock, 10 for the site). A design review (12 findings) and a break test (15 faults) are done and mended. The live site (`main`) is untouched. Nobody works on any file right now.
+**State:** the new site is whole on the branch `redesign` and passes 26 tests in Chrome (16 for the lock, 10 for the site). A design review (12 findings) and a break test (15 faults) are done and mended. The live site (`main`) is untouched. **In work (24 Dec, 14.05):** the three priority cards. Photo card done; the two films are being rendered in `/home/claude/render/` (scripts in `tools/render/`), then go to `src/media/<name>.mp4` with the first frame as `src/img/<name>.webp`.
 
 **Next**
 1. Joonatan tries the private preview on his own iPhone: is the water smooth, does everything fit, is the map smooth?

@@ -39,11 +39,20 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
 .pri{padding-left:0;padding-right:0}.pri h2{padding:0 calc(var(--edge) + var(--gut))}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--edge);margin-top:clamp(40px,5vw,80px);padding:0 var(--edge)}
 .card{position:relative;display:flex;align-items:flex-end;min-height:clamp(480px,44vw,660px);border-radius:var(--r-card);overflow:hidden;isolation:isolate;color:var(--white);background:var(--deep)}
-.card canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.art{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.art img,.art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.art video{opacity:0}.art video.on{opacity:1}
+/* the shore: a real photo, and mist that goes through it as slowly as real mist does */
+.shore{background:#5d6b66}.shore .art img{object-position:50% 60%}
+.mist{position:absolute;left:-60%;top:4%;width:220%;height:40%;background:radial-gradient(closest-side at 26% 60%,rgba(203,215,214,.62),transparent),radial-gradient(closest-side at 62% 46%,rgba(203,215,214,.5),transparent),radial-gradient(closest-side at 88% 66%,rgba(203,215,214,.55),transparent);animation:mist 46s ease-in-out infinite alternate;will-change:transform}
+.mist.b{top:16%;height:34%;opacity:.55;animation:mist 71s ease-in-out -30s infinite alternate-reverse}
+@keyframes mist{from{transform:translate3d(-17%,1%,0)}to{transform:translate3d(17%,-3%,0)}}
+.shore .art::after,.gates .art::after{content:"";position:absolute;inset:46% 0 0;background:linear-gradient(transparent,rgba(12,22,20,.5) 42%,rgba(11,19,18,.72))}
+.gates{background:#0c0d0e}.gates .art::after{inset:50% 0 0;background:linear-gradient(transparent,rgba(9,10,11,.55) 60%)}
+.blocks{color:var(--ink);background:#e9ebea}
+.hold{position:absolute;right:18px;top:18px;padding:10px 16px;border-radius:99px;background:var(--ink);color:var(--white);font-size:15px}.hold:not(:focus-visible){width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 .card-t{position:relative;width:100%;padding:clamp(24px,2.4vw,38px)}
 .card h3{font-weight:350;font-size:clamp(32px,3.1vw,48px);line-height:1;letter-spacing:-.045em}
 .card p{margin-top:16px;max-width:36ch;line-height:1.42}
-.card.noon{color:var(--ink)}
 
 .track{padding-top:0}
 .track ol{margin-top:clamp(30px,4vw,64px)}
@@ -98,7 +107,7 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
   .role,.out-g{grid-template-columns:minmax(0,1fr)}
   .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--edge);scrollbar-width:none;overscroll-behavior-x:contain}
   .cards::-webkit-scrollbar{display:none}
-  .card{flex:0 0 min(82vw,340px);min-height:460px;scroll-snap-align:center}
+  .card{flex:0 0 min(82vw,340px);min-height:500px;scroll-snap-align:center}
   .track li{grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:start}
   .track li>div{grid-column:1/-1;grid-row:2}.track .marks{grid-row:1;grid-column:2;min-height:26px;--k:.8}
   .track .marks .logo{height:calc(var(--lh)*.78)}
@@ -111,11 +120,10 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
   #hero::before{height:42%;background:linear-gradient(transparent,rgba(14,27,34,.38) 50%)}
   #stage{height:auto;min-height:max(100svh,calc(620px + env(safe-area-inset-top,0px)))}#hero{position:relative;min-height:max(100svh,calc(620px + env(safe-area-inset-top,0px)))}
 }
-.card.dusk .card-t{background:linear-gradient(transparent,rgba(10,21,27,.5) 30%)}
 /* colours chosen by the system */
 @media(forced-colors:active){.go .w,.go .o,.why span,.cv-act{border:1px solid ButtonText}.why :checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}.logo{forced-color-adjust:none;background:CanvasText}}
 /* on paper: only the words and the photo */
-@media print{#sea,.touch>canvas,.card canvas,.map-stage,.notch,.touch-do,.clock,.h-note,#hero::before{display:none!important}
+@media print{#sea,.touch>canvas,.art,.map-stage,.notch,.touch-do,.clock,.h-note,#hero::before{display:none!important}
 #stage,#hero{height:auto;min-height:0;position:static;display:block}#hero,#hero *,#rest,#rest *{color:#000!important;text-shadow:none!important}
 .h-top{padding:0}.h-photo{position:static;width:60mm;margin:8mm 0}.h-intro{position:static;width:auto}
 .abroad,.touch,.card{background:none!important}.role,.pri,.track,.out,.map-text,.map-studied,.map-stops,.touch-in{padding:8mm 0 0!important}.card,.touch,.map-top{min-height:0!important}.card,.track li,.out article,.map-places li{break-inside:avoid}}
