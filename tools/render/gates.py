@@ -253,12 +253,16 @@ fr = range(A.n) if A.frames == 'all' else [int(x) for x in A.frames.split(',')]
 t0 = time.time()
 os.makedirs(A.out, exist_ok=True)
 for k in fr:
-    fp = '%s/%s%04d.exr' % (A.out, A.tag, k)
+    fp = '%s/%s%04d.npy' % (A.out, A.tag, k)
     if A.frames == 'all' and os.path.exists(fp): continue
     if time.time() - t0 > A.limit: print('PAUSE'); break
     place(k)
     R.filepath = fp + '.part'
     t1 = time.time(); bpy.ops.render.render(write_still=True)
     done = [x for x in (fp + '.part.exr', fp + '.part') if os.path.exists(x)][0]
-    os.replace(done, fp)
+    im = bpy.data.images.load(os.path.abspath(done)); im.colorspace_settings.name = 'Non-Color'
+    px = np.empty(len(im.pixels), np.float32); im.pixels.foreach_get(px)
+    ww, hh = im.size; px = px.reshape(hh, ww, -1)[::-1, :, :3]
+    bpy.data.images.remove(im); os.remove(done)
+    np.save(fp + '.part.npy', px.astype(np.float16)); os.replace(fp + '.part.npy', fp)
     print('FRAME', k, round(time.time() - t1, 1), flush=True)

@@ -40,7 +40,7 @@ tests/              lock.py and site.py, Playwright in Chrome
 
 | Part | Gives |
 |---|---|
-| `sea.js` | `JJ.sea.mount(canvas)` → `{set(state, ms), resize(), pause(on)}`, state `{horizon 0..1 from top, sun: height -1..1 around the horizon, sunX 0..1, mist 0..1, night 0..1}`. `JJ.sea.light(canvas, kind)` draws a still light, kind `dawn`, `noon`, `dusk` |
+| `sea.js` | `JJ.sea.mount(canvas)` → `{set(state, ms), resize(), pause(on)}`, state `{horizon 0..1 from top, sun: height -1..1 around the horizon, sunX 0..1, mist 0..1, night 0..1}`. |
 | `vault.js` | `JJ.vault.open(code, remember)` → Promise `{site, cv, url(name)}`, rejects with `Error('code')` on a wrong code. `JJ.vault.saved()` → same or null. `JJ.vault.forget()`. `url(name)` → Promise of a blob URL |
 | `lock.js` | `JJ.lock.show(el, {sea, onOpen(data)})` |
 | `map.js` | `JJ.map(el, site.abroad)` |

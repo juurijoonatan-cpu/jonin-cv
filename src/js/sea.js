@@ -1,7 +1,6 @@
-/* sea.js: the open sea behind the lock, the hero and the contact section, and the three still lights.
+/* sea.js: the open sea behind the lock, the hero and the contact section.
 
    JJ.sea.mount(canvas)        -> { set(state, ms), get(), resize(), pause(on), destroy() }
-   JJ.sea.light(canvas, kind)  -> draws once, kind 'dawn' | 'noon' | 'dusk'
    JJ.sea.MIST / MORNING / NIGHT are ready states.
 
    state  horizon 0..1   from the top of the canvas
@@ -87,37 +86,6 @@
   });
   /* what a high sun does to any of them: small, pale, no ember left */
   var HIGH = { sun: hex('#fffefa'), rim: hex('#fff1df'), glow: hex('#fbf6ee') };
-
-  /* the three cards: same water, same single sun, an edge of it, all of it, half of it */
-  var LIGHTS = {
-    dawn: {
-      state: { horizon: 0.44, sun: -0.058, sunX: 0.64, mist: 0, night: 0 }, t: 25,
-      look: look({
-        high: '#081620', mid: '#113141', low: '#3d6a7b', far: '#2f5767', near: '#10303f', deep: '#081c27',
-        fog: '#3d6a7b', sun: '#ff9147', rim: '#ff7a1f', glow: '#ff8a45',
-        band: 0.13, reach: 0.6, r: 0.055, soft: 0.05, melt: 0, halo: 0.5, haze: 0.003, path: 0.5,
-        glowAmt: 0.75, glowW: 0.3, glowH: 0.035, swell: 0.36, strand: 1, grain: 0.042
-      })
-    },
-    noon: {
-      state: { horizon: 0.44, sun: 0.4, sunX: 0.5, mist: 0.6, night: 0 }, t: 30,
-      look: look({
-        high: '#a9bbc3', mid: '#c3d0d5', low: '#e6ebec', far: '#ced9dd', near: '#9fb1b9', deep: '#7d929b',
-        fog: '#e4eaeb', sun: '#fffdf8', rim: '#ffdcbc', glow: '#fff4ea',
-        band: 0.3, reach: 0.8, r: 0.16, soft: 0.3, melt: 0, halo: 0.62, haze: 0.13, path: 0.35,
-        glowAmt: 0.5, glowW: 0.6, glowH: 0.4, swell: 0.46, strand: 0.9, grain: 0.036
-      })
-    },
-    dusk: {
-      state: { horizon: 0.44, sun: 0.03, sunX: 0.4, mist: 0, night: 0 }, t: 40,
-      look: look({
-        high: '#0a151c', mid: '#8c2a17', low: '#f79a5c', far: '#85351f', near: '#1b2124', deep: '#0a151b',
-        fog: '#e89a63', sun: '#fff3df', rim: '#ffc78c', glow: '#ff8d4a',
-        band: 0.085, reach: 0.42, r: 0.12, soft: 0.5, melt: 0, halo: 0.75, haze: 0.003, path: 0.5,
-        glowAmt: 0.6, glowW: 0.7, glowH: 0.06, swell: 0.36, strand: 1, grain: 0.042
-      })
-    }
-  };
 
   function mixLook(a, b, k) {
     var o = {}, key;
@@ -686,34 +654,5 @@
 
   /* ---------- the three cards ---------- */
 
-  var lab = null, labTimer = 0;         // one hidden WebGL canvas for all of them, given back right after
-
-  function light(canvas, kind) {
-    var L = LIGHTS[kind] || LIGHTS.noon, ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    var cw = canvas.clientWidth, ch = canvas.clientHeight, d = Math.min(window.devicePixelRatio || 1, 2);
-    if (cw && ch) {
-      canvas.width = Math.round(cw * d);
-      canvas.height = Math.round(ch * d);
-    }
-    var w = canvas.width, h = canvas.height;
-    if (!lab) {
-      var c = document.createElement('canvas'), gl = context(c);
-      try { lab = { c: c, gl: gl, u: gl ? build(gl) : null }; } catch (e) { lab = { c: c, gl: gl, u: null }; }
-    }
-    clearTimeout(labTimer);
-    labTimer = setTimeout(function () {
-      var x = lab.gl && lab.gl.getExtension('WEBGL_lose_context');
-      if (x) x.loseContext();
-      lab = null;
-    }, 1500);
-    if (lab.u && !lab.gl.isContextLost()) {
-      lab.c.width = w;
-      lab.c.height = h;
-      paint(lab.gl, lab.u, w, h, L.state, L.look, L.t, 1);
-      ctx.drawImage(lab.c, 0, 0);
-    } else flat(ctx, w, h, L.state, L.look);
-  }
-
-  JJ.sea = { mount: mount, light: light, MIST: MIST, MORNING: MORNING, NIGHT: NIGHT };
+  JJ.sea = { mount: mount, MIST: MIST, MORNING: MORNING, NIGHT: NIGHT };
 })();
