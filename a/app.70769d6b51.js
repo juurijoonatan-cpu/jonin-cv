@@ -1556,7 +1556,7 @@
   /* a clock of its own for a card: draw(seconds). Without movement it draws one moment, `calm`, and stays */
   function clock(el, draw, calm) {
     var t = 0, last = 0, id = 0, still = matchMedia('(prefers-reduced-motion:reduce)');
-    function tick(now) { t += Math.min(.05, last ? (now - last) / 1000 : 0); last = now; draw(t); id = requestAnimationFrame(tick); }
+    function tick(now) { t += Math.min(.05, last ? (now - last) / 1000 : 0); last = now; el.now = t; draw(t); id = requestAnimationFrame(tick); }
     draw(calm); el.at = draw;
     return { el: el, draw: draw, play: function (on) { cancelAnimationFrame(id); id = last = 0; if (on && !still.matches) id = requestAnimationFrame(tick); } };
   }

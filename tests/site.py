@@ -128,10 +128,12 @@ def three_ways_to_reach_him(b, c):
 def cards_move_only_while_seen(b, c):
     v = Page(b, c); v.x.close(); x = b.new_context(viewport={"width": 1440, "height": 900}); p = x.new_page(); err = []; p.on("pageerror", lambda e: err.append(str(e)))
     p.goto(c.url + "#k=" + c.code); p.wait_for_selector("#hero h1"); p.wait_for_timeout(4500)
-    runs = lambda: p.evaluate("[...document.querySelectorAll('.card')].map(e=>{let a=e.getAnimations({subtree:true});return a.length>0&&a.every(a=>a.playState==='running')})")
+    def runs():      # the shore moves in CSS, the other two by a clock of their own
+        now = lambda: p.evaluate("[...document.querySelectorAll('.card .table')].map(e=>e.now||0)")
+        a = now(); p.wait_for_timeout(250); return [p.evaluate("document.querySelector('.card.shore').getAnimations({subtree:true}).every(a=>a.playState==='running')")] + [y > x for x, y in zip(a, now())]
     assert not any(runs()); p.evaluate("document.querySelector('.cards').scrollIntoView({block:'center'})"); until(lambda: runs() == [True] * 3)
     p.locator(".card.flight").click(position={"x": 60, "y": 60}); until(lambda: runs() == [True, False, True]); p.evaluate("scrollTo(0,0)"); until(lambda: not any(runs())); assert not err, err; x.close()
-    v, p = home(b, c); p.evaluate("document.querySelector('.cards').scrollIntoView()"); p.wait_for_timeout(400); assert p.evaluate("document.querySelector('.cards').getAnimations({subtree:true}).length") == 0; v.clean()
+    v, p = home(b, c); p.evaluate("document.querySelector('.cards').scrollIntoView()"); p.wait_for_timeout(400); assert p.evaluate("document.querySelector('.cards').getAnimations({subtree:true}).length") == 0 and p.evaluate("[...document.querySelectorAll('.card .table')].every(e=>!e.now)"); v.clean()
 
 
 if __name__ == "__main__":
