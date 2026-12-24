@@ -61,7 +61,7 @@
     /* The job */
     var role = h('section.role', { 'aria-labelledby': 't-role' },
       h('div.role-who', h('h2', { id: 't-role' }, s.role.title), h('p', s.role.company)),
-      h('div.role-txt', h('p.lead', s.role.body[0]), h('p', s.role.body[1])));
+      h('div.role-txt', light(h('p.lead'), s.role.body[0]), h('p', s.role.body[1])));
 
     /* The years abroad */
     var abroad = h('section.abroad', { 'aria-label': s.abroad.title });
@@ -125,6 +125,16 @@
       }, { rootMargin: '120px' }).observe(touch);
     }
   };
+  /* A sentence that is said as it is read: each word goes from grey to ink while the reader scrolls past it */
+  function light(p, text) {
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) { p.append(text); return p; }
+    var w = text.split(' ').map(function (t, i) { var e = h('span', t); if (i) p.append(' '); p.append(e); return e; }), was = [], f = function () {
+      var r = p.getBoundingClientRect(), H = innerHeight; if (!r.height || r.top > H * 1.1 || r.bottom < -H * .3) return;
+      var k = (H * .86 - r.top) / (H * .34 + r.height) * (w.length + 6);
+      w.forEach(function (e, i) { var o = Math.max(0, Math.min(1, (k - i) / 6)).toFixed(2); if (was[i] !== o) { was[i] = o; e.style.opacity = (.17 + .83 * o).toFixed(3); } });
+    };
+    p.classList.add('lit'); addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); setTimeout(f); return p;
+  }
   /* A photo that did not arrive comes when the connection is back; until then its place is quiet water, not a broken picture. */
   function load(img, data, name) {
     img.style.visibility = 'hidden';

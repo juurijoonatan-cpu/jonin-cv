@@ -158,7 +158,7 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
 /* colours chosen by the system */
 @media(forced-colors:active){.go .w,.go .o,.way i,.cv-act{border:1px solid ButtonText}.logo{forced-color-adjust:none;background:CanvasText}}
 /* on paper: only the words and the photo */
-@media print{#sea,.touch>canvas,.art,.notch,.way i,.way-c,.clock,.h-note,#hero::before{display:none!important}
+@media print{.lit span{opacity:1!important}#sea,.touch>canvas,.art,.notch,.way i,.way-c,.clock,.h-note,#hero::before{display:none!important}
 #stage,#hero{height:auto;min-height:0;position:static;display:block}#hero,#hero *,#rest,#rest *{color:#000!important;text-shadow:none!important}
 .h-top{padding:0}.h-photo{position:static;width:60mm;margin:8mm 0}.h-intro{position:static;width:auto}
 .abroad,.touch,.card{background:none!important}.role,.pri,.track,.out,.touch-in{padding:8mm 0 0!important}.card,.touch{min-height:0!important}.card,.track li,.out article,.map-p{break-inside:avoid}}

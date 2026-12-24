@@ -1,7 +1,8 @@
-/* Seven years abroad, and the places studied: one flight over the Earth at night, steered by the reader's own scroll.
+/* Seven years abroad, and the places studied: one flight over the Earth at night. It plays by itself while it is seen;
+   the row of years under it shows where it is, and a tap (or a swipe) flies straight there. The page scrolls past it like past any other part.
    JJ.map(el, abroad) → {destroy()}. The pictures are JJ.img.earth (the world) and JJ.img.europe (close by), made by tools/render/earth.py from
    NASA city lights, Natural Earth (both public domain) and GeoNames towns (geonames.org, CC BY 4.0).
-   A tall section with a stage that stays: the scroll says where the camera is, a spring makes it glide. The words are ordinary elements,
+   The clock is `pos`, in seconds of the film. The words are ordinary elements,
    so without WebGL, with reduced motion or on paper the same section is a plain list over a still picture. */
 (function(){
   var JJ = window.JJ = window.JJ || {}, R = Math.PI / 180;
@@ -122,6 +123,16 @@
     el.appendChild(stage);
     var panels = [intro].concat([].slice.call(stops.children), [studied]);
 
+    /* ── the row of years, and the button that holds the flight ── */
+    var PLAY = 'M8 5.5v13l10.5-6.5z', HOLD = 'M8.5 6v12M15.5 6v12', AGAIN = 'M18.5 9A7.2 7.2 0 1 0 19.2 13M19 4.5V9h-4.5';
+    var rail = h('div', 'map-rail'), items = legs.map(function(l){ return l.year; }).concat([abroad.rail || abroad.studiedTitle]).map(function(t, i){
+      var b = h('button', 'map-go', [h('i', ''), h('span', '', t)]); b.type = 'button'; if (i < last) b.setAttribute('aria-label', t + ', ' + legs[i].to);
+      b.addEventListener('click', function(){ fly(i < last ? i + 1 : last + 1); }); rail.appendChild(b); return b;
+    });
+    var hold = h('button', 'map-hold'); hold.type = 'button'; hold.addEventListener('click', function(){ if (ended()) fly(0); else { playing = !playing; face(); wake(); } }); rail.appendChild(hold);
+    stage.appendChild(rail);
+    rows.forEach(function(n, i){ n.addEventListener('click', function(){ fly(last + 1 + i); }); });
+
     /* ── the places ── */
     var by = {}; abroad.cities.forEach(function(c){ by[c.name] = c; });
     var home = by[abroad.from] || by[legs[last - 1].to], route = [home].concat(legs.map(function(l){ return by[l.to]; }));
@@ -136,23 +147,22 @@
     });
     function arcAt(i, t){ var p = arcs[i], x = clamp(t, 0, 1) * (p.length - 1), k = Math.min(p.length - 2, Math.floor(x)); return add(p[k], add(p[k + 1], p[k], -1), x - k); }
 
-    /* ── the flight plan. Each key: how far down the scroll (in screens), where, how high, how much the camera leans, which way it looks ── */
+    /* ── the flight plan. Each key: when (in seconds), where, how high, how much the camera leans, which way it looks ── */
     var keys, total, wide;
     function plan(){
       wide = innerWidth >= 960 && innerHeight >= 560;
       var z = wide ? 1 : innerHeight > innerWidth ? 1.32 : 1.1, c = function(n){ return by[n]; }, s = 0; keys = [];
       function key(hold, go, lat, lon, up, lean, look, day, on){ s += go; keys.push({ s: s, lat: lat, lon: lon, v: vec(lat, lon), up: up * z, lean: lean, look: look, day: day, on: on }); if (hold) { s += hold; keys.push({ s: s, lat: lat, lon: lon, v: vec(lat, lon), up: up * z * .93, lean: lean, look: look + 5, day: day, on: on }); } }
-      key(.15, 0, 46, 12, 2.05, 0, 0, .75, 0);
+      key(2.2, 0, 46, 12, 2.05, 0, 0, .75, 0);
       var looks = [[.36, 50, -28, .55], [.27, 52, -4, .5], [.30, 58, 128, .85], [.40, 46, -14, .5]];
-      legs.forEach(function(leg, i){ var k = i === last - 1 ? [.40, 49, 34, 1] : looks[i % looks.length], l = c(leg.to); key(.34, i ? .64 : .9, l.lat, l.lon, k[0], k[1], k[2], k[3], i + 1); });
+      legs.forEach(function(leg, i){ var k = i === last - 1 ? [.40, 49, 34, 1] : looks[i % looks.length], l = c(leg.to); key(2.3, i ? 2 : 2.4, l.lat, l.lon, k[0], k[1], k[2], k[3], i + 1); });
       var P = abroad.studied.map(function(q){ return q[4]; });
-      P.forEach(function(q, i){ var far = q[1] < -30; key(.12, i ? .32 : .62, q[0], q[1], far ? .75 : .6, far ? 40 : 34, far ? 40 : 0, .6, last + 1 + i); });
-      if (wide) key(.24, .6, 47, -44, 2.15, 0, 0, .85, last + 1 + N); else key(.24, .6, 50, -26, innerHeight > innerWidth ? 3.1 : 2.2, 0, 0, .85, last + 1 + N);
+      P.forEach(function(q, i){ var far = q[1] < -30; key(1.4, i ? 1.25 : 2.1, q[0], q[1], far ? .75 : .6, far ? 40 : 34, far ? 40 : 0, .6, last + 1 + i); });
+      if (wide) key(.6, 2.2, 47, -44, 2.15, 0, 0, .85, last + 1 + N); else key(.6, 2.2, 50, -26, innerHeight > innerWidth ? 3.1 : 2.2, 0, 0, .85, last + 1 + N);
       total = s;
-      el.style.setProperty('--long', total.toFixed(2));
     }
 
-    /* ── where the camera is for a scroll of p screens ── */
+    /* ── where the camera is at the second p ── */
     function cam(p){
       var i = 0; while (i < keys.length - 2 && keys[i + 1].s < p) i++;
       var a = keys[i], b = keys[i + 1], raw = clamp((p - a.s) / Math.max(.001, b.s - a.s), 0, 1), moves = a.on !== b.on, t = moves ? ease(raw) : raw;
@@ -161,7 +171,33 @@
         from: a.on, to: b.on, t: moves ? t : 1, raw: raw, at: moves ? mix(a.on, b.on, t) : b.on };
     }
 
-    var g = null, x2 = over.getContext('2d'), W = 0, H = 0, q = 1, pos = 0, want = 0, vel = 0, frame = 0, near = false, before = 0, seen = 0, ready = [0, 0], dead = false, shown = -1, V;
+    /* a tap: from wherever the camera is, straight to a stop. The route is drawn on the way */
+    function leap(){
+      var a = jump.a, b = cam(jump.to), t = ease(jump.t / jump.d), far = Math.acos(clamp(dot(a.v, b.v), -1, 1)), hop = Math.sin(Math.PI * t) * Math.min(.9, far * .55);
+      return { v: slerp(a.v, b.v, t), up: Math.exp(mix(Math.log(a.up), Math.log(b.up), t)) + hop, lean: mix(a.lean, b.lean, t) * (1 - Math.min(.45, hop * .8)), look: turn(a.look, b.look, t), day: mix(a.day, b.day, t), from: a.at, to: b.at, t: t, raw: t, at: mix(a.at, b.at, t), leap: true };
+    }
+    function when(on){ for (var i = 0; i < keys.length; i++) if (keys[i].on === on) return keys[i].s; return 0; }
+    function ended(){ return !jump && pos >= total - .01; }
+    function fly(on){
+      if (dead) return; var c = jump ? leap() : cam(pos), far = Math.acos(clamp(dot(c.v, keys[0].v), -1, 1)); far = Math.abs(on - c.at);
+      jump = { a: c, to: when(on), t: 0, d: far < .02 ? .01 : clamp(1.1 + far * .16, 1.2, 1.9) }; playing = true; face(); wake();
+    }
+    function face(){
+      var k = ended() ? AGAIN : playing ? HOLD : PLAY; if (k === hold._k) return; hold._k = k; hold.replaceChildren(JJ.icon(k)); hold.setAttribute('aria-label', k === AGAIN ? 'Play again' : k === HOLD ? 'Pause' : 'Play');
+      hold.classList.toggle('is-play', k === PLAY);
+    }
+    function marks(c){
+      var now = clamp(Math.ceil(c.at - .5), 0, last + 1);
+      items.forEach(function(b, i){
+        var a = i ? when(i) + 2.3 : when(0) + 2.2, z = i < last ? when(i + 1) + 2.3 : total, f = jump ? (i + 1 < jumpOn() ? 1 : 0) : clamp((pos - a) / (z - a), 0, 1);
+        if (b._f !== f) { b._f = f; b.firstChild.style.transform = 'scaleX(' + f.toFixed(4) + ')'; }
+        var on = i + 1 === now; if (b._on !== on) { b._on = on; if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }
+      });
+    }
+    function jumpOn(){ return Math.min(last + 1, Math.round(jump.a.at * 0 + cam(jump.to).at)); }
+
+    var playing = true, jump = null, seenNow = false;
+    var g = null, x2 = over.getContext('2d'), W = 0, H = 0, q = 1, pos = 0, frame = 0, near = false, before = 0, seen = 0, ready = [0, 0], dead = false, shown = -1, V;
     var STEEP = Math.tan(17.5 * R);
 
     function view(c){
@@ -182,7 +218,7 @@
 
     function line(pts, w, col){ x2.beginPath(); var up = false; pts.forEach(function(s){ if (!s || s.hid) { up = false; return; } if (up) x2.lineTo(s.x, s.y); else x2.moveTo(s.x, s.y); up = true; }); x2.lineWidth = w; x2.strokeStyle = col; x2.stroke(); }
     function draw(){
-      var c = cam(pos); V = view(c);
+      var c = jump ? leap() : cam(pos); V = view(c); marks(c);
       /* the sun waits south-east of Europe, under the edge, and rises over the last year abroad */
       var dawn = ease(clamp(c.at - last + 1, 0, 1)) * clamp(last + 1.2 - c.at, 0, 1);
       var s = norm(add(vec(mix(10, 18, dawn), mix(118, 150, dawn)), [0, 0, 0], 0));
@@ -221,32 +257,33 @@
     }
     /* which words are up */
     function say(c){
-      var p = Math.round(c.at), row = clamp(p - last - 1, 0, N), panel = Math.min(p, last + 1), code = panel * 100 + row; if (c.t < 1 && c.from !== c.to && panel !== Math.min(c.from, last + 1) && c.t < .62) { panel = -1; code = -1; }
+      var p = Math.round(c.at), row = clamp(p - last - 1, 0, N), panel = Math.min(p, last + 1), code = panel * 100 + row; if (c.leap && c.t < .74) { panel = -1; code = -2; } else if (c.t < 1 && c.from !== c.to && panel !== Math.min(c.from, last + 1) && c.t < .62) { panel = -1; code = -1; }
       if (code === shown) return; shown = code;
-      panels.forEach(function(n, i){ n.classList.toggle('on', i === panel); n.classList.toggle('gone', panel >= 0 ? i < panel : i <= c.from); });
+      panels.forEach(function(n, i){ n.classList.toggle('on', i === panel); n.classList.toggle('gone', panel >= 0 ? i < panel : i <= Math.min(c.from, last)); });
       rows.forEach(function(n, i){ n.classList.toggle('now', panel === last + 1 && (row === i || row === N)); n.classList.toggle('all', row === N); });
       studied.classList.toggle('all', row === N);
     }
 
     /* ── frames ── */
-    function scroll(){ var r = el.getBoundingClientRect(); want = clamp(-r.top / stage.clientHeight, 0, total); wake(); }
     function wake(){ if (!frame && near && !dead) { before = 0; frame = requestAnimationFrame(tick); } }
     function tick(t){
       frame = 0; if (dead || !near) return;
       var dt = before ? clamp((t - before) / 1000, 0, .05) : .016; before = t;
-      var S = 9; vel += (S * S * (want - pos) - 2 * S * vel) * dt; pos += vel * dt;                 // a critically damped spring: the scroll leads, the camera glides after
       if (ready[0] && seen < 1) seen = Math.min(1, seen + dt * 1.6);
+      var go = seenNow && ready[0];
+      if (jump) { jump.t += dt; if (jump.t >= jump.d) { pos = jump.to; jump = null; } }
+      else if (playing && go) { pos = Math.min(total, pos + dt); if (ended()) { playing = false; face(); } }
       draw();
-      if (Math.abs(want - pos) > .0004 || Math.abs(vel) > .0008 || (ready[0] && seen < 1)) frame = requestAnimationFrame(tick); else { pos = want; vel = 0; }
+      if (jump || (playing && go) || (ready[0] && seen < 1)) frame = requestAnimationFrame(tick);
     }
     function size(){
       if (dead) return; plan(); W = stage.clientWidth; H = stage.clientHeight; if (!W || !H) return;
       q = Math.min(window.devicePixelRatio || 1, 2); var e = Math.min(q, Math.sqrt((wide ? 3.2e6 : 1.7e6) / (W * H)));
       cv.width = Math.round(W * e); cv.height = Math.round(H * e); over.width = Math.round(W * q); over.height = Math.round(H * q);
-      scroll(); pos = want; vel = 0; shown = -1; if (near) draw();
+      pos = Math.min(pos, total); shown = -1; if (near) draw();
     }
 
-    var eye, wide0, load0 = false;
+    var eye, load0 = false;
     function load(){
       if (load0) return; load0 = true;
       try { g = globe(cv); } catch (e) { g = null; }
@@ -260,11 +297,14 @@
     else {
       plan(); size();
       eye = new IntersectionObserver(function(e){ near = e[e.length - 1].isIntersecting; if (near) { load(); size(); wake(); } }, { rootMargin: '120% 0px' }); eye.observe(el);
-      addEventListener('scroll', scroll, { passive: true });
-      wide0 = innerWidth + 'x' + innerHeight;
+      new IntersectionObserver(function(e){ seenNow = e[e.length - 1].intersectionRatio > .45; if (seenNow) wake(); }, { threshold: [0, .45, .5, .8] }).observe(stage);
+      face();
+      /* a sideways swipe: the next place, or the one before */
+      var x0 = null, y0 = 0; stage.addEventListener('touchstart', function(e){ x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+      stage.addEventListener('touchend', function(e){ if (x0 == null) return; var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.6) fly(clamp(Math.round(jump ? cam(jump.to).at : cam(pos).at) + (dx < 0 ? 1 : -1), 0, last + 1 + N)); }, { passive: true });
       if ('ResizeObserver' in window) new ResizeObserver(function(){ if (stage.clientWidth !== W || stage.clientHeight !== H) size(); }).observe(stage);
     }
-    JJ.map.at = function(p){ if (p == null) return { pos: pos, want: want, total: total, keys: keys.map(function(k){ return [k.s, k.on]; }), ready: ready, on: shown }; want = pos = p; vel = 0; draw(); };
-    return { destroy: function(){ dead = true; cancelAnimationFrame(frame); if (eye) eye.disconnect(); removeEventListener('scroll', scroll); } };
+    JJ.map.at = function(p){ if (p == null) return { pos: pos, total: total, playing: playing, jumping: !!jump, keys: keys.map(function(k){ return [k.s, k.on]; }), ready: ready, on: shown }; playing = false; jump = null; pos = p; face(); draw(); };
+    return { destroy: function(){ dead = true; cancelAnimationFrame(frame); if (eye) eye.disconnect(); } };
   };
 })();

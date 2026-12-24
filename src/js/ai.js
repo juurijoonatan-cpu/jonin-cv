@@ -17,7 +17,7 @@
     el.classList.add('ai'); el.append(stage);
 
     /* how far the scroll is, in screens: the words change at these points, the hand opens between OPEN[0] and OPEN[1] */
-    var CUTS = [.72, 1.95, 2.85], LONG = 3.65, OPEN = [.42, 2.75];
+    var CUTS = [.5, 1.3, 1.95], LONG = 2.5, OPEN = [.25, 1.85];
     el.style.setProperty('--long', LONG);
     var pics = [], pos = 0, want = 0, vel = 0, frame = 0, before = 0, near = false, dead = false, asked = false, shown = -1, said = -1, last = '';
 
@@ -29,7 +29,7 @@
       if (key !== last) { last = key; g.globalAlpha = 1; g.drawImage(A, 0, 0); if (B && B !== A) { g.globalAlpha = f; g.drawImage(B, 0, 0); } cv.classList.add('seen'); }
       var b = 0; CUTS.forEach(function(c){ if (pos > c) b++; }); b = Math.min(b, beats.length - 1);
       if (b !== shown) { shown = b; beats.forEach(function(e, i){ e.classList.toggle('on', i === b); e.classList.toggle('gone', i < b); }); }
-      if (fig) { var c = Math.round(100 * clamp((pos - CUTS[0] - .1) / .85, 0, 1)); if (c !== said) { said = c; fig.textContent = c; } }
+      if (fig) { var c = Math.round(100 * clamp((pos - CUTS[0] - .05) / .55, 0, 1)); if (c !== said) { said = c; fig.textContent = c; } }
     }
     function wake(){ if (!frame && near && !dead) { before = 0; frame = requestAnimationFrame(tick); } }
     function tick(t){

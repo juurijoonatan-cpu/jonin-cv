@@ -5,6 +5,7 @@ Last changed 24 Dec 2026, 16.20 (Paris).
 **State:** the new site is whole on the branch `redesign` and has 28 tests in Chrome (16 for the lock, 12 for the site; after the last change only those it touches were run). A design review (12 findings) and a break test (15 faults) are done and mended. The live site (`main`) is untouched. After that: new priority cards (shore, butterfly and eagle, coins), the map became a flight over the Earth at night, the CV went back to the old layout, a robot hand for AI, colour logos, a contact part without a form. Nobody works on any file right now.
 
 **Next**
+0. **Pictures from Joonatan** (`docs/IMAGES.md`): enterprise transformation, capital planning, the hand. Put them in when they arrive.
 1. Joonatan tries the private preview on his own iPhone: is the water smooth, does everything fit, is the map smooth?
 2. Mend what the real phone shows. Safari has never been tested: its engine could not be installed here.
 3. Joni reads it and decides the open questions in `DECISIONS.md`. New among them: the fourth line of the AI section, and Olkiluoto as the place for 2025.
