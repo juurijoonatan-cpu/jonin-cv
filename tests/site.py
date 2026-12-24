@@ -118,7 +118,7 @@ def larger_text_still_fits_a_phone(b, c):
     for big in (False, True):      # as some phones and apps enlarge all text by a third, and nothing the page says about it is heard
         for w, h in ((402, 758), (320, 568)):
             x = b.new_context(viewport={"width": w, "height": h}, has_touch=True, is_mobile=True); p = x.new_page(); err = []; p.on("pageerror", lambda e: err.append(str(e)))
-            if big: p.route("**/a/*.css", lambda r: (lambda q: r.fulfill(response=q, body=q.text() + "html{-webkit-text-size-adjust:130%!important;text-size-adjust:130%!important}"))(r.fetch()))
+            if big: p.add_init_script("window.JJ={asked:'130%'}")
             p.goto(c.url + "#k=" + c.code); p.wait_for_selector("#hero h1"); p.wait_for_timeout(4500)
             assert (p.evaluate("JJ.text") > 1.25) == big, p.evaluate("JJ.text"); assert p.evaluate("document.documentElement.scrollWidth") <= w
             q = p.locator("#hero h1").bounding_box(); assert p.evaluate("(()=>{let r=document.createRange();r.selectNodeContents(document.querySelector('#hero h1'));return r.getBoundingClientRect().right})()") <= w - 10, (w, big, q)

@@ -362,7 +362,7 @@
     function own(){ sent = -1; }      // a hand on the page takes over from a tap
     function keys(x){ if ((x.key !== 'ArrowLeft' && x.key !== 'ArrowRight') || x.altKey || x.ctrlKey || x.metaKey || x.shiftKey || x.defaultPrevented || dead || !near || !H) { if (x.key !== 'ArrowLeft' && x.key !== 'ArrowRight') own(); return; }
       var s = (scrollY - top) / H; if (s < -.3 || s > long + .3 || /INPUT|TEXTAREA|SELECT/.test(x.target.tagName || '') || document.querySelector('dialog[open]')) return; x.preventDefault(); go(chapter + (x.key === 'ArrowRight' ? 1 : -1)); }
-    var ears = [[window, 'scroll', read], [window, 'wheel', own], [window, 'touchstart', own], [document, 'keydown', keys]];
+    var ears = [[window, 'scroll', read], [window, 'wheel', own], [window, 'touchstart', own], [document, 'keydown', keys], [window, 'textsize', function(){ if (!dead) size(); }]];
     if (still.matches || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) plain();
     else {
       /* a flick of the finger stops at the first place and at the title, on a phone at every place. Each holds once and lets go, so that a small swipe is never pulled back */

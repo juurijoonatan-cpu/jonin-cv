@@ -1,22 +1,30 @@
 (function(){var JJ=window.JJ=window.JJ||{},i=JJ.img={"coin":{"src":"a/coin.930e3af4e6.webp","ar":3.5769},"coins-after":{"src":"a/coins-after.2637704d1c.webp","ar":0.7143},"coins-sun":{"src":"a/coins-sun.640d3d720f.webp","ar":0.7143},"coins":{"src":"a/coins.59df5b551c.webp","ar":0.7143},"eagle-body":{"src":"a/eagle-body.08d51a508a.webp","ar":0.6452},"eagle-wing":{"src":"a/eagle-wing.d0604ce579.webp","ar":2.4},"earth":{"src":"a/earth.239480d976.webp","ar":2},"essex":{"src":"a/essex.c40ec34647.webp","ar":1.925},"europe":{"src":"a/europe.abeb51ce26.webp","ar":1.1429},"flight":{"src":"a/flight.56fa5912e6.webp","ar":0.717},"fortum-colour":{"src":"a/fortum-colour.a505768302.webp","ar":4.2348},"fortum":{"src":"a/fortum.c50c886669.webp","ar":4.2417},"harvard":{"src":"a/harvard.845f7a089d.webp","ar":3.425},"imd":{"src":"a/imd.30f55353b7.webp","ar":2.725},"lake-sun":{"src":"a/lake-sun.c905542bc0.webp","ar":0.7143},"lake":{"src":"a/lake.d4dc5b380e.webp","ar":0.7143},"line-forest":{"src":"a/line-forest.1aac935671.webp","ar":0.8602},"line-reef":{"src":"a/line-reef.b935535c3b.webp","ar":1.2418},"neste-colour":{"src":"a/neste-colour.42b345813e.webp","ar":5.9437},"neste":{"src":"a/neste.73a2a894f4.webp","ar":5.9417},"nokia-colour":{"src":"a/nokia-colour.386611d40a.webp","ar":5.9242},"nokia":{"src":"a/nokia.bebfc601d3.webp","ar":5.925},"posiva":{"src":"a/posiva.554dd60580.webp","ar":2.3333},"shore-far-sun":{"src":"a/shore-far-sun.77ef83ff94.webp","ar":0.7166},"shore-far":{"src":"a/shore-far.3cc79d181f.webp","ar":0.7166},"shore-mid-sun":{"src":"a/shore-mid-sun.570a6223c2.webp","ar":0.7166},"shore-mid":{"src":"a/shore-mid.8fe91be3d1.webp","ar":0.7166},"shore-near-sun":{"src":"a/shore-near-sun.fa2787f58c.webp","ar":0.7166},"shore-near":{"src":"a/shore-near.6e460c5006.webp","ar":0.7166},"siemens-colour":{"src":"a/siemens-colour.b5a4a9b351.webp","ar":6.25},"siemens":{"src":"a/siemens.51fdd75ee8.webp","ar":6.25},"tvo-colour":{"src":"a/tvo-colour.5acc07a957.webp","ar":2.0198},"tvo":{"src":"a/tvo.88ef1ab388.webp","ar":2.0167},"uhelsinki":{"src":"a/uhelsinki.6ef7ef45ca.webp","ar":1.0417},"valencia":{"src":"a/valencia.59494906ef.webp","ar":1},"wing-shadow":{"src":"a/wing-shadow.ae5506cf55.webp","ar":1},"wing":{"src":"a/wing.e2d0940855.webp","ar":1},"winwind-colour":{"src":"a/winwind-colour.f16d25b5e4.webp","ar":3.0703},"winwind":{"src":"a/winwind.145e857b4a.webp","ar":3.0667}};for(var k in i)i[k].src=new URL(i[k].src,document.baseURI).href;JJ.hand=["a/00.91de9e110e.webp","a/01.154cb94bdd.webp","a/02.10c749d45a.webp","a/03.9011cb5a99.webp","a/04.7ea06ac3c0.webp","a/05.e8ee93f388.webp","a/06.8ce8d903eb.webp","a/07.a96f3f1b07.webp","a/08.cce50a0b39.webp","a/09.f8210090ac.webp","a/10.29529c4e56.webp","a/11.9b91bd50f1.webp","a/12.f17620458e.webp","a/13.0d46115182.webp","a/14.79e70add54.webp","a/15.db2bb2b810.webp","a/16.aaa4d15d71.webp","a/17.835312fba9.webp","a/18.3d3b3e8484.webp","a/19.383c87d719.webp","a/20.4b1367fb92.webp","a/21.a7bfa562a7.webp","a/22.2820365f68.webp","a/23.e1381fd7f1.webp","a/24.b2dd0b3762.webp","a/25.c65057d36e.webp","a/26.5602241dd1.webp","a/27.94042614e0.webp","a/28.efeeff84d4.webp","a/29.bff5f85ff5.webp","a/30.4d1f6ba40c.webp","a/31.af7da2cd25.webp","a/32.67dfa5c9ae.webp","a/33.f393885a13.webp","a/34.d15c876b85.webp","a/35.9793aa7afa.webp","a/36.af269a6bff.webp","a/37.4a3e09b077.webp","a/38.d408b1097b.webp","a/39.af217c96fb.webp","a/40.70fdea0cc5.webp","a/41.fdb16d3b48.webp","a/42.09fc307a47.webp","a/43.743ff7d590.webp","a/44.1c574f0360.webp","a/45.c6318f13fe.webp","a/46.a1e4600212.webp","a/47.7e8036afc6.webp","a/48.e935b2aab3.webp"].map(function(s){return{src:new URL(s,document.baseURI).href}})})();
-/* Some phones and apps make all web text larger (a third larger in Joonatan's), without the page being told. JJ.text measures it: a word on the page against
-   the same word on a canvas, which nobody enlarges, and how long an em has become. A little of it is kept, the rest is taken back, or the big lines run off the screen. Pinching still zooms. */
+/* Some phones and apps make all web text larger (a third larger in Joonatan's), sometimes only after the page has come, and the page is not told.
+   A hidden word is measured: against the same word on a canvas, which nobody enlarges, and by how long an em has become. What was added is taken back:
+   first by text-size-adjust, and where the browser does not listen, by --tz, which every font size is multiplied with. The word is watched, so a later change is seen too.
+   Pinching still zooms. */
 (function(){
-  var JJ = window.JJ = window.JJ || {}, root = document.documentElement, KEEP = 1.08;
-  function scale(){
-    var e = document.createElement('span'), c = document.createElement('canvas').getContext('2d'); e.textContent = 'MMMMMMMMMM';
-    e.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;letter-spacing:0;padding-left:1em;font:400 40px monospace'; root.appendChild(e); c.font = '400 40px monospace';
-    var em = parseFloat(getComputedStyle(e).paddingLeft), a = e.getBoundingClientRect().width - em, b = c.measureText(e.textContent).width; e.remove(); return a && b ? Math.max(a / b, em / 40) : 1;
+  var JJ = window.JJ = window.JJ || {}, root = document.documentElement, word = null, left = 1, busy = false; JJ.text = 1;
+  function measure(){
+    var c = document.createElement('canvas').getContext('2d'); c.font = '400 40px monospace';
+    var em = parseFloat(getComputedStyle(word).paddingLeft), a = word.getBoundingClientRect().width - em, b = c.measureText(word.textContent).width; return a > 0 && b ? Math.max(a / b, em / 40) : 1;
   }
-  function adjust(v){ root.style.setProperty('-webkit-text-size-adjust', v); root.style.setProperty('text-size-adjust', v); }
+  function adjust(v){ [root, document.body].forEach(function(e){ e.style.setProperty('-webkit-text-size-adjust', v, 'important'); e.style.setProperty('text-size-adjust', v, 'important'); }); }
   function fit(){
-    if (!matchMedia('(pointer:coarse)').matches) return 1;
-    adjust(JJ.asked || '100%'); root.style.removeProperty('--tz'); var f = scale(), want = Math.min(f, KEEP); if (f < KEEP + .02) return f;
-    adjust((parseFloat(JJ.asked || 100) * want / f).toFixed(2) + '%');
-    if (Math.abs(scale() - want) > .05) { adjust(JJ.asked || '100%'); root.style.setProperty('--tz', (want / f).toFixed(3)); }      // this browser does not listen: the sizes themselves give way
-    return f;
+    var asked = parseFloat(JJ.asked || 100); adjust(asked + '%'); root.style.removeProperty('--tz'); var f = measure(); left = f; JJ.text = f;
+    if (Math.abs(f - 1) < .03) return;
+    adjust((asked / f).toFixed(2) + '%'); left = measure(); if (Math.abs(left - 1) < .04) return;
+    adjust(asked + '%'); left = measure(); root.style.setProperty('--tz', ((innerWidth < 760 ? .92 : 1) / left).toFixed(3));      // .92 as in phone.css
   }
-  if (window.__NOFIT) return; JJ.text = fit(); addEventListener('pageshow', function(){ JJ.text = fit(); }); document.addEventListener('visibilitychange', function(){ if (document.hidden) return; var was = JJ.text; JJ.text = fit(); if (Math.abs(was - JJ.text) > .02) dispatchEvent(new Event('resize')); });
+  function look(){ if (busy || Math.abs(measure() - left) < .02) return; busy = true; fit(); busy = false; dispatchEvent(new Event('textsize')); dispatchEvent(new Event('resize')); }
+  function start(){
+    if (window.__NOFIT || !matchMedia('(pointer:coarse)').matches) return;
+    word = document.createElement('span'); word.textContent = 'MMMMMMMMMM'; word.setAttribute('aria-hidden', 'true');
+    word.style.cssText = 'position:absolute;top:0;left:0;visibility:hidden;pointer-events:none;white-space:nowrap;letter-spacing:0;padding-left:1em;font:400 40px monospace;max-width:none;contain:layout'; document.body.appendChild(word);
+    fit(); if (window.ResizeObserver) new ResizeObserver(look).observe(word, { box: 'border-box' });
+    addEventListener('pageshow', look); addEventListener('orientationchange', function(){ setTimeout(look, 300); }); document.addEventListener('visibilitychange', function(){ if (!document.hidden) look(); }); setTimeout(look, 1500);
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 /* sea.js: the open sea behind the lock, the hero and the contact section.
 
@@ -1333,7 +1341,7 @@
     function own(){ sent = -1; }      // a hand on the page takes over from a tap
     function keys(x){ if ((x.key !== 'ArrowLeft' && x.key !== 'ArrowRight') || x.altKey || x.ctrlKey || x.metaKey || x.shiftKey || x.defaultPrevented || dead || !near || !H) { if (x.key !== 'ArrowLeft' && x.key !== 'ArrowRight') own(); return; }
       var s = (scrollY - top) / H; if (s < -.3 || s > long + .3 || /INPUT|TEXTAREA|SELECT/.test(x.target.tagName || '') || document.querySelector('dialog[open]')) return; x.preventDefault(); go(chapter + (x.key === 'ArrowRight' ? 1 : -1)); }
-    var ears = [[window, 'scroll', read], [window, 'wheel', own], [window, 'touchstart', own], [document, 'keydown', keys]];
+    var ears = [[window, 'scroll', read], [window, 'wheel', own], [window, 'touchstart', own], [document, 'keydown', keys], [window, 'textsize', function(){ if (!dead) size(); }]];
     if (still.matches || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) plain();
     else {
       /* a flick of the finger stops at the first place and at the title, on a phone at every place. Each holds once and lets go, so that a small swipe is never pulled back */
