@@ -1,5 +1,5 @@
 /* The first thing anybody sees: the sea in mist, a name, one sheet of glass and a sun behind it.
-   JJ.lock.show(el, {sea, onOpen(data)}). The sun sinks while the code is typed, comes back when it is wrong, rises when it opens.
+   JJ.lock.show(el, {sea, onReady(data), onOpen(data)}): ready when the code was right, open when the page is to be shown. The sun sinks while the code is typed, comes back when it is wrong, rises when it opens.
    JJ.lock.notify(site, name): tells Joni that somebody signed in. */
 (function () {
   var JJ = window.JJ = window.JJ || {};
@@ -115,6 +115,7 @@
       if (document.activeElement) document.activeElement.blur();
       notify(data.site, who);
       form.inert = true;
+      if (opt.onReady) opt.onReady(data);
       light(2200); root.classList.add('gone');
       setTimeout(function () { opt.onOpen(data); }, still ? 0 : 650);
       setTimeout(function () { root.remove(); }, still ? 0 : 1800);

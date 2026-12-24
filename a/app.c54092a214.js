@@ -451,10 +451,13 @@
     ].join(',') + ')';
   }
 
-  /* ---------- the living sea ---------- */
+  /* ---------- the living sea ----------
+     opts.lazy: a state that follows the scroll is drawn at most 30 times a second. */
 
   var START = 22;                       // a moment with a well placed swell; every still uses it
   var STEPS = [1, 0.8, 0.62, 0.5];      // resolution, taken down when frames are slow
+  var moved = -1e4;                     // when the page last moved: while it does, the water leaves the graphics chip to it
+  addEventListener('scroll', function () { moved = performance.now(); }, { passive: true });
 
   function mount(canvas, opts) {
     opts = opts || {};
@@ -463,7 +466,7 @@
     var gl = context(canvas), u = null, ctx = null;
     var w = 0, h = 0, level = 0, slow = opts.time !== undefined;
     var raf = 0, queued = false, dirty = true, paused = false, seen = true, dead = false;
-    var lastTick = 0, lastDraw = 0, deltas = [], sum = 0, skip = 0, settle = performance.now() + 1200, strikes = 0;
+    var lastTick = 0, lastDraw = -1e4, tint = null, before = 0, stuck = false, rolled = false, GAP = opts.lazy ? 29 : 12, deltas = [], sum = 0, skip = 0, settle = performance.now() + 1200, strikes = 0;
     var calm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 
     if (gl) { try { u = build(gl); } catch (e) { u = null; if (window.console) console.warn('sea', e.message); } }
@@ -503,24 +506,39 @@
 
     function draw(now) {
       if (dead || (!w && !size())) return;
+      if (dirty || !tint) tint = lookFor(cur);
       dirty = false;
       lastDraw = now;
-      if (u) paint(gl, u, w, h, cur, lookFor(cur), time, Math.floor(time * 10));
-      else if (ctx) flat(ctx, w, h, cur, lookFor(cur));
+      if (u) paint(gl, u, w, h, cur, tint, time, Math.floor(time * 10));
+      else if (ctx) flat(ctx, w, h, cur, tint);
       else backdrop(canvas, cur);
     }
 
-    /* 24 frames, or the 8 that a slow machine manages in 0.7 s, are enough to know.
-       The first second does not count, and the picture only stops after two bad rounds at the bottom. */
+    /* 24 frames, or the 8 that a slow machine manages in 0.7 s, are enough to know: the mean without the few worst.
+       The first second does not count, and while the page moves only a very slow picture does. Water that costs the page its 50 frames a second gets a step
+       smaller; when that did not help, the screen itself is slow (a phone saving power) and the step is taken back.
+       The picture only stops when it is far too slow, after two bad rounds at the bottom. */
     function measure(dt) {
-      if (skip > 0 || performance.now() < settle) { skip--; return; }
+      if (skip > 0 || performance.now() < settle ) { skip--; return; }
+      if (performance.now() - moved < 300) rolled = true;
       deltas.push(dt);
       sum += dt;
       if (deltas.length < 24 && (deltas.length < 8 || sum < 700)) return;
-      var m = deltas.sort(function (a, b) { return a - b; })[deltas.length >> 1];
+      var n = Math.ceil(deltas.length * 0.85), m = deltas.sort(function (a, b) { return a - b; }).slice(0, n).reduce(function (a, b) { return a + b; }, 0) / n, was = before, calmly = !rolled;
+      rolled = false;
       deltas = [];
       sum = 0;
-      if (m < 42) { strikes = 0; return; }
+      before = 0;
+      if (m < 42) {
+        strikes = 0;
+        if (stuck || m < 21 || !calmly) return;
+        if (was && m > was * 0.88) { stuck = true; level--; }
+        else if (level < STEPS.length - 1) { before = m; level++; }
+        else return;
+        skip = 4;
+        size();
+        return;
+      }
       if (level < STEPS.length - 1) { level = Math.min(STEPS.length - 1, level + (m > 80 ? 2 : 1)); skip = 4; size(); }
       else if (++strikes > 1) slow = true;
     }
@@ -536,7 +554,7 @@
         if (dt > 0 && dt < 1000) measure(dt);
       }
       var due = now - lastDraw;
-      if (dirty ? due > (u ? 12 : 70) : live() && due > 29) draw(now);
+      if (dirty ? due > (u ? GAP : 70) : live() && due > (now - moved < 160 ? 62 : 29)) draw(now);
       wake();
     }
 
@@ -553,7 +571,8 @@
       Promise.resolve().then(function () {
         queued = false;
         if (dead || paused || !seen || !dirty) return;
-        draw(performance.now());
+        var now = performance.now();
+        if (!w || now - lastDraw > GAP) draw(now);
         wake();
       });
     }
@@ -785,7 +804,7 @@
   };
 })();
 /* The first thing anybody sees: the sea in mist, a name, one sheet of glass and a sun behind it.
-   JJ.lock.show(el, {sea, onOpen(data)}). The sun sinks while the code is typed, comes back when it is wrong, rises when it opens.
+   JJ.lock.show(el, {sea, onReady(data), onOpen(data)}): ready when the code was right, open when the page is to be shown. The sun sinks while the code is typed, comes back when it is wrong, rises when it opens.
    JJ.lock.notify(site, name): tells Joni that somebody signed in. */
 (function () {
   var JJ = window.JJ = window.JJ || {};
@@ -901,6 +920,7 @@
       if (document.activeElement) document.activeElement.blur();
       notify(data.site, who);
       form.inert = true;
+      if (opt.onReady) opt.onReady(data);
       light(2200); root.classList.add('gone');
       setTimeout(function () { opt.onOpen(data); }, still ? 0 : 650);
       setTimeout(function () { root.remove(); }, still ? 0 : 1800);
@@ -1390,7 +1410,7 @@
 
   JJ.ai = function(el, data){
     var h = JJ.h, still = matchMedia('(prefers-reduced-motion:reduce)'), F = JJ.hand || [], n = F.length;
-    var cv = h('canvas.ai-hand', { width: 1300, height: 900, 'aria-hidden': 'true' }), g = cv.getContext('2d'), fig = null;
+    var cv = h('canvas.ai-hand', { width: innerWidth < 700 ? 910 : 1300, height: innerWidth < 700 ? 630 : 900, 'aria-hidden': 'true' }), g = cv.getContext('2d'), fig = null;
     var beats = data.beats.map(function(b, i){
       var big = null;
       if (b.count) { fig = h('span', { 'aria-hidden': 'true' }, String(b.count[1])); big = h('p.ai-fig', h('span.unseen', b.count[0] + ' to ' + b.count[1] + '%'), fig, h('span.ai-pc', { 'aria-hidden': 'true' }, '%')); }
@@ -1409,7 +1429,7 @@
       if (!n) return;
       var t = clamp((pos - OPEN[0]) / (OPEN[1] - OPEN[0]), 0, 1) * (n - 1), go = Math.abs(vel) > .06, a = go ? Math.floor(t) : Math.round(t), f = go ? clamp((t - a - .35) / .3, 0, 1) : 0, A = pic(a), B = f > 0 && a + 1 < n ? pic(a + 1) : null;
       if (!A) return; var key = pics.indexOf(A) + '/' + pics.indexOf(B) + '/' + (B && B !== A ? f.toFixed(2) : 0);
-      if (key !== last) { last = key; g.globalAlpha = 1; g.drawImage(A, 0, 0); if (B && B !== A) { g.globalAlpha = f; g.drawImage(B, 0, 0); } cv.classList.add('seen'); }
+      if (key !== last) { last = key; g.globalAlpha = 1; g.drawImage(A.p, 0, 0, cv.width, cv.height); if (B && B !== A) { g.globalAlpha = f; g.drawImage(B.p, 0, 0, cv.width, cv.height); } cv.classList.add('seen'); }
       var b = 0; CUTS.forEach(function(c){ if (pos > c) b++; }); b = Math.min(b, beats.length - 1);
       if (b !== shown) { shown = b; beats.forEach(function(e, i){ e.classList.toggle('on', i === b); e.classList.toggle('gone', i < b); }); }
       if (fig) { var c = Math.round(100 * clamp((pos - CUTS[0] - .05) / .55, 0, 1)); if (c !== said) { said = c; fig.textContent = c; } }
@@ -1421,25 +1441,28 @@
       vel += (S * S * (want - pos) - 2 * S * vel) * dt; pos += vel * dt; draw();
       if (Math.abs(want - pos) > .0006 || Math.abs(vel) > .001) frame = requestAnimationFrame(tick); else { pos = want; vel = 0; draw(); }
     }
-    function scroll(){ if (dead || !stage.clientHeight) return; want = clamp(-el.getBoundingClientRect().top / stage.clientHeight, 0, LONG); wake(); }
+    var tall = 0; function size(){ tall = stage.clientHeight; }
+    function scroll(top, h, H){ if (dead) return; want = clamp(-top / (tall || H), 0, LONG); wake(); }
     /* the frames come coarse first: the ends, the middle, then what lies between. A phone takes every second one */
+    /* a phone keeps the frames at the size it shows them: a third of the memory */
+    function small(im){ return innerWidth < 700 && window.createImageBitmap ? createImageBitmap(im, { resizeWidth: cv.width, resizeHeight: cv.height, resizeQuality: 'high' }).catch(function(){ return im; }) : im; }
     function load(){
       if (asked) return; asked = true; var step = innerWidth < 700 ? 2 : 1, order = [], s, i;
       for (s = 16; s >= step; s /= 2) for (i = 0; i < n; i += s) if (order.indexOf(i) < 0) order.push(i);
       if (order.indexOf(n - 1) < 0) order.splice(1, 0, n - 1);
-      var next = function(){ var k = order.shift(); if (k == null || dead) return; var im = new Image(); im.decoding = 'async'; im.src = F[k].src; (im.decode ? im.decode() : Promise.resolve()).then(function(){ im.ok = true; pics[k] = im; last = ''; wake(); }, function(){}).then(next); };
+      var next = function(){ var k = order.shift(); if (k == null || dead) return; var im = new Image(); im.decoding = 'async'; im.src = F[k].src; (im.decode ? im.decode() : Promise.resolve()).then(function(){ return small(im); }).then(function(q){ pics[k] = { p: q, ok: true }; last = ''; wake(); }, function(){}).then(next); };
       for (i = 0; i < 4; i++) next();
     }
-    function plain(){ dead = true; el.classList.add('plain'); if (n) { var im = new Image(); im.onload = function(){ g.drawImage(im, 0, 0); cv.classList.add('seen'); }; im.src = F[n - 1].src; } }
+    function plain(){ dead = true; el.classList.add('plain'); if (n) { var im = new Image(); im.onload = function(){ g.drawImage(im, 0, 0, cv.width, cv.height); cv.classList.add('seen'); }; im.src = F[n - 1].src; } }
 
     var eye;
     if (still.matches || !n || !('IntersectionObserver' in window)) plain();
     else {
-      eye = new IntersectionObserver(function(e){ near = e[e.length - 1].isIntersecting; if (near) { load(); scroll(); } }, { rootMargin: '150% 0px' }); eye.observe(el);
-      addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', scroll); draw();
+      eye = new IntersectionObserver(function(e){ near = e[e.length - 1].isIntersecting; if (near) { load(); wake(); } }, { rootMargin: '150% 0px' }); eye.observe(el);
+      size(); addEventListener('resize', size); JJ.track(el, scroll); draw();
     }
     JJ.ai.at = function(){ return { pos: pos, want: want, cuts: CUTS, long: LONG, loaded: pics.filter(Boolean).length, all: n, beat: shown }; };
-    return { destroy: function(){ dead = true; if (eye) eye.disconnect(); removeEventListener('scroll', scroll); removeEventListener('resize', scroll); } };
+    return { destroy: function(){ dead = true; if (eye) eye.disconnect(); removeEventListener('resize', size); } };
   };
 })();
 /* The front page. Words come from the locked content and go in as text. */
@@ -1478,15 +1501,41 @@
     var i = JJ.img && JJ.img[n + '-colour']; if (!i) return JJ.logoFor(n);
     var e = h('img.logo-c', { src: i.src, alt: '', decoding: 'async' }); e.style.setProperty('--lh', LH[n] + 'px'); e.style.setProperty('--ar', i.ar); return e;
   }
-  /* A dark stage comes in as a card with round corners and grows until it is the whole screen. It leaves the same way. */
+  /* Everything that follows the scroll goes through here, so a frame has one read of the page and then only writes.
+     JJ.track(el, fn): fn(top, height, H, W) once a frame while el is in the window or a fifth of a screen from it. top is where el stands in the window.
+     Places are measured when something changes size, never while the page moves. Do not track an element that is itself moved by a transform. */
+  var kept = [], stale = true, due = 0, H = 0, W = 0, sizes = null, thumb = matchMedia('(pointer:coarse)');
+  function ask() { if (!due) due = requestAnimationFrame(follow); }
+  function again() { stale = true; ask(); }
+  function follow() {
+    due = 0; var y = scrollY;
+    if (stale) {
+      /* a phone's bar that folds away while the page moves is not a new window */
+      var h1 = innerHeight, w1 = innerWidth; H = thumb.matches && w1 === W && Math.abs(h1 - H) < 160 ? Math.max(h1, H) : h1; W = w1; stale = false;
+      kept.forEach(function (o) { var r = o.el.getBoundingClientRect(); o.top = r.top + y; o.h = r.height; });
+    }
+    for (var i = 0; i < kept.length; i++) { var o = kept[i], t = o.top - y; if (o.h && t < H * 1.2 && t + o.h > H * -.2) o.fn(t, o.h, H, W); }
+  }
+  JJ.track = function (el, fn) {
+    if (!sizes) {
+      addEventListener('scroll', ask, { passive: true }); addEventListener('resize', again);
+      sizes = 'ResizeObserver' in window ? new ResizeObserver(again) : { observe: function () {} }; sizes.observe(document.body);
+    }
+    kept.push({ el: el, fn: fn, top: 0, h: 0 }); sizes.observe(el); again();
+  };
+
+  /* A dark stage comes in as a card with round corners and grows until it is the whole screen. It leaves the same way.
+     The stage itself is never cut: paper lies over its sides and corners and is moved away, which costs a phone nothing. */
   JJ.grow = function (el) {
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) { el.classList.add('as-card'); return; }
-    var was = '', f = function () {
-      var r = el.getBoundingClientRect(), H = innerHeight; if (!r.height || r.top > H * 1.2 || r.bottom < -H * .2) return;
-      var k = Math.max(0, Math.min(1, Math.max(r.top / H, (H - r.bottom) / H))), m = Math.max(12, Math.min(90, innerWidth * .055)), now = k < .001 ? '' : 'inset(0 ' + (m * k * (2 - k)).toFixed(1) + 'px round ' + (Math.min(1, k * 3.2) * Math.max(28, Math.min(52, innerWidth * .034))).toFixed(1) + 'px)';
-      if (now !== was) { was = now; el.style.clipPath = now; }
-    };
-    addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f();
+    var p = ['l', 'r', 'tl', 'tr', 'bl', 'br'].map(function (n) { return h('i.' + n); }), box = h('div.sides', { 'aria-hidden': 'true' }, p), was = '';
+    el.append(box);
+    JJ.track(el, function (top, high, H, W) {
+      var k = Math.max(0, Math.min(1, Math.max(top / H, (H - top - high) / H))), m = Math.max(12, Math.min(90, W * .055)) * k * (2 - k), r = Math.min(1, k * 3.2) * Math.max(28, Math.min(52, W * .034));
+      var now = k < .001 ? '' : m.toFixed(1) + ' ' + r.toFixed(1); if (now === was) return;
+      if (!now !== !was) box.style.visibility = now ? 'visible' : 'hidden'; was = now; if (!now) return;
+      p.forEach(function (e, i) { e.style.transform = i < 2 ? 'scaleX(' + (m / 100).toFixed(4) + ')' : 'translate3d(' + (i % 2 ? -m : m).toFixed(1) + 'px,0,0) scale(' + (r / 52).toFixed(4) + ')'; });
+    });
   };
 
   JJ.profile = function (at, data, api) {
@@ -1530,7 +1579,7 @@
 
     /* The rest of life */
     var pic = null;
-    if (s.outside.photo) { pic = h('img', { alt: s.outside.photoAlt || '', loading: 'lazy' }); load(pic, data, s.outside.photo); }
+    if (s.outside.photo) { pic = h('img', { alt: s.outside.photoAlt || '' }); near(pic, function () { load(pic, data, s.outside.photo); }, '1600px'); }
     var out = h('section.out', pic && h('figure.out-pic', pic), h('h2', s.outside.title), h('div.out-g', s.outside.items.map(function (it) {
       return h('article', h('h3', it.title), it.hide ? hidden(it, data) : h('p', it.body), it.tags ? h('p.tags', it.tags.join(', ')) : null);
     })));
@@ -1561,13 +1610,13 @@
       var w = innerWidth; addEventListener('resize', function () { if (innerWidth !== w) { w = innerWidth; clearTimeout(draw.t); draw.t = setTimeout(draw, 250); } });
       /* The page opened with a sunrise. It ends with a sunset, at the pace of the reader's own hand. */
       var n = null, calm = matchMedia('(prefers-reduced-motion:reduce)');
-      var setting = function () {
-        var r = touch.getBoundingClientRect(); if (!n || !r.height || r.top > innerHeight) return;
-        var p = calm.matches ? 1 : Math.min(1, Math.max(0, ((innerHeight - r.top) / Math.min(r.height, innerHeight) - .35) / .65)), t = nightState();
+      var setting = function (top, high, H, W) {
+        if (!n || top > H) return;
+        var p = calm.matches ? 1 : Math.min(1, Math.max(0, ((H - top) / Math.min(high, H) - .35) / .65)), t = nightState(W);
         t.sun = .13 - .23 * p; t.night = .62 + .38 * p; t.warm = 1 - p; n.set(t, 0);
       };
       new IntersectionObserver(function (e) {
-        if (e[0].isIntersecting && !n) try { n = JJ.sea.mount(night); setting(); addEventListener('resize', function () { n.resize(); setting(); }); addEventListener('scroll', setting, { passive: true }); } catch (x) { return; }
+        if (e[0].isIntersecting && !n) try { n = JJ.sea.mount(night, { lazy: true }); n.set(nightState(innerWidth), 0); JJ.track(touch, setting); addEventListener('resize', n.resize); } catch (x) { return; }
         if (n) n.pause(!e[0].isIntersecting);
       }, { rootMargin: '120px' }).observe(touch);
     }
@@ -1575,19 +1624,19 @@
   /* A sentence that is said as it is read: each word goes from grey to ink while the reader scrolls past it */
   function light(p, text) {
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) { p.append(text); return p; }
-    var w = text.split(' ').map(function (t, i) { var e = h('span', t); if (i) p.append(' '); p.append(e); return e; }), was = [], f = function () {
-      var r = p.getBoundingClientRect(), H = innerHeight; if (!r.height || r.top > H * 1.1 || r.bottom < -H * .3) return;
-      var k = (H * .86 - r.top) / (H * .34 + r.height) * (w.length + 6);
-      w.forEach(function (e, i) { var o = Math.max(0, Math.min(1, (k - i) / 6)).toFixed(2); if (was[i] !== o) { was[i] = o; e.style.opacity = (.17 + .83 * o).toFixed(3); } });
-    };
-    p.classList.add('lit'); addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); setTimeout(f); return p;
+    var w = text.split(' ').map(function (t, i) { var e = h('span', t); if (i) p.append(' '); p.append(e); return e; }), was = [];
+    p.classList.add('lit'); JJ.track(p, function (top, high, H) {
+      var k = (H * .86 - top) / (H * .34 + high) * (w.length + 6);
+      w.forEach(function (e, i) { var o = Math.round(Math.max(0, Math.min(1, (k - i) / 6)) * 30) / 30; if (was[i] !== o) { was[i] = o; e.style.color = o === 1 ? '' : 'rgba(16,24,29,' + (.17 + .83 * o).toFixed(3) + ')'; } });
+    });
+    return p;
   }
   /* A photo that did not arrive comes when the connection is back; until then its place is quiet water, not a broken picture. */
   function load(img, data, name) {
-    img.style.visibility = 'hidden';
-    data.url(name).then(function (u) { img.src = u; img.style.visibility = ''; }, function () { addEventListener('online', function () { load(img, data, name); }, { once: true }); });
+    img.style.visibility = 'hidden'; img.decoding = 'async';
+    data.url(name).then(function (u) { var show = function () { img.style.visibility = ''; }; img.src = u; if (img.decode) img.decode().then(show, show); else show(); }, function () { addEventListener('online', function () { load(img, data, name); }, { once: true }); });
   }
-  function nightState() { return { horizon: innerWidth < 760 ? .5 : .56, sun: -.1, sunX: innerWidth < 760 ? .72 : .74, mist: .1, night: 1 }; }
+  function nightState(W) { return { horizon: W < 760 ? .5 : .56, sun: -.1, sunX: W < 760 ? .72 : .74, mist: .1, night: 1 }; }
   function near(el, fn, m) {
     var o = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { o.disconnect(); fn(); } }, { rootMargin: m }); o.observe(el);
   }
@@ -1606,7 +1655,7 @@
      whose reflection in the lake becomes an eagle, `coins` three stacks that grow until the first sun takes the tallest. Everything stands still
      while the card is out of sight, and a tap holds it. */
   function card(it) {
-    var pic = function (n, cls) { var i = JJ.img && JJ.img[n]; return i ? h('img' + (cls || ''), { src: i.src, alt: '', decoding: 'async', draggable: 'false' }) : null; };
+    var pic = function (n, cls) { var i = JJ.img && JJ.img[n]; return i ? h('img' + (cls || ''), { loading: 'lazy', src: i.src, alt: '', decoding: 'async', draggable: 'false' }) : null; };
     var art = h('div.art', { 'aria-hidden': 'true' }), move = null;
     if (it.art === 'shore') ['far', 'mid', 'near'].forEach(function (d) { art.append(h('div.deep.' + d, pic('shore-' + d), pic('shore-' + d + '-sun', '.sun')), d === 'far' ? h('i.mist') : d === 'mid' ? h('i.mist.b') : ''); });
     else { move = it.art === 'coins' ? coins(pic) : flight(pic); art.append(move.el); }
@@ -1704,7 +1753,7 @@
 
   JJ.day = function (o) {
     var hero = o.hero, sea = o.sea, still = matchMedia('(prefers-reduced-motion:reduce)');
-    var day, off = 0, goal = 0, raf = 0, back = 0, sweep = null, paused = false, dark = null, shown = '', high = .5, L0 = .1, L1 = .9;
+    var day, off = 0, goal = 0, raf = 0, back = 0, sweep = null, paused = false, dark = null, shown = '', eve = '', print = hero.querySelector('.h-pic img'), high = .5, L0 = .1, L1 = .9;
 
     var clock = JJ.h('div.clock', { role: 'slider', tabindex: '0', 'aria-label': 'Time of day in Suvisaaristo', 'aria-valuemin': 0, 'aria-valuemax': 1439 });
     var place = JJ.h('span', 'Suvisaaristo'), digits = JJ.h('span.t');
@@ -1723,7 +1772,7 @@
       var ms = Date.now() + off, s = state(ms), txt = fmt.format(ms);
       if (sea) sea.set(s, 0);
       var d = s.night > .42; if (d !== dark) { dark = d; hero.dataset.dark = d; }
-      hero.style.setProperty('--night', s.night.toFixed(2));
+      var n = s.night.toFixed(2); if (n !== eve) { eve = n; if (print) print.style.setProperty('--night', n); }
       if (txt !== shown) { shown = txt; digits.textContent = txt; clock.setAttribute('aria-valuetext', txt); clock.setAttribute('aria-valuenow', +txt.slice(0, 2) * 60 + +txt.slice(3)); }
     }
     function frame(now) {
@@ -2035,10 +2084,11 @@
     show.swapped = true;
   }
 
+  /* Behind the lock the page is made before anything starts to move, so the way in has no hitch. */
+  function make(d) { if (!data) { data = d; JJ.profile({ hero: $('hero'), rest: $('rest') }, d, { go: go }); } }
   function open(d, quiet) {
-    data = d;
     if (/^#k=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
-    JJ.profile({ hero: $('hero'), rest: $('rest') }, d, { go: go });
+    make(d);
     root.dataset.open = quiet ? 'still' : 'rise';
     $('lock').inert = true;
     day = JJ.day({ hero: $('hero'), sea: sea, horizon: horizon });
@@ -2052,10 +2102,12 @@
     addEventListener('hashchange', function () { if (/^#k=./.test(location.hash)) location.reload(); });
     history.scrollRestoration = 'manual';
     if (JJ.sea) try { sea = JJ.sea.mount($('sea')); sea.set(JJ.MIST, 0); } catch (e) { sea = null; }
-    var tick = 0;
+    var tick = 0, stage = $('stage'), sw = 0, sh = 0;
     addEventListener('resize', function () {
       cancelAnimationFrame(tick);
-      tick = requestAnimationFrame(function () { if (!sea) return; sea.resize(); if (day) day.place(); });
+      tick = requestAnimationFrame(function () { /* a phone's bar folds away while the page moves: the stage has not changed, so nothing to do */
+        var a = stage.clientWidth, b = stage.clientHeight; if (a === sw && b === sh) return; if (a) { sw = a; sh = b; }
+        if (sea) sea.resize(); if (day) day.place(); });
     });
     if (sea && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { sea.pause(!e[0].isIntersecting); if (day && location.hash !== '#cv') day.pause(!e[0].isIntersecting); }).observe($('stage'));
 
@@ -2068,6 +2120,6 @@
     }
     JJ.vault.saved().then(function (d) { d ? open(d, true) : ask(); }, ask);
   }
-  function ask() { root.dataset.open = 'no'; JJ.lock.show($('lock'), { sea: sea, onOpen: function (d) { open(d); } }); }
+  function ask() { root.dataset.open = 'no'; JJ.lock.show($('lock'), { sea: sea, onReady: make, onOpen: function (d) { open(d); } }); }
   start();
 })();

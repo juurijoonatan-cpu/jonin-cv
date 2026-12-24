@@ -34,15 +34,41 @@
     var i = JJ.img && JJ.img[n + '-colour']; if (!i) return JJ.logoFor(n);
     var e = h('img.logo-c', { src: i.src, alt: '', decoding: 'async' }); e.style.setProperty('--lh', LH[n] + 'px'); e.style.setProperty('--ar', i.ar); return e;
   }
-  /* A dark stage comes in as a card with round corners and grows until it is the whole screen. It leaves the same way. */
+  /* Everything that follows the scroll goes through here, so a frame has one read of the page and then only writes.
+     JJ.track(el, fn): fn(top, height, H, W) once a frame while el is in the window or a fifth of a screen from it. top is where el stands in the window.
+     Places are measured when something changes size, never while the page moves. Do not track an element that is itself moved by a transform. */
+  var kept = [], stale = true, due = 0, H = 0, W = 0, sizes = null, thumb = matchMedia('(pointer:coarse)');
+  function ask() { if (!due) due = requestAnimationFrame(follow); }
+  function again() { stale = true; ask(); }
+  function follow() {
+    due = 0; var y = scrollY;
+    if (stale) {
+      /* a phone's bar that folds away while the page moves is not a new window */
+      var h1 = innerHeight, w1 = innerWidth; H = thumb.matches && w1 === W && Math.abs(h1 - H) < 160 ? Math.max(h1, H) : h1; W = w1; stale = false;
+      kept.forEach(function (o) { var r = o.el.getBoundingClientRect(); o.top = r.top + y; o.h = r.height; });
+    }
+    for (var i = 0; i < kept.length; i++) { var o = kept[i], t = o.top - y; if (o.h && t < H * 1.2 && t + o.h > H * -.2) o.fn(t, o.h, H, W); }
+  }
+  JJ.track = function (el, fn) {
+    if (!sizes) {
+      addEventListener('scroll', ask, { passive: true }); addEventListener('resize', again);
+      sizes = 'ResizeObserver' in window ? new ResizeObserver(again) : { observe: function () {} }; sizes.observe(document.body);
+    }
+    kept.push({ el: el, fn: fn, top: 0, h: 0 }); sizes.observe(el); again();
+  };
+
+  /* A dark stage comes in as a card with round corners and grows until it is the whole screen. It leaves the same way.
+     The stage itself is never cut: paper lies over its sides and corners and is moved away, which costs a phone nothing. */
   JJ.grow = function (el) {
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) { el.classList.add('as-card'); return; }
-    var was = '', f = function () {
-      var r = el.getBoundingClientRect(), H = innerHeight; if (!r.height || r.top > H * 1.2 || r.bottom < -H * .2) return;
-      var k = Math.max(0, Math.min(1, Math.max(r.top / H, (H - r.bottom) / H))), m = Math.max(12, Math.min(90, innerWidth * .055)), now = k < .001 ? '' : 'inset(0 ' + (m * k * (2 - k)).toFixed(1) + 'px round ' + (Math.min(1, k * 3.2) * Math.max(28, Math.min(52, innerWidth * .034))).toFixed(1) + 'px)';
-      if (now !== was) { was = now; el.style.clipPath = now; }
-    };
-    addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f();
+    var p = ['l', 'r', 'tl', 'tr', 'bl', 'br'].map(function (n) { return h('i.' + n); }), box = h('div.sides', { 'aria-hidden': 'true' }, p), was = '';
+    el.append(box);
+    JJ.track(el, function (top, high, H, W) {
+      var k = Math.max(0, Math.min(1, Math.max(top / H, (H - top - high) / H))), m = Math.max(12, Math.min(90, W * .055)) * k * (2 - k), r = Math.min(1, k * 3.2) * Math.max(28, Math.min(52, W * .034));
+      var now = k < .001 ? '' : m.toFixed(1) + ' ' + r.toFixed(1); if (now === was) return;
+      if (!now !== !was) box.style.visibility = now ? 'visible' : 'hidden'; was = now; if (!now) return;
+      p.forEach(function (e, i) { e.style.transform = i < 2 ? 'scaleX(' + (m / 100).toFixed(4) + ')' : 'translate3d(' + (i % 2 ? -m : m).toFixed(1) + 'px,0,0) scale(' + (r / 52).toFixed(4) + ')'; });
+    });
   };
 
   JJ.profile = function (at, data, api) {
@@ -86,7 +112,7 @@
 
     /* The rest of life */
     var pic = null;
-    if (s.outside.photo) { pic = h('img', { alt: s.outside.photoAlt || '', loading: 'lazy' }); load(pic, data, s.outside.photo); }
+    if (s.outside.photo) { pic = h('img', { alt: s.outside.photoAlt || '' }); near(pic, function () { load(pic, data, s.outside.photo); }, '1600px'); }
     var out = h('section.out', pic && h('figure.out-pic', pic), h('h2', s.outside.title), h('div.out-g', s.outside.items.map(function (it) {
       return h('article', h('h3', it.title), it.hide ? hidden(it, data) : h('p', it.body), it.tags ? h('p.tags', it.tags.join(', ')) : null);
     })));
@@ -117,13 +143,13 @@
       var w = innerWidth; addEventListener('resize', function () { if (innerWidth !== w) { w = innerWidth; clearTimeout(draw.t); draw.t = setTimeout(draw, 250); } });
       /* The page opened with a sunrise. It ends with a sunset, at the pace of the reader's own hand. */
       var n = null, calm = matchMedia('(prefers-reduced-motion:reduce)');
-      var setting = function () {
-        var r = touch.getBoundingClientRect(); if (!n || !r.height || r.top > innerHeight) return;
-        var p = calm.matches ? 1 : Math.min(1, Math.max(0, ((innerHeight - r.top) / Math.min(r.height, innerHeight) - .35) / .65)), t = nightState();
+      var setting = function (top, high, H, W) {
+        if (!n || top > H) return;
+        var p = calm.matches ? 1 : Math.min(1, Math.max(0, ((H - top) / Math.min(high, H) - .35) / .65)), t = nightState(W);
         t.sun = .13 - .23 * p; t.night = .62 + .38 * p; t.warm = 1 - p; n.set(t, 0);
       };
       new IntersectionObserver(function (e) {
-        if (e[0].isIntersecting && !n) try { n = JJ.sea.mount(night); setting(); addEventListener('resize', function () { n.resize(); setting(); }); addEventListener('scroll', setting, { passive: true }); } catch (x) { return; }
+        if (e[0].isIntersecting && !n) try { n = JJ.sea.mount(night, { lazy: true }); n.set(nightState(innerWidth), 0); JJ.track(touch, setting); addEventListener('resize', n.resize); } catch (x) { return; }
         if (n) n.pause(!e[0].isIntersecting);
       }, { rootMargin: '120px' }).observe(touch);
     }
@@ -131,19 +157,19 @@
   /* A sentence that is said as it is read: each word goes from grey to ink while the reader scrolls past it */
   function light(p, text) {
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) { p.append(text); return p; }
-    var w = text.split(' ').map(function (t, i) { var e = h('span', t); if (i) p.append(' '); p.append(e); return e; }), was = [], f = function () {
-      var r = p.getBoundingClientRect(), H = innerHeight; if (!r.height || r.top > H * 1.1 || r.bottom < -H * .3) return;
-      var k = (H * .86 - r.top) / (H * .34 + r.height) * (w.length + 6);
-      w.forEach(function (e, i) { var o = Math.max(0, Math.min(1, (k - i) / 6)).toFixed(2); if (was[i] !== o) { was[i] = o; e.style.opacity = (.17 + .83 * o).toFixed(3); } });
-    };
-    p.classList.add('lit'); addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); setTimeout(f); return p;
+    var w = text.split(' ').map(function (t, i) { var e = h('span', t); if (i) p.append(' '); p.append(e); return e; }), was = [];
+    p.classList.add('lit'); JJ.track(p, function (top, high, H) {
+      var k = (H * .86 - top) / (H * .34 + high) * (w.length + 6);
+      w.forEach(function (e, i) { var o = Math.round(Math.max(0, Math.min(1, (k - i) / 6)) * 30) / 30; if (was[i] !== o) { was[i] = o; e.style.color = o === 1 ? '' : 'rgba(16,24,29,' + (.17 + .83 * o).toFixed(3) + ')'; } });
+    });
+    return p;
   }
   /* A photo that did not arrive comes when the connection is back; until then its place is quiet water, not a broken picture. */
   function load(img, data, name) {
-    img.style.visibility = 'hidden';
-    data.url(name).then(function (u) { img.src = u; img.style.visibility = ''; }, function () { addEventListener('online', function () { load(img, data, name); }, { once: true }); });
+    img.style.visibility = 'hidden'; img.decoding = 'async';
+    data.url(name).then(function (u) { var show = function () { img.style.visibility = ''; }; img.src = u; if (img.decode) img.decode().then(show, show); else show(); }, function () { addEventListener('online', function () { load(img, data, name); }, { once: true }); });
   }
-  function nightState() { return { horizon: innerWidth < 760 ? .5 : .56, sun: -.1, sunX: innerWidth < 760 ? .72 : .74, mist: .1, night: 1 }; }
+  function nightState(W) { return { horizon: W < 760 ? .5 : .56, sun: -.1, sunX: W < 760 ? .72 : .74, mist: .1, night: 1 }; }
   function near(el, fn, m) {
     var o = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { o.disconnect(); fn(); } }, { rootMargin: m }); o.observe(el);
   }
@@ -162,7 +188,7 @@
      whose reflection in the lake becomes an eagle, `coins` three stacks that grow until the first sun takes the tallest. Everything stands still
      while the card is out of sight, and a tap holds it. */
   function card(it) {
-    var pic = function (n, cls) { var i = JJ.img && JJ.img[n]; return i ? h('img' + (cls || ''), { src: i.src, alt: '', decoding: 'async', draggable: 'false' }) : null; };
+    var pic = function (n, cls) { var i = JJ.img && JJ.img[n]; return i ? h('img' + (cls || ''), { loading: 'lazy', src: i.src, alt: '', decoding: 'async', draggable: 'false' }) : null; };
     var art = h('div.art', { 'aria-hidden': 'true' }), move = null;
     if (it.art === 'shore') ['far', 'mid', 'near'].forEach(function (d) { art.append(h('div.deep.' + d, pic('shore-' + d), pic('shore-' + d + '-sun', '.sun')), d === 'far' ? h('i.mist') : d === 'mid' ? h('i.mist.b') : ''); });
     else { move = it.art === 'coins' ? coins(pic) : flight(pic); art.append(move.el); }

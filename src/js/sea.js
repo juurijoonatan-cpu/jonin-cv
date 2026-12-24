@@ -450,10 +450,13 @@
     ].join(',') + ')';
   }
 
-  /* ---------- the living sea ---------- */
+  /* ---------- the living sea ----------
+     opts.lazy: a state that follows the scroll is drawn at most 30 times a second. */
 
   var START = 22;                       // a moment with a well placed swell; every still uses it
   var STEPS = [1, 0.8, 0.62, 0.5];      // resolution, taken down when frames are slow
+  var moved = -1e4;                     // when the page last moved: while it does, the water leaves the graphics chip to it
+  addEventListener('scroll', function () { moved = performance.now(); }, { passive: true });
 
   function mount(canvas, opts) {
     opts = opts || {};
@@ -462,7 +465,7 @@
     var gl = context(canvas), u = null, ctx = null;
     var w = 0, h = 0, level = 0, slow = opts.time !== undefined;
     var raf = 0, queued = false, dirty = true, paused = false, seen = true, dead = false;
-    var lastTick = 0, lastDraw = 0, deltas = [], sum = 0, skip = 0, settle = performance.now() + 1200, strikes = 0;
+    var lastTick = 0, lastDraw = -1e4, tint = null, before = 0, stuck = false, rolled = false, GAP = opts.lazy ? 29 : 12, deltas = [], sum = 0, skip = 0, settle = performance.now() + 1200, strikes = 0;
     var calm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 
     if (gl) { try { u = build(gl); } catch (e) { u = null; if (window.console) console.warn('sea', e.message); } }
@@ -502,24 +505,39 @@
 
     function draw(now) {
       if (dead || (!w && !size())) return;
+      if (dirty || !tint) tint = lookFor(cur);
       dirty = false;
       lastDraw = now;
-      if (u) paint(gl, u, w, h, cur, lookFor(cur), time, Math.floor(time * 10));
-      else if (ctx) flat(ctx, w, h, cur, lookFor(cur));
+      if (u) paint(gl, u, w, h, cur, tint, time, Math.floor(time * 10));
+      else if (ctx) flat(ctx, w, h, cur, tint);
       else backdrop(canvas, cur);
     }
 
-    /* 24 frames, or the 8 that a slow machine manages in 0.7 s, are enough to know.
-       The first second does not count, and the picture only stops after two bad rounds at the bottom. */
+    /* 24 frames, or the 8 that a slow machine manages in 0.7 s, are enough to know: the mean without the few worst.
+       The first second does not count, and while the page moves only a very slow picture does. Water that costs the page its 50 frames a second gets a step
+       smaller; when that did not help, the screen itself is slow (a phone saving power) and the step is taken back.
+       The picture only stops when it is far too slow, after two bad rounds at the bottom. */
     function measure(dt) {
-      if (skip > 0 || performance.now() < settle) { skip--; return; }
+      if (skip > 0 || performance.now() < settle ) { skip--; return; }
+      if (performance.now() - moved < 300) rolled = true;
       deltas.push(dt);
       sum += dt;
       if (deltas.length < 24 && (deltas.length < 8 || sum < 700)) return;
-      var m = deltas.sort(function (a, b) { return a - b; })[deltas.length >> 1];
+      var n = Math.ceil(deltas.length * 0.85), m = deltas.sort(function (a, b) { return a - b; }).slice(0, n).reduce(function (a, b) { return a + b; }, 0) / n, was = before, calmly = !rolled;
+      rolled = false;
       deltas = [];
       sum = 0;
-      if (m < 42) { strikes = 0; return; }
+      before = 0;
+      if (m < 42) {
+        strikes = 0;
+        if (stuck || m < 21 || !calmly) return;
+        if (was && m > was * 0.88) { stuck = true; level--; }
+        else if (level < STEPS.length - 1) { before = m; level++; }
+        else return;
+        skip = 4;
+        size();
+        return;
+      }
       if (level < STEPS.length - 1) { level = Math.min(STEPS.length - 1, level + (m > 80 ? 2 : 1)); skip = 4; size(); }
       else if (++strikes > 1) slow = true;
     }
@@ -535,7 +553,7 @@
         if (dt > 0 && dt < 1000) measure(dt);
       }
       var due = now - lastDraw;
-      if (dirty ? due > (u ? 12 : 70) : live() && due > 29) draw(now);
+      if (dirty ? due > (u ? GAP : 70) : live() && due > (now - moved < 160 ? 62 : 29)) draw(now);
       wake();
     }
 
@@ -552,7 +570,8 @@
       Promise.resolve().then(function () {
         queued = false;
         if (dead || paused || !seen || !dirty) return;
-        draw(performance.now());
+        var now = performance.now();
+        if (!w || now - lastDraw > GAP) draw(now);
         wake();
       });
     }

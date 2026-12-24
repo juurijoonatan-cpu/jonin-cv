@@ -46,7 +46,7 @@ html[data-open=no]{overflow:hidden}
 @keyframes lk-turn{to{transform:rotate(1turn)}}
 
 .lk.gone{pointer-events:none}
-.gone .lk-card{opacity:0;transform:scale(1.05)}
+.gone .lk-card{opacity:0;transform:scale(1.05);visibility:hidden;transition:opacity .9s var(--soft),transform 1.4s var(--out),visibility 0s .9s}
 .gone .lk-top p{opacity:0}.gone .lk-top h1{opacity:0;transition:opacity .3s .7s}
 .gone .lk-sky{opacity:0}
 

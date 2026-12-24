@@ -38,10 +38,11 @@
     show.swapped = true;
   }
 
+  /* Behind the lock the page is made before anything starts to move, so the way in has no hitch. */
+  function make(d) { if (!data) { data = d; JJ.profile({ hero: $('hero'), rest: $('rest') }, d, { go: go }); } }
   function open(d, quiet) {
-    data = d;
     if (/^#k=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
-    JJ.profile({ hero: $('hero'), rest: $('rest') }, d, { go: go });
+    make(d);
     root.dataset.open = quiet ? 'still' : 'rise';
     $('lock').inert = true;
     day = JJ.day({ hero: $('hero'), sea: sea, horizon: horizon });
@@ -55,10 +56,12 @@
     addEventListener('hashchange', function () { if (/^#k=./.test(location.hash)) location.reload(); });
     history.scrollRestoration = 'manual';
     if (JJ.sea) try { sea = JJ.sea.mount($('sea')); sea.set(JJ.MIST, 0); } catch (e) { sea = null; }
-    var tick = 0;
+    var tick = 0, stage = $('stage'), sw = 0, sh = 0;
     addEventListener('resize', function () {
       cancelAnimationFrame(tick);
-      tick = requestAnimationFrame(function () { if (!sea) return; sea.resize(); if (day) day.place(); });
+      tick = requestAnimationFrame(function () { /* a phone's bar folds away while the page moves: the stage has not changed, so nothing to do */
+        var a = stage.clientWidth, b = stage.clientHeight; if (a === sw && b === sh) return; if (a) { sw = a; sh = b; }
+        if (sea) sea.resize(); if (day) day.place(); });
     });
     if (sea && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { sea.pause(!e[0].isIntersecting); if (day && location.hash !== '#cv') day.pause(!e[0].isIntersecting); }).observe($('stage'));
 
@@ -71,6 +74,6 @@
     }
     JJ.vault.saved().then(function (d) { d ? open(d, true) : ask(); }, ask);
   }
-  function ask() { root.dataset.open = 'no'; JJ.lock.show($('lock'), { sea: sea, onOpen: function (d) { open(d); } }); }
+  function ask() { root.dataset.open = 'no'; JJ.lock.show($('lock'), { sea: sea, onReady: make, onOpen: function (d) { open(d); } }); }
   start();
 })();

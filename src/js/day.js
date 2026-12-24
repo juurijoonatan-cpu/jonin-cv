@@ -26,7 +26,7 @@
 
   JJ.day = function (o) {
     var hero = o.hero, sea = o.sea, still = matchMedia('(prefers-reduced-motion:reduce)');
-    var day, off = 0, goal = 0, raf = 0, back = 0, sweep = null, paused = false, dark = null, shown = '', high = .5, L0 = .1, L1 = .9;
+    var day, off = 0, goal = 0, raf = 0, back = 0, sweep = null, paused = false, dark = null, shown = '', eve = '', print = hero.querySelector('.h-pic img'), high = .5, L0 = .1, L1 = .9;
 
     var clock = JJ.h('div.clock', { role: 'slider', tabindex: '0', 'aria-label': 'Time of day in Suvisaaristo', 'aria-valuemin': 0, 'aria-valuemax': 1439 });
     var place = JJ.h('span', 'Suvisaaristo'), digits = JJ.h('span.t');
@@ -45,7 +45,7 @@
       var ms = Date.now() + off, s = state(ms), txt = fmt.format(ms);
       if (sea) sea.set(s, 0);
       var d = s.night > .42; if (d !== dark) { dark = d; hero.dataset.dark = d; }
-      hero.style.setProperty('--night', s.night.toFixed(2));
+      var n = s.night.toFixed(2); if (n !== eve) { eve = n; if (print) print.style.setProperty('--night', n); }
       if (txt !== shown) { shown = txt; digits.textContent = txt; clock.setAttribute('aria-valuetext', txt); clock.setAttribute('aria-valuenow', +txt.slice(0, 2) * 60 + +txt.slice(3)); }
     }
     function frame(now) {
