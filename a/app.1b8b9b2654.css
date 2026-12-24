@@ -169,43 +169,17 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
 .mist{position:absolute;left:-60%;top:14%;width:220%;height:44%;background:radial-gradient(closest-side at 26% 60%,rgba(203,215,214,.66),transparent),radial-gradient(closest-side at 62% 46%,rgba(203,215,214,.55),transparent),radial-gradient(closest-side at 88% 66%,rgba(203,215,214,.6),transparent);animation:mist 34s ease-in-out infinite alternate}
 .mist.b{top:40%;height:30%;opacity:.5;animation:mist 47s ease-in-out -20s infinite alternate-reverse}
 @keyframes mist{from{transform:translate3d(-20%,2%,0)}to{transform:translate3d(20%,-6%,0)}}
-/* the coins: gold lines run from the first stack to the others, coins land there, and it begins again. The picture without movement is the finished one */
-.coins .art{container-type:size}
-.table{--loop:14s;position:absolute;left:50%;top:0;height:max(100cqh,140.02cqw);aspect-ratio:912/1277;transform:translateX(-50%)}
-.table>img,.table svg,.fall{position:absolute;inset:0;width:100%;height:100%}
-.table path{fill:none;stroke:#ffc27a;stroke-width:4;stroke-linecap:round;stroke-dasharray:1 1.1;animation:draw var(--loop) infinite}
-.halo path{stroke:#ff9a3d;stroke-width:15;opacity:.17}.table .spark path{stroke:#fff3dc;stroke-width:5;stroke-dasharray:.1 1.4;stroke-dashoffset:.12;animation:spark 2.8s linear infinite}
-.fall img{position:absolute;width:21.93%;height:auto;animation:c0 var(--loop) infinite both}.fall .l{filter:brightness(1.16)}.fall .r{filter:brightness(.9)}
-.after{animation:after var(--loop) infinite}.fall{animation:gone var(--loop) infinite}.table svg{animation:gone var(--loop) infinite}
-@keyframes draw{0%,2%{stroke-dashoffset:1.05;animation-timing-function:cubic-bezier(.4,0,.2,1)}13%,100%{stroke-dashoffset:0}}
-@keyframes spark{from{stroke-dashoffset:.12}to{stroke-dashoffset:-1.05}}
-@keyframes after{0%,47%,98%,100%{opacity:0}54%,92%{opacity:1}}
-@keyframes gone{0%,92%{opacity:1}98%,100%{opacity:0}}
-@keyframes c0{0%,12%{opacity:0;transform:translate3d(0,-210%,0);animation-timing-function:cubic-bezier(.55,.05,.85,.6)}14%{opacity:1}16%{opacity:1;transform:none;animation-timing-function:ease-out}17%{transform:translate3d(0,-5%,0);animation-timing-function:ease-in}18%,100%{transform:none}}.fall .c0{animation-name:c0}@keyframes c1{0%,15.6%{opacity:0;transform:translate3d(0,-210%,0);animation-timing-function:cubic-bezier(.55,.05,.85,.6)}17.6%{opacity:1}19.6%{opacity:1;transform:none;animation-timing-function:ease-out}20.6%{transform:translate3d(0,-5%,0);animation-timing-function:ease-in}21.6%,100%{transform:none}}.fall .c1{animation-name:c1}@keyframes c2{0%,19.2%{opacity:0;transform:translate3d(0,-210%,0);animation-timing-function:cubic-bezier(.55,.05,.85,.6)}21.2%{opacity:1}23.2%{opacity:1;transform:none;animation-timing-function:ease-out}24.2%{transform:translate3d(0,-5%,0);animation-timing-function:ease-in}25.2%,100%{transform:none}}.fall .c2{animation-name:c2}@keyframes c3{0%,22.8%{opacity:0;transform:translate3d(0,-210%,0);animation-timing-function:cubic-bezier(.55,.05,.85,.6)}24.8%{opacity:1}26.8%{opacity:1;transform:none;animation-timing-function:ease-out}27.8%{transform:translate3d(0,-5%,0);animation-timing-function:ease-in}28.8%,100%{transform:none}}.fall .c3{animation-name:c3}@keyframes c4{0%,26.4%{opacity:0;transform:translate3d(0,-210%,0);animation-timing-function:cubic-bezier(.55,.05,.85,.6)}28.4%{opacity:1}30.4%{opacity:1;transform:none;animation-timing-function:ease-out}31.4%{transform:translate3d(0,-5%,0);animation-timing-function:ease-in}32.4%,100%{transform:none}}.fall .c4{animation-name:c4}@keyframes c5{0%,30%{opacity:0;transform:translate3d(0,-210%,0);animation-timing-function:cubic-bezier(.55,.05,.85,.6)}32%{opacity:1}34%{opacity:1;transform:none;animation-timing-function:ease-out}35%{transform:translate3d(0,-5%,0);animation-timing-function:ease-in}36%,100%{transform:none}}.fall .c5{animation-name:c5}@keyframes c6{0%,33.6%{opacity:0;transform:translate3d(0,-210%,0);animation-timing-function:cubic-bezier(.55,.05,.85,.6)}35.6%{opacity:1}37.6%{opacity:1;transform:none;animation-timing-function:ease-out}38.6%{transform:translate3d(0,-5%,0);animation-timing-function:ease-in}39.6%,100%{transform:none}}.fall .c6{animation-name:c6}@keyframes c7{0%,37.2%{opacity:0;transform:translate3d(0,-210%,0);animation-timing-function:cubic-bezier(.55,.05,.85,.6)}39.2%{opacity:1}41.2%{opacity:1;transform:none;animation-timing-function:ease-out}42.2%{transform:translate3d(0,-5%,0);animation-timing-function:ease-in}43.2%,100%{transform:none}}.fall .c7{animation-name:c7}@keyframes c8{0%,40.8%{opacity:0;transform:translate3d(0,-210%,0);animation-timing-function:cubic-bezier(.55,.05,.85,.6)}42.8%{opacity:1}44.8%{opacity:1;transform:none;animation-timing-function:ease-out}45.8%{transform:translate3d(0,-5%,0);animation-timing-function:ease-in}46.8%,100%{transform:none}}.fall .c8{animation-name:c8}
-/* the flight. --u is one butterfly wing. Both fly to the same beat: some strokes, then a glide */
-.art .fly,.art .cast{--u:clamp(104px,31cqw,170px);--beat:5.2s;position:absolute;left:50%;top:0;height:100%;width:0}
-.flight .art{container-type:inline-size}
-.fly{perspective:900px;animation:drift 13s ease-in-out infinite}
-.turn{position:absolute;left:calc(var(--u)*-.12);top:23%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(38deg) rotateY(-24deg) rotateZ(38deg)}
+/* the lake: one picture for the grey morning, one for the first sun over it, and what moves (profile.js draws it) in the picture's own measures */
+.coins .art,.flight .art{container-type:size}
+.table{position:absolute;left:50%;top:0;height:max(100cqh,140cqw);aspect-ratio:1000/1400;transform:translateX(-50%)}
+.table>img,.fall{position:absolute;inset:0;width:100%;height:100%}
+.table>canvas{position:absolute;left:0;top:33.5%;width:100%;height:auto;aspect-ratio:720/324}
+.fall img{position:absolute;width:18.70%;height:auto}
+.fly{--u:clamp(62px,17cqw,96px);position:absolute;left:52%;top:20%;width:0;height:0;perspective:900px}
+.turn{position:absolute;width:0;height:0;transform-style:preserve-3d;transform:rotateX(46deg) rotateY(-30deg) rotateZ(34deg)}
 .turn img{position:absolute;left:0;top:calc(var(--u)*-.53);width:var(--u);height:var(--u);transform-origin:0 50%}
-.turn .r{animation:wr var(--beat) infinite}.turn .l{animation:wl var(--beat) infinite}
-@keyframes wr{0%,16%,32%,48%{transform:rotateY(12deg);animation-timing-function:cubic-bezier(.45,0,.4,1)}8%,24%,40%{transform:rotateY(-66deg);animation-timing-function:cubic-bezier(.4,0,.3,1)}62%{transform:rotateY(-22deg)}80%{transform:rotateY(-14deg)}100%{transform:rotateY(12deg)}}
-@keyframes wl{0%,16%,32%,48%{transform:rotateY(168deg);animation-timing-function:cubic-bezier(.45,0,.4,1)}8%,24%,40%{transform:rotateY(246deg);animation-timing-function:cubic-bezier(.4,0,.3,1)}62%{transform:rotateY(202deg)}80%{transform:rotateY(194deg)}100%{transform:rotateY(168deg)}}
 .bd{position:absolute;left:calc(var(--u)*-.03);top:calc(var(--u)*-.2);width:calc(var(--u)*.06);height:calc(var(--u)*.5);border-radius:45% 45% 50% 50%/14% 14% 60% 60%;background:linear-gradient(90deg,#0c0a09,#39302b 45%,#0c0a09)}
 .bd::before,.bd::after{content:"";position:absolute;bottom:97%;left:46%;width:calc(var(--u)*.16);height:calc(var(--u)*.2);border:solid #14110f;border-width:0 0 0 1.5px;border-radius:100% 0 0 0;transform-origin:0 100%;transform:rotate(16deg)}.bd::after{transform:scaleX(-1) rotate(16deg)}
-@keyframes drift{0%,100%{transform:translate3d(0,0,0)}22%{transform:translate3d(7px,-13px,0)}47%{transform:translate3d(-5px,-4px,0)}71%{transform:translate3d(5px,8px,0)}}
-.cast{perspective:1000px;animation:drift 13s ease-in-out infinite}
-.cast>div{position:absolute;left:0;top:52.5%;width:0;height:0;transform-style:preserve-3d}
-.cast img{position:absolute;transform-origin:0 50%}
-.as-b{animation:asb 15.6s ease-in-out infinite}.as-b img{left:0;top:calc(var(--u)*-.5);width:var(--u);height:var(--u)}
-.as-e{animation:ase 15.6s ease-in-out infinite}.as-e img{left:0;top:calc(var(--u)*-.4);width:calc(var(--u)*1.58);aspect-ratio:960/400;transform-origin:0 40%}
-.as-e .eb{left:calc(var(--u)*-.36);top:calc(var(--u)*-.46);width:calc(var(--u)*.72);aspect-ratio:400/620;transform:none;animation:none}
-.cast .r{animation:er var(--beat) infinite ease-in-out}.cast .l{animation:el var(--beat) infinite ease-in-out}
-@keyframes er{0%,16%,32%,48%,100%{transform:scaleX(1)}8%,24%,40%{transform:scaleX(.66)}70%{transform:scaleX(.95)}}
-@keyframes el{0%,16%,32%,48%,100%{transform:scaleX(-1)}8%,24%,40%{transform:scaleX(-.66)}70%{transform:scaleX(-.95)}}
-/* what the picture is about: the small shadow grows into the great one, stays, and becomes small again */
-@keyframes asb{0%,12%,100%{opacity:.66;transform:rotateX(58deg) rotateZ(38deg) scale(.8)}23%,92%{opacity:0;transform:rotateX(58deg) rotateZ(38deg) scale(1.1)}}
-@keyframes ase{0%,9%,100%{opacity:0;transform:rotateX(58deg) rotateZ(38deg) scale(.46)}19%,95%{opacity:.7}30%,86%{opacity:.86;transform:rotateX(58deg) rotateZ(38deg) scale(1)}}
 .card-t{position:relative;width:100%;padding:clamp(24px,2.4vw,38px)}
 .card h3{font-weight:350;font-size:clamp(32px,3.1vw,48px);line-height:1;letter-spacing:-.045em}
 .card p{margin-top:16px;max-width:36ch;line-height:1.42}
@@ -350,9 +324,8 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
 /* AI: the hand and the small sun, on a stage that stays while the page goes by */
 .ai{position:relative;height:calc((var(--long,3.6) + 1)*100vh);height:calc((var(--long,3.6) + 1)*100lvh);background:#070d11;color:var(--foam)}
 .ai-stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;overflow:clip}
-.ai-hand{position:absolute;right:-13vw;top:calc(var(--top) + 1vh);width:126vw;max-width:62vh;height:auto;aspect-ratio:1;opacity:0;transition:opacity 1s}
+.ai-hand{position:absolute;left:-4vw;top:calc(var(--top) + 5vh);width:min(160vw,88vh);height:auto;aspect-ratio:13/9;opacity:0;transition:opacity 1s;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 .ai-hand.seen{opacity:1}
-@media(max-width:959px){.ai-hand{max-width:none;width:min(126vw,66vh)}}
 .ai-shade{position:absolute;inset:0;background:linear-gradient(transparent 46%,rgba(7,13,17,.72) 70%,#070d11 88%)}
 .ai-p{position:absolute;left:var(--gut);right:var(--gut);bottom:calc(clamp(54px,11vh,112px) + env(safe-area-inset-bottom,0px));opacity:0;visibility:hidden;transform:translate3d(0,34px,0);transition:opacity .4s,transform .8s var(--out),visibility 0s .4s}
 .ai-p.gone{transform:translate3d(0,-34px,0)}
@@ -363,13 +336,13 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
 .ai-pc{font-size:.56em;letter-spacing:0;margin-left:.12em}
 .ai-more{margin-top:26px;max-width:21em;font-size:var(--t-lead);font-weight:320;line-height:1.16;letter-spacing:-.03em}
 @media(min-width:960px){
-  .ai-hand{right:-8.5vw;top:50%;translate:0 -50%;width:min(112vh,70vw);max-width:none}
+  .ai-hand{left:auto;right:-5vw;top:auto;bottom:-1vh;width:min(66vw,142vh);-webkit-mask-image:none;mask-image:none}
   .ai-shade{background:linear-gradient(90deg,rgba(7,13,17,.55),transparent 46%)}
   .ai-p{right:auto;bottom:auto;top:calc(50% - 5vh);translate:0 -50%;width:min(41vw,760px)}
   .ai h2{font-size:clamp(76px,8.2vw,150px)}.ai h3{font-size:clamp(50px,5vw,96px)}
   .ai-fig{font-size:clamp(170px,min(18vw,38vh),320px)}.ai-more{max-width:12.5em;margin-top:34px}
 }
-@media(max-height:480px) and (orientation:landscape){.ai-hand{right:-4vw;top:50%;translate:0 -50%;width:118vh}.ai-p{right:46vw}.ai h2,.ai h3{font-size:44px}.ai-more{font-size:19px;margin-top:14px}}
+@media(max-height:480px) and (orientation:landscape){.ai-hand{left:auto;right:-4vw;top:auto;bottom:-2vh;width:132vh}.ai-p{right:46vw}.ai h2,.ai h3{font-size:44px}.ai-more{font-size:19px;margin-top:14px}}
 /* no movement */
 .ai.plain,.plain .ai-stage{height:auto}.plain .ai-stage{position:relative;min-height:min(100vh,900px);display:grid;align-items:end}
 .plain .ai-words{position:relative;display:grid;gap:clamp(36px,5vw,64px);padding:clamp(320px,80vw,420px) var(--gut) clamp(60px,8vw,110px)}

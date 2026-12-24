@@ -1,8 +1,13 @@
-# Pictures still to make
+# The last pictures
 
-Joonatan makes these himself in Higgsfield (24 Dec 2026: no connector). One series: the same misty Nordic shore as the Green finance card, one light, one touch of ember. Two or three tries of each, the raw files as they come, no text in the picture. When a file arrives: put it in `tools/render/in/`, grade it like the shore, write webp into `src/img/`, swap the art in `card()` in `src/js/profile.js`.
+**Verdict, 24 Dec 2026, 16.50.** Joonatan sent what Higgsfield made of the prompts below.
 
-Reference to attach: `tools/render/in/shore.webp` for 1 and 2, the first and last frame of our own hand (`tools/render/hand.py`) for 3.
+- **Hand video: used.** Far better than our own render: real material, one even movement, camera still, black ground, no watermark. It is 1280x720, so the frames are sharpened (`tools/render/sharpen.py`), mirrored, and the yellow plasma ball is replaced with the site's own small sun.
+- **Butterfly and coins: not used.** The mood is right, but the eagle lies in the water like a cut-out instead of being a reflection, coins float beside the stacks, and both carry the Higgsfield watermark (do not crop or paint it away; a clean download from a paid plan would be fine). Drawn by ourselves instead, on one misty lake (`tools/render/lake.py`, `tools/render/coins.py`), so that they can move: the reflection really turns into the eagle, the coins land and the first sun takes the tallest stack.
+
+**In progress if you read this and the cards still show the old gold coins:** 1) `lake.py` done; 2) `coins.py before|after|sun|coin 1 72`, then `finish`; 3) new `flight` art in `card()`: a canvas over `lake.webp` that draws the reflection row by row; 4) hand frames into `src/hand/`, then place the canvas in `ai.css` (the picture is 1300x900 now, the arm comes in from the right and from below).
+
+## The prompts that were used
 
 ## 1. Enterprise transformation (3:4, 2K or more)
 

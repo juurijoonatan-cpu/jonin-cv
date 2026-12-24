@@ -1,5 +1,5 @@
 /* AI: a robot hand holds a small sun. The reader's scroll opens it, and the sun rises.
-   JJ.ai(el, data) → {destroy()}. The frames are JJ.hand (made by tools/render/hand.py), drawn on one canvas; two neighbours are mixed, so the hand never steps.
+   JJ.ai(el, data) → {destroy()}. The frames are JJ.hand (made by tools/render/hand_film.py), drawn on one canvas; two neighbours are mixed, so the hand never steps.
    The words are ordinary elements: with reduced motion or on paper they stand under one another beside the open hand. */
 (function(){
   var JJ = window.JJ = window.JJ || {};
@@ -7,7 +7,7 @@
 
   JJ.ai = function(el, data){
     var h = JJ.h, still = matchMedia('(prefers-reduced-motion:reduce)'), F = JJ.hand || [], n = F.length;
-    var cv = h('canvas.ai-hand', { width: 1000, height: 1000, 'aria-hidden': 'true' }), g = cv.getContext('2d'), fig = null;
+    var cv = h('canvas.ai-hand', { width: 1300, height: 900, 'aria-hidden': 'true' }), g = cv.getContext('2d'), fig = null;
     var beats = data.beats.map(function(b, i){
       var big = null;
       if (b.count) { fig = h('span', { 'aria-hidden': 'true' }, String(b.count[1])); big = h('p.ai-fig', h('span.unseen', b.count[0] + ' to ' + b.count[1] + '%'), fig, h('span.ai-pc', { 'aria-hidden': 'true' }, '%')); }

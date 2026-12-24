@@ -64,9 +64,13 @@ if (hasGit) {
   for (const f of lines(git('diff', '--cached', '--name-only', '-z', '--diff-filter=ACMR'))) look(`${f} (staged)`, git('show', `:${f}`));
   if (git('remote').length) { // a slip that was committed and taken out again is still pushed
     const list = git('rev-list', '--objects', 'HEAD', '--not', '--remotes').toString().split('\n').filter(Boolean);
+    const all = list.length ? execFileSync('git', ['cat-file', '--batch'], { cwd: ROOT, maxBuffer: 1 << 29, input: list.map((l) => l.split(' ')[0]).join('\n') + '\n', stdio: ['pipe', 'pipe', 'ignore'] }) : Buffer.alloc(0);
+    let at = 0; // one call for all of them: "<id> <type> <size>", the object, a line end
     for (const l of list) {
-      const [id, ...n] = l.split(' '), t = git('cat-file', '-t', id).toString().trim();
-      if (t === 'blob' || t === 'commit') look(`${n.join(' ') || 'message'} (${t} ${id.slice(0, 7)}, not pushed yet)`, git('cat-file', t, id));
+      const e = all.indexOf(10, at), [id, t, size] = all.subarray(at, e).toString().split(' '), n = l.split(' ').slice(1).join(' ');
+      if (id !== l.split(' ')[0] || !(+size >= 0)) throw new Error('git answered with something else than ' + l);
+      const body = all.subarray(e + 1, e + 1 + +size); at = e + 2 + +size;
+      if (t === 'blob' || t === 'commit') look(`${n || 'message'} (${t} ${id.slice(0, 7)}, not pushed yet)`, body);
     }
   }
 } else {

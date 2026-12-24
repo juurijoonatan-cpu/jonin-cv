@@ -145,31 +145,77 @@
     var o = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { o.disconnect(); fn(); } }, { rootMargin: m }); o.observe(el);
   }
 
-  /* A priority. `art` names its picture: `shore` a real photo with mist going through it, `flight` a butterfly that throws the shadow
-     of an eagle, `coins` one stack that becomes three projects. One light for all three: cool mist, a dark foot, one touch of ember.
-     Everything that moves is a transform in profile.css and stands still while the card is out of sight. A tap holds it. */
+  /* A priority. `art` names its picture, all three on the same misty morning: `shore` a real photo with mist going through it, `flight` a butterfly
+     whose reflection in the lake becomes an eagle, `coins` three stacks that grow until the first sun takes the tallest. Everything stands still
+     while the card is out of sight, and a tap holds it. */
   function card(it) {
     var pic = function (n, cls) { var i = JJ.img && JJ.img[n]; return i ? h('img' + (cls || ''), { src: i.src, alt: '', decoding: 'async', draggable: 'false' }) : null; };
-    var art = h('div.art', { 'aria-hidden': 'true' }, pic(it.art, '.ground'));
-    if (it.art === 'shore') { art.textContent = ''; ['far', 'mid', 'near'].forEach(function (d) { art.append(h('div.deep.' + d, pic('shore-' + d), pic('shore-' + d + '-sun', '.sun')), d === 'far' ? h('i.mist') : d === 'mid' ? h('i.mist.b') : ''); }); }
-    if (it.art === 'coins') { art.textContent = ''; art.append(coins(pic)); }
-    if (it.art === 'flight') art.append(
-      h('div.cast', h('div.as-b', pic('wing-shadow', '.l'), pic('wing-shadow', '.r')), h('div.as-e', pic('eagle-wing', '.l'), pic('eagle-wing', '.r'), pic('eagle-body', '.eb'))),
-      h('div.fly', h('div.turn', pic('wing', '.l'), pic('wing', '.r'), h('i.bd'))));
-    var li = h('li.card.' + it.art, art, h('div.card-t', h('h3', it.title), h('p', it.body)));
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { li.classList.toggle('run', e[e.length - 1].isIntersecting); }, { rootMargin: '60px' }).observe(li);
-    li.addEventListener('click', function () { li.classList.toggle('held'); });
+    var art = h('div.art', { 'aria-hidden': 'true' }), move = null;
+    if (it.art === 'shore') ['far', 'mid', 'near'].forEach(function (d) { art.append(h('div.deep.' + d, pic('shore-' + d), pic('shore-' + d + '-sun', '.sun')), d === 'far' ? h('i.mist') : d === 'mid' ? h('i.mist.b') : ''); });
+    else { move = it.art === 'coins' ? coins(pic) : flight(pic); art.append(move.el); }
+    var li = h('li.card.' + it.art, art, h('div.card-t', h('h3', it.title), h('p', it.body))), seen = false, go = function () { li.classList.toggle('run', seen); if (move) move.play(seen && !li.classList.contains('held')); };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; go(); }, { rootMargin: '60px' }).observe(li);
+    li.addEventListener('click', function () { li.classList.toggle('held'); go(); });
     return li;
   }
+  function ease(t, a, b) { t = (t - a) / (b - a); t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }
+  /* a clock of its own for a card: draw(seconds). Without movement it draws one moment, `calm`, and stays */
+  function clock(el, draw, calm) {
+    var t = 0, last = 0, id = 0, still = matchMedia('(prefers-reduced-motion:reduce)');
+    function tick(now) { t += Math.min(.05, last ? (now - last) / 1000 : 0); last = now; draw(t); id = requestAnimationFrame(tick); }
+    draw(calm); el.at = draw;
+    return { el: el, draw: draw, play: function (on) { cancelAnimationFrame(id); id = last = 0; if (on && !still.matches) id = requestAnimationFrame(tick); } };
+  }
 
-  /* One stack becomes three projects. The coins and their places come from tools/render/coins.py: [stack, left %, top %], in the order they land */
+  /* The reflection is drawn on a small canvas, line by line, each line pushed a little by the water. When the water stirs, the butterfly's becomes the eagle's */
+  /* the part of a turned plane that the eye sees: rotateX(x) rotateY(y) rotateZ(z) rotateY(w), as the canvas takes it */
+  function turned(x, y, z, w) {
+    var R = Math.PI / 180, c = Math.cos, s = Math.sin; x *= R; y *= R; z *= R; w *= R;
+    var at = function (v) { var X = v[0], Y = v[1], Z = v[2], t; t = X * c(w) + Z * s(w); Z = Z * c(w) - X * s(w); X = t; t = X * c(z) - Y * s(z); Y = X * s(z) + Y * c(z); X = t; t = X * c(y) + Z * s(y); Z = Z * c(y) - X * s(y); X = t; return [X, Y * c(x) - Z * s(x)]; };
+    var a = at([1, 0, 0]), b = at([0, 1, 0]); return [a[0], a[1], b[0], b[1], 0, 0];
+  }
+  function flight(pic) {
+    var cv = h('canvas', { width: 720, height: 324 }), g = cv.getContext('2d'), R = document.createElement('canvas'), q = R.getContext('2d'), W = R.width = 720, H = R.height = 324, X = W * .5, Y = H * .47;
+    var l = pic('wing', '.l'), r = pic('wing', '.r'), warm = pic('lake-sun', '.sun'), turn = h('div.turn', l, r, h('i.bd')), fly = h('div.fly', turn), P = {}, odd = 0;
+    ['wing-shadow', 'eagle-wing', 'eagle-body'].forEach(function (n) { var i = new Image(); i.onload = function () { P[n] = i; if (me) me.draw(now); }; if (JJ.img && JJ.img[n]) i.src = JJ.img[n].src; });
+    var now = 0, me = null;
+    function put(i, m, x, y, w, ht) { if (!i) return; q.save(); q.transform.apply(q, m); q.drawImage(i, x, y, w, ht); q.restore(); }
+    function draw(t) {
+      now = t; var c = t % 16, k = ease(c, 3.2, 5.4) * (1 - ease(c, 13, 14.6)), stir = Math.max(Math.exp(-Math.pow((c - 4) / 1.1, 2)), Math.exp(-Math.pow((c - 13.7) / 1, 2)));
+      var b = t % 4.6, beat = b < 2.4 ? .5 - .5 * Math.cos(b / .8 * 6.2832) : 0, a = b < 2.4 ? 14 + 62 * beat : 14 + 14 * Math.sin((b - 2.4) / 2.2 * 3.1416);
+      r.style.transform = 'rotateY(' + -a + 'deg)'; l.style.transform = 'rotateY(' + (180 + a) + 'deg)';
+      fly.style.transform = 'translate3d(' + (7 * Math.sin(t * .62) + 3 * Math.sin(t * 1.7)) + 'px,' + (6 * Math.sin(t * .83) - 5 * beat) + 'px,0)';
+      warm.style.opacity = ease(c, 4.4, 9) * (1 - ease(c, 12.6, 15.6));
+      if (odd++ % 2 && me) return;
+      q.clearRect(0, 0, W, H);
+      if (k < 1) { q.save(); q.globalAlpha = .60 * (1 - k); q.translate(W * .52 + 7 * Math.sin(t * .62), Y - 26 - 6 * Math.sin(t * .83)); q.scale(1, -.92); [180 + a, -a].forEach(function (w) { put(P['wing-shadow'], turned(46, -30, 34, w), 0, -75, 142, 142); }); q.restore(); }
+      if (k > 0) {
+        var f = Math.sin(t * 1.5) * (.55 + .45 * Math.sin(t * .37)), w = 16 + 15 * f, z = (.40 + .60 * k) * .92, T = [-38 + 3 * Math.sin(t * .4), 14, 163 + 4 * Math.sin(t * .29)];
+        q.save(); q.globalAlpha = .74 * ease(k, .1, .9); q.translate(X + 8 * Math.sin(t * .31), Y + 14); q.scale(z, -z * .9);
+        put(P['eagle-wing'], turned(T[0], T[1], T[2], 180 + w), 4, -62, 318, 132); put(P['eagle-wing'], turned(T[0], T[1], T[2], -w), 4, -62, 318, 132); put(P['eagle-body'], turned(T[0], T[1], T[2], 0), -73, -92, 146, 158); q.restore();
+      }
+      g.clearRect(0, 0, W, H);
+      for (var y = 0; y < H; y += 2) {
+        var d = y / H, p = 26 * Math.log(y + 46), am = (1.2 + 5 * d) * (1 + 3.4 * stir), gap = Math.sin(p * 1.9 - t * 1.1) + .7 * Math.sin(p * 3.7 + t * .8), dx = am * Math.sin(p - t * 1.9) + am * .6 * Math.sin(p * 2.3 + t * 1.3), dy = (1 + 4 * d) * (.8 + 1.8 * stir) * Math.sin(p * 1.4 - t * 1.5);
+        g.globalAlpha = Math.max(.2, .80 - .30 * d + .17 * gap); g.drawImage(R, 0, Math.max(0, Math.min(H - 2, y + dy)), W, 2, dx, y, W, 2);
+      }
+      [3.1, 3.7, 12.7].forEach(function (s) { var e = (c - s) / 3.4; if (e <= 0 || e >= 1) return; g.globalAlpha = .20 * Math.pow(1 - e, 1.4) * Math.min(1, e * 9); g.lineWidth = 1.5 + 3 * e; g.strokeStyle = '#eef3ee'; g.beginPath(); g.ellipse(X, Y, 18 + 330 * e, 5 + 92 * e, 0, 0, 7); g.stroke(); g.strokeStyle = '#1c2628'; g.globalAlpha *= .5; g.beginPath(); g.ellipse(X, Y + 3 + 3 * e, 18 + 330 * e, 5 + 92 * e, 0, 0, 7); g.stroke(); });
+    }
+    me = clock(h('div.table', pic('lake'), warm, cv, fly), draw, 8.6); return me;
+  }
+
+  /* Three stacks. The coins and their places come from tools/render/coins.py: [left %, top %], in the order they land */
+  var LAND = [[65.04, 37.15], [38.11, 41.24], [65.30, 35.91], [38.22, 40.01], [65.31, 34.70], [38.56, 38.86], [65.54, 33.44], [65.58, 32.22], [64.79, 31.00], [65.58, 29.80]];
   function coins(pic) {
-    var land = [['l', 11.35, 27.77], ['r', 66.51, 31.21], ['l', 11.01, 26.46], ['f', 37.03, 41.16], ['r', 66.07, 30.02], ['l', 11.41, 25.09], ['r', 66.05, 28.6], ['f', 37.11, 40.07], ['l', 11.44, 23.82]];
-    var svg = function (n, a, kids) { var e = document.createElementNS('http://www.w3.org/2000/svg', n); for (var k in a) e.setAttribute(k, a[k]); (kids || []).forEach(function (c) { e.append(c); }); return e; };
-    var ways = ['M456 403C451 448 405 467 316 463', 'M456 403C461 464 507 487 591 493', 'M456 403C456 453 436 485 436 537'];
-    var lines = svg('svg', { viewBox: '0 0 912 1277' }, ['halo', 'line', 'spark'].map(function (c) { return svg('g', { 'class': c }, ways.map(function (d) { return svg('path', { d: d, pathLength: 1 }); })); }));
-    return h('div.table', pic('coins'), pic('coins-after', '.after'), lines, h('div.fall', land.map(function (c, i) {
-      var e = pic('coin', '.' + c[0] + '.c' + i); if (e) { e.style.left = c[1] + '%'; e.style.top = c[2] + '%'; } return e;
-    })));
+    var land = LAND.map(function (c) { var e = pic('coin'); e.style.left = c[0] + '%'; e.style.top = c[1] + '%'; return e; });
+    var after = pic('coins-after'), warm = pic('coins-sun'), fall = h('div.fall', land), n = land.length;
+    return clock(h('div.table', pic('coins'), fall, after, warm), function (t) {
+      var c = t % 16, end = 1.4 + n * .36 + .5, out = 1 - ease(c, 14.2, 15.8);
+      land.forEach(function (e, i) {
+        var u = (c - 1.4 - i * .36) / .46, y = u <= 0 ? 1 : u < 1 ? 1 - u * u : u < 1.4 ? .035 * Math.sin((u - 1) / .4 * 3.1416) : 0;
+        e.style.opacity = u <= 0 ? 0 : Math.min(1, u * 3) * out; e.style.transform = 'translate3d(0,' + -520 * y + '%,0)';
+      });
+      after.style.opacity = ease(c, end, end + .5) * out; warm.style.opacity = ease(c, end + .6, end + 4.6) * (1 - ease(c, 12.6, 15.4));
+    }, 11);
   }
 })();
