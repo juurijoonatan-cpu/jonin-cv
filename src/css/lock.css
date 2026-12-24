@@ -47,7 +47,7 @@ html[data-open=no]{overflow:hidden}
 
 .lk.gone{pointer-events:none}
 .gone .lk-card{opacity:0;transform:scale(1.05)}
-.gone .lk-top{opacity:0}
+.gone .lk-top p{opacity:0}.gone .lk-top h1{opacity:0;transition:opacity .3s .7s}
 .gone .lk-sky{opacity:0}
 
 @media(max-width:759px){

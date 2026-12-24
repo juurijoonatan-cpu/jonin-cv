@@ -91,7 +91,7 @@ html[data-open=no]{overflow:hidden}
 
 .lk.gone{pointer-events:none}
 .gone .lk-card{opacity:0;transform:scale(1.05)}
-.gone .lk-top{opacity:0}
+.gone .lk-top p{opacity:0}.gone .lk-top h1{opacity:0;transition:opacity .3s .7s}
 .gone .lk-sky{opacity:0}
 
 @media(max-width:759px){
@@ -138,7 +138,7 @@ html[data-open=still] #sea{transition:none}
 .notch{z-index:3;--n:clamp(24px,2vw,32px);position:absolute;top:calc(var(--edge) - 1px);right:calc(var(--edge) - 1px);padding:0 0 12px 12px;background:var(--paper);border-bottom-left-radius:calc(27px + 12px)}
 .notch::before,.notch::after{content:"";position:absolute;width:var(--n);height:var(--n);background:radial-gradient(circle at 0 100%,transparent calc(var(--n) - .5px),var(--paper) var(--n))}
 .notch::before{top:0;right:100%}.notch::after{top:100%;right:0}
-html[data-open=rise] :is(.h-top,.h-photo,.h-intro,.notch){animation:come 1.3s .35s var(--out) both}
+html[data-open=rise] :is(.h-top p,.clock,.h-photo,.h-intro,.notch){animation:come 1.3s .35s var(--out) both}
 html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{animation-delay:.65s}html[data-open=rise] .notch{animation:fade .6s 1s both}
 @keyframes come{from{opacity:0;transform:translateY(26px)}}@keyframes fade{from{opacity:0}}
 
