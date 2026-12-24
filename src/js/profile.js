@@ -61,7 +61,7 @@
     /* The job */
     var role = h('section.role', { 'aria-labelledby': 't-role' },
       h('div.role-who', h('h2', { id: 't-role' }, s.role.title), h('p', s.role.company)),
-      h('div.role-txt', light(h('p.lead'), s.role.body[0]), h('p', s.role.body[1])));
+      h('div.role-txt', light(h('p.lead'), s.role.body[0]), JJ.line ? null : h('p', s.role.body[1])));
 
     /* The years abroad */
     var abroad = h('section.abroad', { 'aria-label': s.abroad.title });
@@ -76,6 +76,9 @@
     });
     var pri = h('section.pri', h('h2', s.priorities.title), cards);
 
+    /* One sentence of the job, as long as its horizon. The rest of its paragraph stands under it */
+    var line = JJ.line ? h('section') : null;
+    if (line) JJ.line(line, s.role.body[1], { pics: ['line-lake', 'line-lights'] });
     /* Jobs before */
     var track = h('section.track', h('h2', s.track.title), h('ol', s.track.rows.map(function (r) {
       return h('li', h('span.when', r[0]), h('div', h('h3', r[1]), h('p', r[2])), h('span.marks', r[3].map(inColour)));
@@ -85,7 +88,7 @@
     var pic = null;
     if (s.outside.photo) { pic = h('img', { alt: s.outside.photoAlt || '', loading: 'lazy' }); load(pic, data, s.outside.photo); }
     var out = h('section.out', pic && h('figure.out-pic', pic), h('h2', s.outside.title), h('div.out-g', s.outside.items.map(function (it) {
-      return h('article', h('h3', it.title), h('p', it.body), it.tags ? h('p.tags', it.tags.join(', ')) : null);
+      return h('article', h('h3', it.title), it.hide ? hidden(it, data) : h('p', it.body), it.tags ? h('p.tags', it.tags.join(', ')) : null);
     })));
 
     /* Night */
@@ -104,7 +107,7 @@
           h('li.way', h('button', { type: 'button', onclick: cv }, h('span', c.cv), h('i', icon(JJ.ARROW))))),
         h('div.touch-end', h('span', c.location), h('span.credit', s.credit))));
 
-    [role, abroad, pri, track, ai, out, touch].forEach(function (n) { if (n) at.rest.append(n); });
+    [role, abroad, pri, line, track, ai, out, touch].forEach(function (n) { if (n) at.rest.append(n); });
     JJ.grow(abroad); if (ai) JJ.grow(ai);
 
     /* Pictures of light are drawn when they come near; the night sea runs only while it is seen. */
@@ -143,6 +146,16 @@
   function nightState() { return { horizon: innerWidth < 760 ? .5 : .56, sun: -.1, sunX: innerWidth < 760 ? .72 : .74, mist: .1, night: 1 }; }
   function near(el, fn, m) {
     var o = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { o.disconnect(); fn(); } }, { rootMargin: m }); o.observe(el);
+  }
+
+  /* Some words of a text that hold a photo: it.hide = {words, photo, alt}. A tap lets it out, another puts it back */
+  function hidden(it, data) {
+    var a = it.body.split(it.hide.words), img = h('img', { alt: it.hide.alt || '' }), fig = h('div.found', h('div', img)), asked = false;
+    var b = h('button.lead-in', { type: 'button', 'aria-expanded': 'false', onclick: function () {
+      if (!asked) { asked = true; load(img, data, it.hide.photo); }
+      b.setAttribute('aria-expanded', String(fig.classList.toggle('on')));
+    } }, it.hide.words);
+    return h('div', h('p', a[0], b, a.slice(1).join(it.hide.words)), fig);
   }
 
   /* A priority. `art` names its picture, all three on the same misty morning: `shore` a real photo with mist going through it, `flight` a butterfly

@@ -17,7 +17,7 @@ T = "Invented sentence number %d about nothing in particular."
 SITE = {
     "name": "Testi Henkilö",
     "hero": {"title": "Testi H.", "lines": ["Invented person", "Made for tests"], "intro": T % 1, "photo": "photo", "photoAlt": "A flat colour", "note": "off work"},
-    "role": {"title": "Test role", "company": "Example Ltd", "logo": "tvo", "body": [T % 2, T % 3]},
+    "role": {"title": "Test role", "company": "Example Ltd", "logo": "tvo", "body": [T % 2, T % 3 + " " + T % 8]},
     "abroad": {"title": "Some years away", "lead": "Three towns", "body": T % 4,
                "cities": [{"name": "Oslo", "lat": 59.91, "lon": 10.75}, {"name": "Lyon", "lat": 45.76, "lon": 4.84}, {"name": "Bonn", "lat": 50.73, "lon": 7.1}],
                "legs": [{"year": "2001", "to": "Lyon", "who": "Example A"}, {"year": "2003", "to": "Bonn", "who": "Example B"}, {"year": "2005", "to": "Oslo", "who": "Example C"}],

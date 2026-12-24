@@ -90,6 +90,24 @@ def the_flight_says_every_place(b, c):
 
 
 @test
+def the_line_walks_and_lights(b, c):
+    one, two = "Invented sentence number 3 about nothing in particular.", "Invented sentence number 8 about nothing in particular."
+    v, p = home(b, c); assert p.locator(".line.plain").count() and p.inner_text(".line-say") == one and p.inner_text(".line-rest") == two and not p.locator(".line-run").count()
+    assert one not in p.inner_text(".role") and p.evaluate("innerWidth>=document.querySelector('.line-say').scrollWidth"); v.x.close()
+    for w, h in ((1440, 900), (320, 568)):
+        x = b.new_context(viewport={"width": w, "height": h}); p = x.new_page(); err = []; p.on("pageerror", lambda e: err.append(str(e))); p.goto(c.url + "#k=" + c.code); p.wait_for_selector("#hero h1"); p.wait_for_timeout(4500)
+        at = lambda k: p.evaluate("k=>JJ.line.at()[k]", k); left = lambda: p.evaluate("document.querySelector('.line-run').getBoundingClientRect().left"); right = lambda: p.evaluate("document.querySelector('.line-run').getBoundingClientRect().right")
+        go = lambda s: (p.evaluate("s=>scrollTo(0,document.querySelector('.line-hold').getBoundingClientRect().top+scrollY+s*document.querySelector('.line-stage').clientHeight)", s), until(lambda: not at("running") and abs(at("pos") - s) < .01, 20))
+        assert not at("running") and at("lit") == 0; seen = []
+        for s in (-.2, .1, .5, .95): go(s); seen.append((at("lit"), left())); assert p.evaluate("document.documentElement.scrollWidth") <= w
+        assert [q[0] for q in seen] == sorted({q[0] for q in seen}) and [q[1] for q in seen] == sorted({q[1] for q in seen}, reverse=True), seen      # more ink, further along
+        go(at("long")); assert at("lit") == at("all") and 0 < right() < w, (at("lit"), right())      # the end of the sentence is there, and dark
+        go(.1); assert at("lit") == seen[1][0]      # and back again
+        assert p.locator(".line-say .unseen").text_content() == one and p.locator(".line-run").get_attribute("aria-hidden") == "true"
+        p.emulate_media(media="print"); assert p.evaluate("[...document.querySelectorAll('.line-w>span')].every(e=>getComputedStyle(e).color==='rgb(0, 0, 0)')&&!document.querySelector('.line-pic').offsetWidth&&document.querySelector('.line-run').offsetWidth<=innerWidth"); assert not err, err; x.close()
+
+
+@test
 def the_hand_opens(b, c):
     v, p = home(b, c); assert p.locator(".ai.plain").count() and all(p.locator(".ai-p").nth(i).is_visible() for i in range(4)) and "100" in p.inner_text(".ai-fig"); v.x.close()
     for w, h in ((1440, 900), (390, 844)):

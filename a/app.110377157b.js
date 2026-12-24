@@ -1,4 +1,4 @@
-(function(){var JJ=window.JJ=window.JJ||{},i=JJ.img={"coin":{"src":"a/coin.5545ba5c50.webp","ar":3.5962},"coins-after":{"src":"a/coins-after.e87836aec6.webp","ar":0.7143},"coins-sun":{"src":"a/coins-sun.1382a7be61.webp","ar":0.7143},"coins":{"src":"a/coins.db78c6f503.webp","ar":0.7143},"eagle-body":{"src":"a/eagle-body.08d51a508a.webp","ar":0.6452},"eagle-wing":{"src":"a/eagle-wing.d0604ce579.webp","ar":2.4},"earth":{"src":"a/earth.239480d976.webp","ar":2},"essex":{"src":"a/essex.c40ec34647.webp","ar":1.925},"europe":{"src":"a/europe.abeb51ce26.webp","ar":1.1429},"flight":{"src":"a/flight.56fa5912e6.webp","ar":0.717},"fortum-colour":{"src":"a/fortum-colour.a505768302.webp","ar":4.2348},"fortum":{"src":"a/fortum.c50c886669.webp","ar":4.2417},"harvard":{"src":"a/harvard.845f7a089d.webp","ar":3.425},"imd":{"src":"a/imd.30f55353b7.webp","ar":2.725},"lake-sun":{"src":"a/lake-sun.c905542bc0.webp","ar":0.7143},"lake":{"src":"a/lake.d4dc5b380e.webp","ar":0.7143},"neste-colour":{"src":"a/neste-colour.42b345813e.webp","ar":5.9437},"neste":{"src":"a/neste.73a2a894f4.webp","ar":5.9417},"nokia-colour":{"src":"a/nokia-colour.386611d40a.webp","ar":5.9242},"nokia":{"src":"a/nokia.bebfc601d3.webp","ar":5.925},"posiva":{"src":"a/posiva.554dd60580.webp","ar":2.3333},"shore-far-sun":{"src":"a/shore-far-sun.77ef83ff94.webp","ar":0.7166},"shore-far":{"src":"a/shore-far.3cc79d181f.webp","ar":0.7166},"shore-mid-sun":{"src":"a/shore-mid-sun.570a6223c2.webp","ar":0.7166},"shore-mid":{"src":"a/shore-mid.8fe91be3d1.webp","ar":0.7166},"shore-near-sun":{"src":"a/shore-near-sun.fa2787f58c.webp","ar":0.7166},"shore-near":{"src":"a/shore-near.6e460c5006.webp","ar":0.7166},"siemens-colour":{"src":"a/siemens-colour.b5a4a9b351.webp","ar":6.25},"siemens":{"src":"a/siemens.51fdd75ee8.webp","ar":6.25},"tvo-colour":{"src":"a/tvo-colour.5acc07a957.webp","ar":2.0198},"tvo":{"src":"a/tvo.88ef1ab388.webp","ar":2.0167},"uhelsinki":{"src":"a/uhelsinki.6ef7ef45ca.webp","ar":1.0417},"valencia":{"src":"a/valencia.59494906ef.webp","ar":1},"wing-shadow":{"src":"a/wing-shadow.ae5506cf55.webp","ar":1},"wing":{"src":"a/wing.e2d0940855.webp","ar":1},"winwind-colour":{"src":"a/winwind-colour.f16d25b5e4.webp","ar":3.0703},"winwind":{"src":"a/winwind.145e857b4a.webp","ar":3.0667}};for(var k in i)i[k].src=new URL(i[k].src,document.baseURI).href;JJ.hand=["a/00.91de9e110e.webp","a/01.154cb94bdd.webp","a/02.10c749d45a.webp","a/03.9011cb5a99.webp","a/04.7ea06ac3c0.webp","a/05.e8ee93f388.webp","a/06.8ce8d903eb.webp","a/07.a96f3f1b07.webp","a/08.cce50a0b39.webp","a/09.f8210090ac.webp","a/10.29529c4e56.webp","a/11.9b91bd50f1.webp","a/12.f17620458e.webp","a/13.0d46115182.webp","a/14.79e70add54.webp","a/15.db2bb2b810.webp","a/16.aaa4d15d71.webp","a/17.835312fba9.webp","a/18.3d3b3e8484.webp","a/19.383c87d719.webp","a/20.4b1367fb92.webp","a/21.a7bfa562a7.webp","a/22.2820365f68.webp","a/23.e1381fd7f1.webp","a/24.b2dd0b3762.webp","a/25.c65057d36e.webp","a/26.5602241dd1.webp","a/27.94042614e0.webp","a/28.efeeff84d4.webp","a/29.bff5f85ff5.webp","a/30.4d1f6ba40c.webp","a/31.af7da2cd25.webp","a/32.67dfa5c9ae.webp","a/33.f393885a13.webp","a/34.d15c876b85.webp","a/35.9793aa7afa.webp","a/36.af269a6bff.webp","a/37.4a3e09b077.webp","a/38.d408b1097b.webp","a/39.af217c96fb.webp","a/40.70fdea0cc5.webp","a/41.fdb16d3b48.webp","a/42.09fc307a47.webp","a/43.743ff7d590.webp","a/44.1c574f0360.webp","a/45.c6318f13fe.webp","a/46.a1e4600212.webp","a/47.7e8036afc6.webp","a/48.e935b2aab3.webp"].map(function(s){return{src:new URL(s,document.baseURI).href}})})();
+(function(){var JJ=window.JJ=window.JJ||{},i=JJ.img={"coin":{"src":"a/coin.d424f3ff35.webp","ar":3.5769},"coins-after":{"src":"a/coins-after.2c1707814d.webp","ar":0.7143},"coins-sun":{"src":"a/coins-sun.5b02e7bc67.webp","ar":0.7143},"coins":{"src":"a/coins.bbddf71f3b.webp","ar":0.7143},"eagle-body":{"src":"a/eagle-body.08d51a508a.webp","ar":0.6452},"eagle-wing":{"src":"a/eagle-wing.d0604ce579.webp","ar":2.4},"earth":{"src":"a/earth.239480d976.webp","ar":2},"essex":{"src":"a/essex.c40ec34647.webp","ar":1.925},"europe":{"src":"a/europe.abeb51ce26.webp","ar":1.1429},"flight":{"src":"a/flight.56fa5912e6.webp","ar":0.717},"fortum-colour":{"src":"a/fortum-colour.a505768302.webp","ar":4.2348},"fortum":{"src":"a/fortum.c50c886669.webp","ar":4.2417},"harvard":{"src":"a/harvard.845f7a089d.webp","ar":3.425},"imd":{"src":"a/imd.30f55353b7.webp","ar":2.725},"lake-sun":{"src":"a/lake-sun.c905542bc0.webp","ar":0.7143},"lake":{"src":"a/lake.d4dc5b380e.webp","ar":0.7143},"line-lake":{"src":"a/line-lake.a8c990d1c9.webp","ar":0.8202},"line-lights":{"src":"a/line-lights.43e553a6a8.webp","ar":1.28},"neste-colour":{"src":"a/neste-colour.42b345813e.webp","ar":5.9437},"neste":{"src":"a/neste.73a2a894f4.webp","ar":5.9417},"nokia-colour":{"src":"a/nokia-colour.386611d40a.webp","ar":5.9242},"nokia":{"src":"a/nokia.bebfc601d3.webp","ar":5.925},"posiva":{"src":"a/posiva.554dd60580.webp","ar":2.3333},"shore-far-sun":{"src":"a/shore-far-sun.77ef83ff94.webp","ar":0.7166},"shore-far":{"src":"a/shore-far.3cc79d181f.webp","ar":0.7166},"shore-mid-sun":{"src":"a/shore-mid-sun.570a6223c2.webp","ar":0.7166},"shore-mid":{"src":"a/shore-mid.8fe91be3d1.webp","ar":0.7166},"shore-near-sun":{"src":"a/shore-near-sun.fa2787f58c.webp","ar":0.7166},"shore-near":{"src":"a/shore-near.6e460c5006.webp","ar":0.7166},"siemens-colour":{"src":"a/siemens-colour.b5a4a9b351.webp","ar":6.25},"siemens":{"src":"a/siemens.51fdd75ee8.webp","ar":6.25},"tvo-colour":{"src":"a/tvo-colour.5acc07a957.webp","ar":2.0198},"tvo":{"src":"a/tvo.88ef1ab388.webp","ar":2.0167},"uhelsinki":{"src":"a/uhelsinki.6ef7ef45ca.webp","ar":1.0417},"valencia":{"src":"a/valencia.59494906ef.webp","ar":1},"wing-shadow":{"src":"a/wing-shadow.ae5506cf55.webp","ar":1},"wing":{"src":"a/wing.e2d0940855.webp","ar":1},"winwind-colour":{"src":"a/winwind-colour.f16d25b5e4.webp","ar":3.0703},"winwind":{"src":"a/winwind.145e857b4a.webp","ar":3.0667}};for(var k in i)i[k].src=new URL(i[k].src,document.baseURI).href;JJ.hand=["a/00.91de9e110e.webp","a/01.154cb94bdd.webp","a/02.10c749d45a.webp","a/03.9011cb5a99.webp","a/04.7ea06ac3c0.webp","a/05.e8ee93f388.webp","a/06.8ce8d903eb.webp","a/07.a96f3f1b07.webp","a/08.cce50a0b39.webp","a/09.f8210090ac.webp","a/10.29529c4e56.webp","a/11.9b91bd50f1.webp","a/12.f17620458e.webp","a/13.0d46115182.webp","a/14.79e70add54.webp","a/15.db2bb2b810.webp","a/16.aaa4d15d71.webp","a/17.835312fba9.webp","a/18.3d3b3e8484.webp","a/19.383c87d719.webp","a/20.4b1367fb92.webp","a/21.a7bfa562a7.webp","a/22.2820365f68.webp","a/23.e1381fd7f1.webp","a/24.b2dd0b3762.webp","a/25.c65057d36e.webp","a/26.5602241dd1.webp","a/27.94042614e0.webp","a/28.efeeff84d4.webp","a/29.bff5f85ff5.webp","a/30.4d1f6ba40c.webp","a/31.af7da2cd25.webp","a/32.67dfa5c9ae.webp","a/33.f393885a13.webp","a/34.d15c876b85.webp","a/35.9793aa7afa.webp","a/36.af269a6bff.webp","a/37.4a3e09b077.webp","a/38.d408b1097b.webp","a/39.af217c96fb.webp","a/40.70fdea0cc5.webp","a/41.fdb16d3b48.webp","a/42.09fc307a47.webp","a/43.743ff7d590.webp","a/44.1c574f0360.webp","a/45.c6318f13fe.webp","a/46.a1e4600212.webp","a/47.7e8036afc6.webp","a/48.e935b2aab3.webp"].map(function(s){return{src:new URL(s,document.baseURI).href}})})();
 /* sea.js: the open sea behind the lock, the hero and the contact section.
 
    JJ.sea.mount(canvas)        -> { set(state, ms), get(), resize(), pause(on), destroy() }
@@ -1240,6 +1240,84 @@
     return { destroy: function(){ dead = true; cancelAnimationFrame(frame); if (eye) eye.disconnect(); } };
   };
 })();
+/* One sentence on one line, far wider than the screen. The reader's scroll carries it past, and its letters go from mist to ink one after another.
+   JJ.line(el, text, {pics}) → {destroy()}. The first sentence of `text` rides; what follows it stands under the stage as an ordinary paragraph, so nothing is said twice.
+   `pics` are names in JJ.img: small cards that ride between the words. With reduced motion or on paper the sentence is large, whole and dark, and nothing is held. */
+(function(){
+  var JJ = window.JJ = window.JJ || {};
+  function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+
+  /* the letters' way from mist to ink, in a few steps: a letter is written only when its step changes */
+  var STEPS = 14, INK = [];
+  (function(){ var a = [201, 211, 216], b = [16, 24, 29]; for (var i = 0; i <= STEPS; i++) INK.push('rgb(' + a.map(function(v, k){ return Math.round(v + (b[k] - v) * i / STEPS); }).join(',') + ')'); })();
+  var LEAN = [-7, 6, -5], LIFT = [-.05, .06, -.03];             /* each card's own tilt (degrees) and height (of the letters) */
+
+  JJ.line = function(el, text, opt){
+    var h = JJ.h, m = /^(.+?[.!?])\s+(\S[\s\S]*)$/.exec(text), say = m ? m[1] : text, rest = m ? m[2] : '';
+    var words = say.split(' '), names = (opt && opt.pics || []).filter(function(n){ return JJ.img && JJ.img[n]; }).slice(0, Math.max(0, words.length - 1));
+    var letters = [], cards = [], still = matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window);
+    el.classList.add('line');
+    var below = rest && h('p.lead.line-rest', rest);
+    if (still) { el.classList.add('plain'); el.append(h('p.line-say', say), below || ''); return { destroy: function(){} }; }
+
+    var run = h('span.line-run', { 'aria-hidden': 'true' });
+    words.forEach(function(w, i){
+      run.append(h('span.line-w', w.split('').map(function(c){ var e = h('span', c); letters.push({ e: e, x: 0, s: -1 }); return e; })));
+      var k = names.length ? names.map(function(_, j){ return Math.round((j + 1) * words.length / (names.length + 1)) - 1; }).indexOf(i) : -1;
+      if (k >= 0) { var img = h('img', { src: JJ.img[names[k]].src, alt: '', decoding: 'async', draggable: 'false' }), c = h('span.line-pic', h('span', img)); c.style.setProperty('--ar', JJ.img[names[k]].ar); run.append(' ', c); cards.push({ e: c, img: img, x: 0, k: k, on: true }); }
+      if (i < words.length - 1) run.append(' ');
+    });
+    var forms = [0, 1, 2].map(function(){ return h('i'); }), stage = h('div.line-stage', h('div.line-card', forms, h('p.line-say', h('span.unseen', say), run)));
+    el.append(h('div.line-hold', stage), below || '');
+    var hold = el.firstChild;
+
+    /* in screens of scroll: held for LONG; the line is already moving while its stage comes in, and still moving when it leaves */
+    var LONG = 1.2, IN = -.6, OUT = .45, S = 11;
+    var W = 0, V = 0, edge = 0, from = 0, to = 0, soft = 1, pos = IN, want = IN, vel = 0, frame = 0, before = 0, near = false, dead = false, first = true;
+
+    function measure(){
+      if (dead || !stage.clientHeight) return;
+      V = stage.clientWidth; LONG = V < 700 ? 1 : 1.2; IN = V < 700 ? -.2 : -.6; hold.style.setProperty('--long', LONG);
+      var fs = parseFloat(getComputedStyle(run).fontSize), last = run.lastChild.offsetWidth, gut = Math.max(28, V * .06, (V - last) / 2);
+      W = run.offsetWidth; soft = fs * 1.5;
+      letters.forEach(function(l){ l.x = l.e.offsetLeft + l.e.offsetWidth / 2; });
+      cards.forEach(function(c){ c.x = c.e.offsetLeft + c.e.offsetWidth / 2; c.fs = fs; });
+      edge = stage.firstChild.offsetLeft; from = V * .9; to = Math.min(gut, V - gut - W);
+      read(); if (first) { first = false; pos = want; } draw(); wake();
+    }
+    function draw(){
+      if (!W) return;
+      /* even until the last word stands whole on the screen, then it only drifts: d is how far past that point the reader is */
+      var p = (pos - IN) / (LONG + OUT - IN), end = LONG - .12, d = Math.max(0, pos - end), x = from + (to - from) * (Math.min(pos, end) - IN) / (end - IN) - V * .025 * (1 - Math.exp(-d * 5));
+      /* the light: it waits near the left edge for the first letter, walks across the screen faster than the line goes, and is past the last one when the line has come */
+      var q = clamp((pos + .12) / (LONG + .04), 0, 1), f = V * .2 + (W + soft + to - V * .2) * q - x;
+      run.style.transform = 'translate3d(' + (x - edge).toFixed(1) + 'px,0,0)';
+      for (var i = 0; i < letters.length; i++) { var l = letters[i], s = Math.round(clamp((f - l.x) / soft, 0, 1) * STEPS); if (s !== l.s) { l.s = s; l.e.style.color = INK[s]; } }
+      cards.forEach(function(c){
+        var u = (x + c.x) / V - .5, on = u > -.9 && u < .9; if (!on && !c.on) return; c.on = on;
+        c.e.style.transform = 'translate3d(' + (u * c.fs * .16).toFixed(1) + 'px,' + ((LIFT[c.k % 3] + u * .10 * (c.k % 2 ? -1 : 1)) * c.fs).toFixed(1) + 'px,0) rotate(' + (LEAN[c.k % 3] + u * 7).toFixed(2) + 'deg)';
+        c.img.style.transform = 'translate3d(' + (-u * 9).toFixed(2) + '%,0,0)';
+      });
+      forms.forEach(function(e, k){ e.style.transform = 'translate3d(' + ((.5 - p) * (2 + 3 * k)).toFixed(2) + 'vw,0,0)'; });
+    }
+    function wake(){ if (!frame && near && !dead) { before = 0; frame = requestAnimationFrame(tick); } }
+    function tick(t){
+      frame = 0; if (dead || !near) return;
+      var dt = before ? clamp((t - before) / 1000, 0, .05) : .016; before = t;
+      vel += (S * S * (want - pos) - 2 * S * vel) * dt; pos += vel * dt;
+      if (Math.abs(want - pos) > .0004 || Math.abs(vel) > .001) frame = requestAnimationFrame(tick); else { pos = want; vel = 0; }
+      draw();
+    }
+    function read(){ var H = stage.clientHeight; if (H) want = clamp(-hold.getBoundingClientRect().top / H, IN, LONG + OUT); }
+    function scroll(){ if (!near || dead) return; read(); wake(); }
+
+    var eye = new IntersectionObserver(function(e){ near = e[e.length - 1].isIntersecting; if (near) { if (!W || V !== stage.clientWidth) measure(); scroll(); } }, { rootMargin: '30% 0px' }); eye.observe(hold);
+    addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    JJ.line.at = function(){ return { pos: pos, want: want, long: LONG, lit: letters.filter(function(l){ return l.s === STEPS; }).length, all: letters.length, running: !!frame }; };
+    return { destroy: function(){ dead = true; cancelAnimationFrame(frame); eye.disconnect(); removeEventListener('scroll', scroll); removeEventListener('resize', measure); } };
+  };
+})();
 /* AI: a robot hand holds a small sun. The reader's scroll opens it, and the sun rises.
    JJ.ai(el, data) → {destroy()}. The frames are JJ.hand (made by tools/render/hand_film.py), drawn on one canvas; two neighbours are mixed while it moves, one sharp frame stands when it rests.
    The words are ordinary elements: with reduced motion or on paper they stand under one another beside the open hand. */
@@ -1364,7 +1442,7 @@
     /* The job */
     var role = h('section.role', { 'aria-labelledby': 't-role' },
       h('div.role-who', h('h2', { id: 't-role' }, s.role.title), h('p', s.role.company)),
-      h('div.role-txt', light(h('p.lead'), s.role.body[0]), h('p', s.role.body[1])));
+      h('div.role-txt', light(h('p.lead'), s.role.body[0]), JJ.line ? null : h('p', s.role.body[1])));
 
     /* The years abroad */
     var abroad = h('section.abroad', { 'aria-label': s.abroad.title });
@@ -1379,6 +1457,9 @@
     });
     var pri = h('section.pri', h('h2', s.priorities.title), cards);
 
+    /* One sentence of the job, as long as its horizon. The rest of its paragraph stands under it */
+    var line = JJ.line ? h('section') : null;
+    if (line) JJ.line(line, s.role.body[1], { pics: ['line-lake', 'line-lights'] });
     /* Jobs before */
     var track = h('section.track', h('h2', s.track.title), h('ol', s.track.rows.map(function (r) {
       return h('li', h('span.when', r[0]), h('div', h('h3', r[1]), h('p', r[2])), h('span.marks', r[3].map(inColour)));
@@ -1388,7 +1469,7 @@
     var pic = null;
     if (s.outside.photo) { pic = h('img', { alt: s.outside.photoAlt || '', loading: 'lazy' }); load(pic, data, s.outside.photo); }
     var out = h('section.out', pic && h('figure.out-pic', pic), h('h2', s.outside.title), h('div.out-g', s.outside.items.map(function (it) {
-      return h('article', h('h3', it.title), h('p', it.body), it.tags ? h('p.tags', it.tags.join(', ')) : null);
+      return h('article', h('h3', it.title), it.hide ? hidden(it, data) : h('p', it.body), it.tags ? h('p.tags', it.tags.join(', ')) : null);
     })));
 
     /* Night */
@@ -1407,7 +1488,7 @@
           h('li.way', h('button', { type: 'button', onclick: cv }, h('span', c.cv), h('i', icon(JJ.ARROW))))),
         h('div.touch-end', h('span', c.location), h('span.credit', s.credit))));
 
-    [role, abroad, pri, track, ai, out, touch].forEach(function (n) { if (n) at.rest.append(n); });
+    [role, abroad, pri, line, track, ai, out, touch].forEach(function (n) { if (n) at.rest.append(n); });
     JJ.grow(abroad); if (ai) JJ.grow(ai);
 
     /* Pictures of light are drawn when they come near; the night sea runs only while it is seen. */
@@ -1446,6 +1527,16 @@
   function nightState() { return { horizon: innerWidth < 760 ? .5 : .56, sun: -.1, sunX: innerWidth < 760 ? .72 : .74, mist: .1, night: 1 }; }
   function near(el, fn, m) {
     var o = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { o.disconnect(); fn(); } }, { rootMargin: m }); o.observe(el);
+  }
+
+  /* Some words of a text that hold a photo: it.hide = {words, photo, alt}. A tap lets it out, another puts it back */
+  function hidden(it, data) {
+    var a = it.body.split(it.hide.words), img = h('img', { alt: it.hide.alt || '' }), fig = h('div.found', h('div', img)), asked = false;
+    var b = h('button.lead-in', { type: 'button', 'aria-expanded': 'false', onclick: function () {
+      if (!asked) { asked = true; load(img, data, it.hide.photo); }
+      b.setAttribute('aria-expanded', String(fig.classList.toggle('on')));
+    } }, it.hide.words);
+    return h('div', h('p', a[0], b, a.slice(1).join(it.hide.words)), fig);
   }
 
   /* A priority. `art` names its picture, all three on the same misty morning: `shore` a real photo with mist going through it, `flight` a butterfly
@@ -1508,7 +1599,7 @@
   }
 
   /* Three stacks. The coins and their places come from tools/render/coins.py: [left %, top %], in the order they land */
-  var LAND = [[65.04, 37.15], [38.11, 41.24], [65.30, 35.91], [38.22, 40.01], [65.31, 34.70], [38.56, 38.86], [65.54, 33.44], [65.58, 32.22], [64.79, 31.00], [65.58, 29.80]];
+  var LAND = [[65.09, 37.15], [38.16, 41.24], [65.35, 35.91], [38.27, 40.01], [65.36, 34.70], [38.61, 38.86], [65.59, 33.44], [65.63, 32.22], [64.84, 31.00], [65.63, 29.80]];
   function coins(pic) {
     var land = LAND.map(function (c) { var e = pic('coin'); e.style.left = c[0] + '%'; e.style.top = c[1] + '%'; return e; });
     var after = pic('coins-after'), warm = pic('coins-sun'), fall = h('div.fall', land), n = land.length;

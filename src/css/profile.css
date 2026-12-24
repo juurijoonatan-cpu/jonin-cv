@@ -76,11 +76,16 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
 .logo-c{display:block;width:auto;height:var(--lh);aspect-ratio:var(--ar)}
 .marks{display:flex;gap:26px;align-items:center;justify-content:flex-end}
 
-.out{padding-top:0}
+.out{padding-top:clamp(96px,10vw,168px)}
 .out-pic{margin:0 calc(-1*var(--gut)) clamp(72px,9vw,140px);border-radius:var(--r-card);overflow:hidden;aspect-ratio:16/8}.out-pic img{width:100%;height:100%;object-fit:cover}
 .out-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,5vw,84px) clamp(40px,8vw,140px);margin-top:clamp(40px,5vw,80px)}
 .out h3{font-weight:400;font-size:clamp(25px,2.3vw,34px);letter-spacing:-.035em}
 .out article p{margin-top:16px;max-width:50ch}.out .tags{color:var(--slate)}
+/* words that hold a photo */
+.lead-in{font:inherit;color:inherit;letter-spacing:inherit;padding:12px 0;margin:-12px 0;background:none;border:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--ember,#e8792b);text-decoration-thickness:1.5px;text-underline-offset:.24em}
+.found{display:grid;grid-template-rows:0fr;visibility:hidden;max-width:50ch;transition:grid-template-rows .9s var(--out),visibility 0s .9s}.found>div{overflow:hidden;margin:0 -36px -30px;padding:0 36px}
+.found img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 62%;margin:26px 0 58px;border-radius:18px;box-shadow:0 12px 30px rgba(13,19,24,.2);transform:translate3d(0,40px,0) rotate(3deg) scale(.94);opacity:0;transition:transform 1s var(--out),opacity .6s}
+.found.on{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .9s var(--out),visibility 0s}.found.on img{transform:rotate(-1.4deg);opacity:1}
 
 .touch{min-height:max(100vh,680px);min-height:max(100svh,680px);margin:0 var(--edge) var(--edge);border-radius:var(--r-frame);overflow:clip;background:var(--deep);color:var(--foam);display:grid;isolation:isolate}
 .touch>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
