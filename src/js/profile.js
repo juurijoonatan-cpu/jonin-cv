@@ -104,7 +104,7 @@
 
     /* One sentence of the job, as long as its horizon. The rest of its paragraph stands under it */
     var line = JJ.line ? h('section') : null;
-    if (line) JJ.line(line, s.role.body[1], { pics: ['line-lake', 'line-lights'] });
+    if (line) JJ.line(line, s.role.body[1], { pics: ['line-forest', 'line-reef'] });
     /* Jobs before */
     var track = h('section.track', h('h2', s.track.title), h('ol', s.track.rows.map(function (r) {
       return h('li', h('span.when', r[0]), h('div', h('h3', r[1]), h('p', r[2])), h('span.marks', r[3].map(inColour)));

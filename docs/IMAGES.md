@@ -32,3 +32,7 @@ Then image to video, first still as the start frame, second as the end frame (5 
 Locked camera, no zoom, no cut. The robot hand opens slowly and smoothly, one continuous movement, and the small glowing sun rises gently out of the palm. Background stays pure black. Nothing else moves.
 
 The page cuts the film into frames that follow the scroll, so it must be one even movement with a still camera.
+
+## The two photos in the walking sentence
+
+`line-forest.webp` and `line-reef.webp`: chosen by Joonatan, 24 Dec 2026, 17.36, cropped from `ahmetyuksek-aerial-view-10600723.jpg` and `elon_xiong-aerial-2355948.jpg`. The file names look like Pixabay downloads (free to use there, no credit needed); the pages themselves were not opened from here.
