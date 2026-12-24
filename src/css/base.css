@@ -43,4 +43,4 @@ p{text-wrap:pretty}
 .link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);transition:text-decoration-color .3s}
 @media(hover:hover){.link:hover{text-decoration-color:currentColor}}
 .logo{display:block;height:var(--lh,22px);aspect-ratio:var(--ar);background:currentColor;-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
-@media(prefers-reduced-motion:reduce){.mist{animation:none!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){.art *{animation:none!important}.as-b{opacity:0}.as-e{transform:rotateX(58deg) rotateZ(38deg);opacity:.86}.turn .r{transform:rotateY(-26deg)}.turn .l{transform:rotateY(206deg)}.cast .l{transform:scaleX(-1)}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

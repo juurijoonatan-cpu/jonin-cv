@@ -1,4 +1,4 @@
-(function(){var JJ=window.JJ=window.JJ||{},i=JJ.img={"fortum":{"src":"a/fortum.c50c886669.webp","ar":4.2417},"harvard":{"src":"a/harvard.845f7a089d.webp","ar":3.425},"imd":{"src":"a/imd.30f55353b7.webp","ar":2.725},"neste":{"src":"a/neste.73a2a894f4.webp","ar":5.9417},"nokia":{"src":"a/nokia.bebfc601d3.webp","ar":5.925},"posiva":{"src":"a/posiva.554dd60580.webp","ar":2.3333},"shore":{"src":"a/shore.568fd843fa.webp","ar":0.7166},"siemens":{"src":"a/siemens.51fdd75ee8.webp","ar":6.25},"tvo":{"src":"a/tvo.88ef1ab388.webp","ar":2.0167},"uhelsinki":{"src":"a/uhelsinki.6ef7ef45ca.webp","ar":1.0417},"winwind":{"src":"a/winwind.145e857b4a.webp","ar":3.0667}},m=JJ.media={},k;for(k in i)i[k].src=new URL(i[k].src,document.baseURI).href;for(k in m)m[k]=m[k].src})();
+(function(){var JJ=window.JJ=window.JJ||{},i=JJ.img={"eagle-body":{"src":"a/eagle-body.08d51a508a.webp","ar":0.6452},"eagle-wing":{"src":"a/eagle-wing.d0604ce579.webp","ar":2.4},"flight":{"src":"a/flight.56fa5912e6.webp","ar":0.717},"fortum":{"src":"a/fortum.c50c886669.webp","ar":4.2417},"gates":{"src":"a/gates.6416bb385f.webp","ar":0.7142},"harvard":{"src":"a/harvard.845f7a089d.webp","ar":3.425},"imd":{"src":"a/imd.30f55353b7.webp","ar":2.725},"neste":{"src":"a/neste.73a2a894f4.webp","ar":5.9417},"nokia":{"src":"a/nokia.bebfc601d3.webp","ar":5.925},"posiva":{"src":"a/posiva.554dd60580.webp","ar":2.3333},"shore":{"src":"a/shore.568fd843fa.webp","ar":0.7166},"siemens":{"src":"a/siemens.51fdd75ee8.webp","ar":6.25},"tvo":{"src":"a/tvo.88ef1ab388.webp","ar":2.0167},"uhelsinki":{"src":"a/uhelsinki.6ef7ef45ca.webp","ar":1.0417},"wing-shadow":{"src":"a/wing-shadow.ae5506cf55.webp","ar":1},"wing":{"src":"a/wing.f35edde472.webp","ar":1},"winwind":{"src":"a/winwind.145e857b4a.webp","ar":3.0667}};for(var k in i)i[k].src=new URL(i[k].src,document.baseURI).href})();
 /* sea.js: the open sea behind the lock, the hero and the contact section.
 
    JJ.sea.mount(canvas)        -> { set(state, ms), get(), resize(), pause(on), destroy() }
@@ -1489,34 +1489,21 @@
     var o = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { o.disconnect(); fn(); } }, { rootMargin: m }); o.observe(el);
   }
 
-  /* A priority: three worlds that have nothing in common but the words' place. `art` names a picture in src/img
-     and, where there is one, a film in src/media whose first frame is that picture. */
+  /* A priority. `art` names its picture: `shore` a real photo with mist going through it, `flight` a butterfly that throws the shadow
+     of an eagle, `gates` a passage towards the light. One light for all three: cool mist, a dark foot, one touch of ember.
+     Everything that moves is a transform in profile.css and stands still while the card is out of sight. A tap holds it. */
   function card(it) {
-    var pic = JJ.img && JJ.img[it.art], film = JJ.media && JJ.media[it.art];
-    var li = h('li.card.' + it.art, h('div.art', { 'aria-hidden': 'true' }, pic ? h('img', { src: pic.src, alt: '', loading: 'lazy', decoding: 'async' }) : null, it.art === 'shore' ? h('i.mist') : null, it.art === 'shore' ? h('i.mist.b') : null),
-      h('div.card-t', h('h3', it.title), h('p', it.body)));
-    if (film && 'IntersectionObserver' in window) roll(li, film);
+    var pic = function (n, cls) { var i = JJ.img && JJ.img[n]; return i ? h('img' + (cls || ''), { src: i.src, alt: '', decoding: 'async', draggable: 'false' }) : null; };
+    var art = h('div.art', { 'aria-hidden': 'true' }, pic(it.art, '.ground'));
+    if (it.art === 'shore') art.append(h('i.mist'), h('i.mist.b'));
+    if (it.art === 'gates') art.append(h('i.glow'));
+    if (it.art === 'flight') art.append(
+      h('div.cast', h('div.as-b', pic('wing-shadow', '.l'), pic('wing-shadow', '.r')), h('div.as-e', pic('eagle-wing', '.l'), pic('eagle-wing', '.r'), pic('eagle-body', '.eb'))),
+      h('div.fly', h('div.turn', pic('wing', '.l'), pic('wing', '.r'), h('i.bd'))));
+    var li = h('li.card.' + it.art, art, h('div.card-t', h('h3', it.title), h('p', it.body)));
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { li.classList.toggle('run', e[e.length - 1].isIntersecting); }, { rootMargin: '60px' }).observe(li);
+    li.addEventListener('click', function () { li.classList.toggle('held'); });
     return li;
-  }
-  /* The film is fetched when its card comes near and runs only while the card is seen. A tap, or its button for the keyboard, holds it.
-     Whoever wants less motion or saves data keeps the picture; so does a phone that refuses to play. */
-  function roll(li, src) {
-    var calm = matchMedia('(prefers-reduced-motion:reduce)'), v = null, seen = false, held = false;
-    var b = h('button.hold', { type: 'button', 'aria-pressed': 'false', onclick: function (e) { e.stopPropagation(); hold(); } }, 'Pause film');
-    function run() {
-      if (!v) return;
-      if (seen && !held && !calm.matches && !document.hidden) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
-    }
-    function hold() { held = !held; b.setAttribute('aria-pressed', held); run(); }
-    if (calm.matches || (navigator.connection && navigator.connection.saveData)) return;
-    near(li, function () {
-      v = h('video', { muted: '', playsinline: '', loop: '', preload: 'auto', tabindex: '-1', disablepictureinpicture: '', disableremoteplayback: '' }); v.muted = true;
-      v.addEventListener('playing', function () { v.className = 'on'; });
-      if (/^data:/.test(src)) { var raw = atob(src.split(',')[1]), a = new Uint8Array(raw.length); for (var i = 0; i < raw.length; i++) a[i] = raw.charCodeAt(i); src = URL.createObjectURL(new Blob([a], { type: 'video/mp4' })); }
-      v.src = src; li.querySelector('.art').append(v); li.append(b); li.addEventListener('click', hold); run();
-    }, '700px');
-    new IntersectionObserver(function (e) { seen = e[e.length - 1].intersectionRatio > .35; run(); }, { threshold: [0, .35, .6] }).observe(li);
-    document.addEventListener('visibilitychange', run);
   }
 
   /* The message sheet */

@@ -18,9 +18,9 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url)), SRC = path.join(ROOT, 'src');
 const CSS = ['base', 'lock', 'profile', 'map', 'cv'], JS = ['sea', 'vault', 'lock', 'land', 'map', 'profile', 'day', 'cv', 'main'];
-const MIME = { woff2: 'font/woff2', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', svg: 'image/svg+xml', mp4: 'video/mp4' };
+const MIME = { woff2: 'font/woff2', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', svg: 'image/svg+xml' };
 
-const CSP = ["default-src 'none'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' blob: data:", "font-src 'self'", "media-src 'self' blob:",
+const CSP = ["default-src 'none'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' blob: data:", "font-src 'self'",
   "connect-src 'self' blob: https://api.web3forms.com", "form-action 'none'", "base-uri 'none'"].join('; ');
 const META = `<meta http-equiv="Content-Security-Policy" content="${CSP}">`;
 // Read by hosts like Cloudflare Pages and Netlify. GitHub Pages ignores it, there the meta tag above does the work.
@@ -61,8 +61,8 @@ export function make({ preview = false } = {}) {
     return p;
   };
 
-  const urls = {}, img = {}, font = {}, media = {}; // file name -> address
-  for (const [dir, into] of [['img', img], ['fonts', font], ['media', media]]) {
+  const urls = {}, img = {}, font = {}; // file name -> address
+  for (const [dir, into] of [['img', img], ['fonts', font]]) {
     const d = path.join(SRC, dir);
     for (const f of fs.existsSync(d) ? fs.readdirSync(d).sort() : []) {
       const ext = path.extname(f).slice(1), name = path.basename(f, '.' + ext);
@@ -83,7 +83,7 @@ export function make({ preview = false } = {}) {
     if (!f) throw new Error('CSS asks for a file that is not in src/fonts or src/img: ' + u);
     return `url(${preview ? f : f.replace(/^a\//, '')})`;
   });
-  const images = `(function(){var JJ=window.JJ=window.JJ||{},i=JJ.img=${JSON.stringify(img)},m=JJ.media=${JSON.stringify(media)},k;for(k in i)i[k].src=new URL(i[k].src,document.baseURI).href;for(k in m)m[k]=m[k].src})();\n`;
+  const images = `(function(){var JJ=window.JJ=window.JJ||{},i=JJ.img=${JSON.stringify(img)};for(var k in i)i[k].src=new URL(i[k].src,document.baseURI).href})();\n`;
   const js = images + join('js', JS, 'js').filter(Boolean).map((s) => s.replace(/;?\n$/, ';\n')).join('');
 
   const shellPath = path.join(SRC, 'shell.html');

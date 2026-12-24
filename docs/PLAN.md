@@ -10,7 +10,7 @@ The page is one view over the sea, from morning mist to night. A single line, th
 | Hero | Clear pale morning. The horizon in Joni's sailing photo continues as the drawn horizon across the whole frame |
 | Current role | Paper. Only words and one figure |
 | Seven years abroad | Deep sea. The sun is the dot that travels the map |
-| Priorities | Three worlds of their own: a shore in mist, wooden cubes, a passage of gates |
+| Priorities | Three pictures in one light: a shore in mist, a butterfly with an eagle's shadow, a passage of gates |
 | Track record, outside the role | Paper |
 | Get in touch | Night, the sun just under the horizon |
 
@@ -29,7 +29,7 @@ content/            plain text and originals, never committed
   site.json cv.json files/
 v/                  the same, locked, committed (made by tools/vault.mjs)
 src/shell.html      page skeleton
-src/img, src/media  pictures and films anybody may see (`JJ.img`, `JJ.media`), made by tools/render/
+src/img/            pictures anybody may see (`JJ.img`); tools/render/ made shore, flight, wing, eagle and gates
 src/css/*.css       base, lock, profile, map, cv
 src/js/*.js         sea, vault, lock, land, map, profile, day, cv, main (plain scripts, one global JJ)
 build.mjs           src + v → index.html, a/   (needs no code)

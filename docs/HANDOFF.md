@@ -1,8 +1,8 @@
 # Handoff: start here
 
-Last changed 24 Dec 2026, 14.05 (Paris).
+Last changed 24 Dec 2026, 14.50 (Paris).
 
-**State:** the new site is whole on the branch `redesign` and passes 26 tests in Chrome (16 for the lock, 10 for the site). A design review (12 findings) and a break test (15 faults) are done and mended. The live site (`main`) is untouched. **In work (24 Dec, 14.05):** the three priority cards. Photo card done; the two films are being rendered in `/home/claude/render/` (scripts in `tools/render/`), then go to `src/media/<name>.mp4` with the first frame as `src/img/<name>.webp`.
+**State:** the new site is whole on the branch `redesign` and passes 27 tests in Chrome (16 for the lock, 11 for the site). A design review (12 findings) and a break test (15 faults) are done and mended. The live site (`main`) is untouched. The three priority cards were made anew after that (butterfly and eagle). Nobody works on any file right now.
 
 **Next**
 1. Joonatan tries the private preview on his own iPhone: is the water smooth, does everything fit, is the map smooth?
@@ -33,7 +33,7 @@ Last changed 24 Dec 2026, 14.05 (Paris).
 ```
 npm run build      # src + v → index.html, a/ (needs no code). Always before a push
 npm run check      # nothing private in the commit, build is fresh
-npm test           # 26 tests (Python Playwright, Chrome)
+npm test           # 27 tests (Python Playwright, Chrome)
 npm run unlock     # v/ → content/, needs the code in .pass or SITE_PASS
 npm run lock       # content/ → v/ after editing texts or photos
 npm run preview    # out/preview.html, everything open. Private, never commit

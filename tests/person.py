@@ -22,7 +22,7 @@ SITE = {
                "cities": [{"name": "Oslo", "lat": 59.91, "lon": 10.75}, {"name": "Lyon", "lat": 45.76, "lon": 4.84}, {"name": "Bonn", "lat": 50.73, "lon": 7.1}],
                "legs": [{"year": "2001", "to": "Lyon", "who": "Example A"}, {"year": "2003", "to": "Bonn", "who": "Example B"}, {"year": "2005", "to": "Oslo", "who": "Example C"}],
                "studiedTitle": "Studied", "studied": [["2001", "Course", "School", ""]]},
-    "priorities": {"title": "Three things", "items": [{"art": k, "title": k.title(), "body": T % 5} for k in ("shore", "blocks", "gates")]},
+    "priorities": {"title": "Three things", "items": [{"art": k, "title": k.title(), "body": T % 5} for k in ("shore", "flight", "gates")]},
     "track": {"title": "Earlier", "rows": [["2001–2003", "Tester", "Example Ltd", ["nokia"]]]},
     "outside": {"title": "Outside", "items": [{"title": "Thing", "body": T % 6}]},
     "contact": {"title": "Contact", "reply": "Replies some day.", "email": "test@example.com", "linkedin": ["Profile", "https://example.com/"], "location": "Nowhere", "cv": "The CV", "message": "Message", "reasons": ["One", "Two"]},
