@@ -1,0 +1,6 @@
+# Plain text of the locked pages. Never commit. `node tools/vault.mjs unlock` makes it, `lock` turns it into v/.
+content/
+.pass
+node_modules/
+out/
+tests/shots/
