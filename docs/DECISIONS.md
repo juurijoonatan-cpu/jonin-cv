@@ -26,9 +26,9 @@
 | 24 Dec 2026 | Logos in colour on paper (track record), white on the dark stages | Joonatan asked, 15.39 |
 | 24 Dec 2026 | No message form: email, LinkedIn and the CV are enough | Joonatan, 15.39 |
 | 24 Dec 2026 | The flight goes on to 2025, Olkiluoto, TVO, and the sun rises there | Joonatan, 15.39: 2020 said only Espoo |
+| 24 Dec 2026 | The butterfly and the coin renders are to be replaced, the hand gets a sharper version. Joonatan makes the pictures, prompts in `IMAGES.md` | Joonatan, 16.21: the two do not match the theme; the hand fits but the quality is not high enough |
 
 ## Open, for Joni or Joonatan
 
 - Should the front page be open to everyone, with only the CV locked?
 - Make the repo private, and with it move hosting (GitHub Pages on a free plan needs a public repo)? The old plain CV stays in the public history until then.
-| 24 Dec 2026 | The butterfly and the coin renders are to be replaced, the hand gets a sharper version. Joonatan makes the pictures, prompts in `IMAGES.md` | Joonatan, 16.21: the two do not match the theme; the hand fits but the quality is not high enough |
