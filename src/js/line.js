@@ -35,9 +35,9 @@
 
     function measure(){
       if (dead || !stage.clientHeight) return;
-      V = stage.clientWidth; LONG = V < 700 ? 1.1 : 1.2; END = LONG - (V < 700 ? .38 : .12); IN = V < 700 ? -.2 : -.6; hold.style.setProperty('--long', LONG);
+      V = stage.clientWidth; LONG = V < 700 ? 1.5 : 1.2; END = LONG - (V < 700 ? .5 : .12); IN = V < 700 ? -.2 : -.6; hold.style.setProperty('--long', LONG);
       var fs = parseFloat(getComputedStyle(run).fontSize), last = run.lastChild.offsetWidth, gut = Math.max(28, V * .06, (V - last) / 2);
-      W = run.offsetWidth; soft = fs * 1.5; fit = Math.min(1, (V - 48) / last); tail = run.lastChild.offsetLeft; home = (V - last * fit) / 2 - tail * fit;
+      W = run.offsetWidth; soft = fs * 1.5; fit = Math.min(1, (V - (V < 700 ? 64 : 48)) / last); tail = run.lastChild.offsetLeft; home = (V - last * fit) / 2 - tail * fit;
       letters.forEach(function(l){ l.x = l.e.offsetLeft + l.e.offsetWidth / 2; });
       cards.forEach(function(c){ c.x = c.e.offsetLeft + c.e.offsetWidth / 2; c.fs = fs; });
       edge = stage.firstChild.offsetLeft; from = V * .9; to = Math.min(gut, V - gut - W);
@@ -50,7 +50,7 @@
       /* the light: it waits near the left edge for the first letter, walks across the screen faster than the line goes, and is past the last one when the line has come */
       var q = clamp((pos + .12) / (end + .16), 0, 1), f = V * .2 + (W + soft + to - V * .2) * q - x;
       /* where the last word is wider than the screen, the reader steps back until all of it is there */
-      var e = fit < 1 ? clamp((pos - end) / (LONG - .06 - end), 0, 1) : 0; e = e * e * (3 - 2 * e);
+      var e = fit < 1 ? clamp((pos - end) / (LONG - (V < 700 ? .2 : .06) - end), 0, 1) : 0; e = e * e * (3 - 2 * e);
       run.style.transform = 'translate3d(' + (x + (home - x) * e - edge).toFixed(1) + 'px,0,0)' + (e ? ' scale(' + (1 + (fit - 1) * e).toFixed(4) + ')' : '');
       for (var i = 0; i < letters.length; i++) { var l = letters[i], s = Math.round(clamp((f - l.x) / soft, 0, 1) * STEPS); if (s !== l.s) { l.s = s; l.e.style.color = INK[s]; } }
       cards.forEach(function(c){
@@ -73,8 +73,9 @@
 
     var eye = new IntersectionObserver(function(e){ near = e[e.length - 1].isIntersecting; if (near) { if (!W || V !== stage.clientWidth) measure(); scroll(); } }, { rootMargin: '30% 0px' }); eye.observe(hold);
     addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', measure);
+    var size = window.ResizeObserver && new ResizeObserver(measure); if (size) size.observe(run);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     JJ.line.at = function(){ return { pos: pos, want: want, long: LONG, lit: letters.filter(function(l){ return l.s === STEPS; }).length, all: letters.length, running: !!frame }; };
-    return { destroy: function(){ dead = true; cancelAnimationFrame(frame); eye.disconnect(); removeEventListener('scroll', scroll); removeEventListener('resize', measure); } };
+    return { destroy: function(){ dead = true; cancelAnimationFrame(frame); eye.disconnect(); if (size) size.disconnect(); removeEventListener('scroll', scroll); removeEventListener('resize', measure); } };
   };
 })();

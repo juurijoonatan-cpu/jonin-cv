@@ -1,4 +1,23 @@
 (function(){var JJ=window.JJ=window.JJ||{},i=JJ.img={"coin":{"src":"a/coin.930e3af4e6.webp","ar":3.5769},"coins-after":{"src":"a/coins-after.2637704d1c.webp","ar":0.7143},"coins-sun":{"src":"a/coins-sun.640d3d720f.webp","ar":0.7143},"coins":{"src":"a/coins.59df5b551c.webp","ar":0.7143},"eagle-body":{"src":"a/eagle-body.08d51a508a.webp","ar":0.6452},"eagle-wing":{"src":"a/eagle-wing.d0604ce579.webp","ar":2.4},"earth":{"src":"a/earth.239480d976.webp","ar":2},"essex":{"src":"a/essex.c40ec34647.webp","ar":1.925},"europe":{"src":"a/europe.abeb51ce26.webp","ar":1.1429},"flight":{"src":"a/flight.56fa5912e6.webp","ar":0.717},"fortum-colour":{"src":"a/fortum-colour.a505768302.webp","ar":4.2348},"fortum":{"src":"a/fortum.c50c886669.webp","ar":4.2417},"harvard":{"src":"a/harvard.845f7a089d.webp","ar":3.425},"imd":{"src":"a/imd.30f55353b7.webp","ar":2.725},"lake-sun":{"src":"a/lake-sun.c905542bc0.webp","ar":0.7143},"lake":{"src":"a/lake.d4dc5b380e.webp","ar":0.7143},"line-forest":{"src":"a/line-forest.1aac935671.webp","ar":0.8602},"line-reef":{"src":"a/line-reef.b935535c3b.webp","ar":1.2418},"neste-colour":{"src":"a/neste-colour.42b345813e.webp","ar":5.9437},"neste":{"src":"a/neste.73a2a894f4.webp","ar":5.9417},"nokia-colour":{"src":"a/nokia-colour.386611d40a.webp","ar":5.9242},"nokia":{"src":"a/nokia.bebfc601d3.webp","ar":5.925},"posiva":{"src":"a/posiva.554dd60580.webp","ar":2.3333},"shore-far-sun":{"src":"a/shore-far-sun.77ef83ff94.webp","ar":0.7166},"shore-far":{"src":"a/shore-far.3cc79d181f.webp","ar":0.7166},"shore-mid-sun":{"src":"a/shore-mid-sun.570a6223c2.webp","ar":0.7166},"shore-mid":{"src":"a/shore-mid.8fe91be3d1.webp","ar":0.7166},"shore-near-sun":{"src":"a/shore-near-sun.fa2787f58c.webp","ar":0.7166},"shore-near":{"src":"a/shore-near.6e460c5006.webp","ar":0.7166},"siemens-colour":{"src":"a/siemens-colour.b5a4a9b351.webp","ar":6.25},"siemens":{"src":"a/siemens.51fdd75ee8.webp","ar":6.25},"tvo-colour":{"src":"a/tvo-colour.5acc07a957.webp","ar":2.0198},"tvo":{"src":"a/tvo.88ef1ab388.webp","ar":2.0167},"uhelsinki":{"src":"a/uhelsinki.6ef7ef45ca.webp","ar":1.0417},"valencia":{"src":"a/valencia.59494906ef.webp","ar":1},"wing-shadow":{"src":"a/wing-shadow.ae5506cf55.webp","ar":1},"wing":{"src":"a/wing.e2d0940855.webp","ar":1},"winwind-colour":{"src":"a/winwind-colour.f16d25b5e4.webp","ar":3.0703},"winwind":{"src":"a/winwind.145e857b4a.webp","ar":3.0667}};for(var k in i)i[k].src=new URL(i[k].src,document.baseURI).href;JJ.hand=["a/00.91de9e110e.webp","a/01.154cb94bdd.webp","a/02.10c749d45a.webp","a/03.9011cb5a99.webp","a/04.7ea06ac3c0.webp","a/05.e8ee93f388.webp","a/06.8ce8d903eb.webp","a/07.a96f3f1b07.webp","a/08.cce50a0b39.webp","a/09.f8210090ac.webp","a/10.29529c4e56.webp","a/11.9b91bd50f1.webp","a/12.f17620458e.webp","a/13.0d46115182.webp","a/14.79e70add54.webp","a/15.db2bb2b810.webp","a/16.aaa4d15d71.webp","a/17.835312fba9.webp","a/18.3d3b3e8484.webp","a/19.383c87d719.webp","a/20.4b1367fb92.webp","a/21.a7bfa562a7.webp","a/22.2820365f68.webp","a/23.e1381fd7f1.webp","a/24.b2dd0b3762.webp","a/25.c65057d36e.webp","a/26.5602241dd1.webp","a/27.94042614e0.webp","a/28.efeeff84d4.webp","a/29.bff5f85ff5.webp","a/30.4d1f6ba40c.webp","a/31.af7da2cd25.webp","a/32.67dfa5c9ae.webp","a/33.f393885a13.webp","a/34.d15c876b85.webp","a/35.9793aa7afa.webp","a/36.af269a6bff.webp","a/37.4a3e09b077.webp","a/38.d408b1097b.webp","a/39.af217c96fb.webp","a/40.70fdea0cc5.webp","a/41.fdb16d3b48.webp","a/42.09fc307a47.webp","a/43.743ff7d590.webp","a/44.1c574f0360.webp","a/45.c6318f13fe.webp","a/46.a1e4600212.webp","a/47.7e8036afc6.webp","a/48.e935b2aab3.webp"].map(function(s){return{src:new URL(s,document.baseURI).href}})})();
+/* Some phones and apps make all web text larger (a third larger in Joonatan's), without the page being told. JJ.text measures it: a word on the page against
+   the same word on a canvas, which nobody enlarges, and how long an em has become. A little of it is kept, the rest is taken back, or the big lines run off the screen. Pinching still zooms. */
+(function(){
+  var JJ = window.JJ = window.JJ || {}, root = document.documentElement, KEEP = 1.08;
+  function scale(){
+    var e = document.createElement('span'), c = document.createElement('canvas').getContext('2d'); e.textContent = 'MMMMMMMMMM';
+    e.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;letter-spacing:0;padding-left:1em;font:400 40px monospace'; root.appendChild(e); c.font = '400 40px monospace';
+    var em = parseFloat(getComputedStyle(e).paddingLeft), a = e.getBoundingClientRect().width - em, b = c.measureText(e.textContent).width; e.remove(); return a && b ? Math.max(a / b, em / 40) : 1;
+  }
+  function adjust(v){ root.style.setProperty('-webkit-text-size-adjust', v); root.style.setProperty('text-size-adjust', v); }
+  function fit(){
+    if (!matchMedia('(pointer:coarse)').matches) return 1;
+    adjust(JJ.asked || '100%'); root.style.removeProperty('--tz'); var f = scale(), want = Math.min(f, KEEP); if (f < KEEP + .02) return f;
+    adjust((parseFloat(JJ.asked || 100) * want / f).toFixed(2) + '%');
+    if (Math.abs(scale() - want) > .05) { adjust(JJ.asked || '100%'); root.style.setProperty('--tz', (want / f).toFixed(3)); }      // this browser does not listen: the sizes themselves give way
+    return f;
+  }
+  if (window.__NOFIT) return; JJ.text = fit(); addEventListener('pageshow', function(){ JJ.text = fit(); }); document.addEventListener('visibilitychange', function(){ if (document.hidden) return; var was = JJ.text; JJ.text = fit(); if (Math.abs(was - JJ.text) > .02) dispatchEvent(new Event('resize')); });
+})();
 /* sea.js: the open sea behind the lock, the hero and the contact section.
 
    JJ.sea.mount(canvas)        -> { set(state, ms), get(), resize(), pause(on), destroy() }
@@ -1102,7 +1121,7 @@
     var stage = h('div', 'map-stage'), cv = h('canvas', 'map-earth'), words = h('div', 'map-words'); cv.setAttribute('aria-hidden', 'true');
     el.classList.add('map'); el.style.setProperty('--long', long.toFixed(3));
     var studied = h('div', 'map-studied map-p', [h('h2', '', abroad.studiedTitle), h('ul', 'map-places', abroad.studied.map(function(s, i){
-      var mark = s[3] && JJ.logoFor ? JJ.logoFor(s[3]) : null, li = h('li', 'map-place', [h('span', 'map-mark', mark || h('b', '', s[2].split(',')[0])), h('span', 'map-where', [h('strong', '', s[0]), ' ', s[1]]), h('span', 'map-what', s[2])]);
+      var mark = s[3] && JJ.logoFor ? JJ.logoFor(s[3]) : null, li = h('li', 'map-place', [h('span', 'map-mark', mark || h('b', '', s[2].split(',')[0])), h('span', 'map-where', [h('strong', '', s[0]), ' ', s[1]]), h('span', 'map-what', s[2].replace(/^[^,]+/, function(n){ return n.replace(/ /g, '\u00a0'); }))]);
       li.style.setProperty('--i', i); return li;
     }))]);
     var intro = h('div', 'map-text map-p', [h('h2', '', abroad.title), h('p', 'map-lead', abroad.lead), h('p', 'map-body', abroad.body)]);
@@ -1140,7 +1159,7 @@
       wide = innerWidth >= 960 && innerHeight >= 560; poses = [];
       var tall = innerHeight > innerWidth, z = wide ? 1 : tall ? 1.32 : 1.1, side = wide || !tall;
       function pose(v, up, lean, look, day, ox, oy, at, past, road, dawn){ poses.push([v[0], v[1], v[2], Math.log(up), lean, look, day, side ? ox : 0, side ? oy : tall ? .32 : .2, at, past, road, dawn]); }
-      if (side) pose(vec(46, -31), 2.14, 0, 0, .8, .43, -.02, 0, 1, 0, 0); else { pose(vec(45, -31), 3.5, 0, 0, .8, 0, 0, 0, 1, 0, 0); poses[0][OY] = .60; }
+      if (side) pose(vec(46, -31), 2.14, 0, 0, .8, .43, -.02, 0, 1, 0, 0); else { pose(vec(45, -31), 3.9, 0, 0, .8, 0, 0, 0, 1, 0, 0); poses[0][OY] = .66; }
       pose(vec(50, 13), side ? 1.05 : 1.45, 24, 8, .7, .34, -.1, 0, 0, 1, 0);
       var looks = [[.40, 48, 16, .6], [.30, 50, 2, .55], [.36, 50, 22, .6], [.50, 46, 34, .7]];
       legs.forEach(function(l, i){ var end = i === last - 1, k = end ? [.44, 58, 78, 1] : looks[i % looks.length]; pose(route[i + 1], k[0] * z, k[1], k[2], k[3], end ? .22 : .30, end ? -.24 : -.06, i + 1, 0, 1, end ? 1 : 0); });
@@ -1235,7 +1254,7 @@
       if (!quick && t - saidAt < 320) { later = setTimeout(say, 330 - (t - saidAt)); return; }
       var was = shown; shown = c; saidAt = t;
       panels.forEach(function(n, i){ n.classList.toggle('on', i === c); n.classList.toggle('was', i === was); n.classList.toggle('gone', i < c); });
-      wheels.forEach(function(w){ var i = clamp(c - 2, 0, last - 1); w.strip.style.transform = 'translate3d(0,' + (c < 2 ? 0 : -1.2 * w.at[i]) + 'em,0)'; if (c >= 2) w.el.style.transform = 'translate3d(' + spot(i, wheels.indexOf(w)) + 'em,0,0)'; });
+      wheels.forEach(function(w){ var i = clamp(c - 2, 0, last - 1); w.strip.style.transform = 'translate3d(0,' + (c < 2 ? 0 : -1.2 * w.at[i]) + 'em,0)'; if (c >= 2) w.el.style.transform = 'translate3d(' + spot(i, wheels.indexOf(w)) + 'px,0,0)'; });
       roll.classList.toggle('in', c >= 2 && was < 2);
     }
     function go(c){
@@ -1270,10 +1289,13 @@
 
     /* ── the only place that measures the page ── */
     var em = null;
-    function spot(i, d){ var x = 0; for (var k = 0; k < d; k++) x += em ? em[legs[i].year.charAt(k)] : .55; return (x || 0).toFixed(4); }
-    function digits(){
-      var box = h('b', ''), out = {}, px = parseFloat(getComputedStyle(roll).fontSize) || 1; box.style.cssText = 'position:absolute;visibility:hidden'; roll.appendChild(box);
-      '0123456789'.split('').forEach(function(c){ box.textContent = c; out[c] = box.getBoundingClientRect().width / px; }); box.remove(); em = out;
+    function spot(i, d){ var x = 0; for (var k = 0; k < d; k++) x += em ? em[legs[i].year.charAt(k)] : 0; return (x || 0).toFixed(2); }
+    function digits(again){
+      if (!again) roll.style.removeProperty('--fit');
+      var box = h('b', ''), out = {}; box.style.cssText = 'position:absolute;visibility:hidden'; roll.appendChild(box);
+      '0123456789'.split('').forEach(function(c){ box.textContent = c; out[c] = box.getBoundingClientRect().width; }); box.remove(); em = out;
+      var full = Math.max.apply(null, legs.map(function(l, i){ return +spot(i, 4); })), have = intro.clientWidth;      // a phone may enlarge the text: the year never leaves the margins
+      if (!wide && !again && full > have) { roll.style.setProperty('--fit', (have / full).toFixed(4)); digits(true); }
     }
     function size(){
       if (dead) return; var w = stage.clientWidth, ht = stage.clientHeight; if (!w || !ht) return;
@@ -1281,7 +1303,7 @@
       top = el.getBoundingClientRect().top + scrollY; plan(); digits(); sharpness();
       if (inside) scrollTo({ top: top + held * H, behavior: 'instant' });      // a turned phone stays in its chapter
       /* the years stand as far apart as they were, as long as a finger has room between them */
-      var room = years.clientWidth - items[last].offsetWidth, from = +legs[0].year, all = +legs[last - 1].year - from || 1, true_ = legs.map(function(l){ return (+l.year - from) / all; }), k = 1, least = wide ? 84 : 47;
+      var room = years.clientWidth - items[last].offsetWidth - (parseFloat(getComputedStyle(items[last]).marginLeft) || 0), from = +legs[0].year, all = +legs[last - 1].year - from || 1, true_ = legs.map(function(l){ return (+l.year - from) / all; }), k = 1, least = wide ? 84 : 47;
       for (; k > 0; k -= .05) { for (var i = 1, ok = true; i < last; i++) if ((k * (true_[i] - true_[i - 1]) + (1 - k) / (last - 1)) * room < least) ok = false; if (ok) break; }
       k = Math.max(0, k); place = legs.map(function(l, i){ return last < 2 ? 0 : k * true_[i] + (1 - k) * i / (last - 1); });
       items.slice(1).forEach(function(b, i){ b.style.transform = 'translate3d(' + (place[i] * room).toFixed(1) + 'px,0,0)'; }); years.style.setProperty('--room', room + 'px');
@@ -1406,9 +1428,9 @@
 
     function measure(){
       if (dead || !stage.clientHeight) return;
-      V = stage.clientWidth; LONG = V < 700 ? 1.1 : 1.2; END = LONG - (V < 700 ? .38 : .12); IN = V < 700 ? -.2 : -.6; hold.style.setProperty('--long', LONG);
+      V = stage.clientWidth; LONG = V < 700 ? 1.5 : 1.2; END = LONG - (V < 700 ? .5 : .12); IN = V < 700 ? -.2 : -.6; hold.style.setProperty('--long', LONG);
       var fs = parseFloat(getComputedStyle(run).fontSize), last = run.lastChild.offsetWidth, gut = Math.max(28, V * .06, (V - last) / 2);
-      W = run.offsetWidth; soft = fs * 1.5; fit = Math.min(1, (V - 48) / last); tail = run.lastChild.offsetLeft; home = (V - last * fit) / 2 - tail * fit;
+      W = run.offsetWidth; soft = fs * 1.5; fit = Math.min(1, (V - (V < 700 ? 64 : 48)) / last); tail = run.lastChild.offsetLeft; home = (V - last * fit) / 2 - tail * fit;
       letters.forEach(function(l){ l.x = l.e.offsetLeft + l.e.offsetWidth / 2; });
       cards.forEach(function(c){ c.x = c.e.offsetLeft + c.e.offsetWidth / 2; c.fs = fs; });
       edge = stage.firstChild.offsetLeft; from = V * .9; to = Math.min(gut, V - gut - W);
@@ -1421,7 +1443,7 @@
       /* the light: it waits near the left edge for the first letter, walks across the screen faster than the line goes, and is past the last one when the line has come */
       var q = clamp((pos + .12) / (end + .16), 0, 1), f = V * .2 + (W + soft + to - V * .2) * q - x;
       /* where the last word is wider than the screen, the reader steps back until all of it is there */
-      var e = fit < 1 ? clamp((pos - end) / (LONG - .06 - end), 0, 1) : 0; e = e * e * (3 - 2 * e);
+      var e = fit < 1 ? clamp((pos - end) / (LONG - (V < 700 ? .2 : .06) - end), 0, 1) : 0; e = e * e * (3 - 2 * e);
       run.style.transform = 'translate3d(' + (x + (home - x) * e - edge).toFixed(1) + 'px,0,0)' + (e ? ' scale(' + (1 + (fit - 1) * e).toFixed(4) + ')' : '');
       for (var i = 0; i < letters.length; i++) { var l = letters[i], s = Math.round(clamp((f - l.x) / soft, 0, 1) * STEPS); if (s !== l.s) { l.s = s; l.e.style.color = INK[s]; } }
       cards.forEach(function(c){
@@ -1444,9 +1466,10 @@
 
     var eye = new IntersectionObserver(function(e){ near = e[e.length - 1].isIntersecting; if (near) { if (!W || V !== stage.clientWidth) measure(); scroll(); } }, { rootMargin: '30% 0px' }); eye.observe(hold);
     addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', measure);
+    var size = window.ResizeObserver && new ResizeObserver(measure); if (size) size.observe(run);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     JJ.line.at = function(){ return { pos: pos, want: want, long: LONG, lit: letters.filter(function(l){ return l.s === STEPS; }).length, all: letters.length, running: !!frame }; };
-    return { destroy: function(){ dead = true; cancelAnimationFrame(frame); eye.disconnect(); removeEventListener('scroll', scroll); removeEventListener('resize', measure); } };
+    return { destroy: function(){ dead = true; cancelAnimationFrame(frame); eye.disconnect(); if (size) size.disconnect(); removeEventListener('scroll', scroll); removeEventListener('resize', measure); } };
   };
 })();
 /* AI: a robot hand holds a small sun. The reader's scroll opens it, and the sun rises.
@@ -1458,7 +1481,7 @@
 
   JJ.ai = function(el, data){
     var h = JJ.h, still = matchMedia('(prefers-reduced-motion:reduce)'), F = JJ.hand || [], n = F.length;
-    var cv = h('canvas.ai-hand', { width: innerWidth < 700 ? 910 : 1300, height: innerWidth < 700 ? 630 : 900, 'aria-hidden': 'true' }), g = cv.getContext('2d'), fig = null;
+    var cv = h('canvas.ai-hand', { width: innerWidth < 700 ? 1040 : 1300, height: innerWidth < 700 ? 720 : 900, 'aria-hidden': 'true' }), g = cv.getContext('2d'), fig = null;
     var beats = data.beats.map(function(b, i){
       var big = null;
       if (b.count) { fig = h('span', { 'aria-hidden': 'true' }, String(b.count[1])); big = h('p.ai-fig', h('span.unseen', b.count[0] + ' to ' + b.count[1] + '%'), fig, h('span.ai-pc', { 'aria-hidden': 'true' }, '%')); }
@@ -1593,7 +1616,7 @@
     var img = h('img', { alt: s.hero.photoAlt, width: 1100, height: 1001, draggable: 'false' });
     load(img, data, s.hero.photo);
     at.hero.append(
-      h('div.h-top', h('h1', s.hero.title), h('p', s.hero.lines[0], h('br'), s.hero.lines[1])),
+      h('div.h-top', h('h1', s.hero.title), h('p', s.hero.lines[0], h('br'), s.hero.lines[1].replace(' and ', ' and\u00a0'))),
       h('div.h-photo', h('div.h-pic', img), h('span.h-note', s.hero.note)),
       h('p.h-intro', s.hero.intro),
       h('div.notch', JJ.goBtn('The CV', { onclick: cv }))
@@ -1661,7 +1684,7 @@
       var setting = function (top, high, H, W) {
         if (!n || top > H) return;
         var p = calm.matches ? 1 : Math.min(1, Math.max(0, ((H - top) / Math.min(high, H) - .35) / .65)), t = nightState(W);
-        t.sun = .13 - .23 * p; t.night = .62 + .38 * p; t.warm = 1 - p; n.set(t, 0);
+        t.sun = .13 - (innerWidth < 760 ? .125 : .23) * p; t.night = .62 + .38 * p; t.warm = 1 - p; n.set(t, 0);
       };
       new IntersectionObserver(function (e) {
         if (e[0].isIntersecting && !n) try { n = JJ.sea.mount(night, { lazy: true }); n.set(nightState(innerWidth), 0); JJ.track(touch, setting); addEventListener('resize', n.resize); } catch (x) { return; }
@@ -1674,7 +1697,7 @@
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) { p.append(text); return p; }
     var w = text.split(' ').map(function (t, i) { var e = h('span', t); if (i) p.append(' '); p.append(e); return e; }), was = [];
     p.classList.add('lit'); JJ.track(p, function (top, high, H) {
-      var k = (H * .86 - top) / (H * .34 + high) * (w.length + 6);
+      var k = (innerWidth < 760 ? (H * .92 - top) / (H * .12 + high) : (H * .86 - top) / (H * .34 + high)) * (w.length + 6);
       w.forEach(function (e, i) { var o = Math.round(Math.max(0, Math.min(1, (k - i) / 6)) * 30) / 30; if (was[i] !== o) { was[i] = o; e.style.color = o === 1 ? '' : 'rgba(16,24,29,' + (.17 + .83 * o).toFixed(3) + ')'; } });
     });
     return p;
@@ -1684,7 +1707,7 @@
     img.style.visibility = 'hidden'; img.decoding = 'async';
     data.url(name).then(function (u) { var show = function () { img.style.visibility = ''; }; img.src = u; if (img.decode) img.decode().then(show, show); else show(); }, function () { addEventListener('online', function () { load(img, data, name); }, { once: true }); });
   }
-  function nightState(W) { return { horizon: W < 760 ? .5 : .56, sun: -.1, sunX: W < 760 ? .72 : .74, mist: .1, night: 1 }; }
+  function nightState(W) { return { horizon: W < 760 ? .45 : .56, sun: -.1, sunX: W < 760 ? .72 : .74, mist: .1, night: 1 }; }
   function near(el, fn, m) {
     var o = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { o.disconnect(); fn(); } }, { rootMargin: m }); o.observe(el);
   }

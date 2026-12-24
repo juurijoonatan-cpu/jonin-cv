@@ -2,7 +2,7 @@
 
 Last changed 24 Dec 2026, 17.35 (Paris).
 
-**State:** the new site is whole on the branch `redesign` and has 29 tests in Chrome (16 for the lock, 13 for the site, all passed on 24 Dec 2026, 17.30). A design review (12 findings) and a break test (15 faults) are done and mended. The live site (`main`) is untouched. After that: new priority cards (shore, butterfly and eagle, coins), shore and lake in mist, coins in the snow, one sentence that walks across the screen (`line.*`), the map became a flight over the Earth at night, the CV went back to the old layout, a robot hand for AI, colour logos, a contact part without a form. Nobody works on any file right now.
+**State:** the new site is whole on the branch `redesign` and has 30 tests in Chrome (16 for the lock, 13 for the site, all passed on 24 Dec 2026, 17.30). A design review (12 findings) and a break test (15 faults) are done and mended. The live site (`main`) is untouched. After that: new priority cards (shore, butterfly and eagle, coins), shore and lake in mist, coins in the snow, one sentence that walks across the screen (`line.*`), the map became a flight over the Earth at night, the CV went back to the old layout, a robot hand for AI, colour logos, a contact part without a form. Nobody works on any file right now.
 
 **Next**
 0. **The family photo is in**, behind three words of the first text of "Outside the role" (`hidden()` in `profile.js`, `"hide"` on that item, file in `content/files/`). The family has said yes (Joonatan, 24 Dec 2026, 17.37). To take it out: remove `hide` and the file, then lock.
@@ -25,6 +25,7 @@ Last changed 24 Dec 2026, 17.35 (Paris).
 | Sea and lights | `sea.js` | done. Not tested: speed on a real phone |
 | Vault, lock, build, checks | `tools/vault.mjs`, `tools/check.mjs`, `vault.js`, `lock.*`, `build.mjs`, `tests/` | done |
 | Earth and the flight | `map.*`, `tools/render/earth.py` | done, looked at in 6 sizes. Not tested: speed on a real phone |
+| The phone | `phone.css`, `phone.js` | done, looked at in Chrome at 402, 375 and 320, with normal and 1.3 times larger text |
 | Walking sentence, the drop beside its text | `line.*`, `drop.js` | done, looked at at 390, 820 and 1440 |
 | Priority cards | `card()`, `flight()`, `coins()` in `profile.js`, `tools/render/lake.py`, `coins.py` | done, looked at at 390 and 1440 |
 | AI, the hand | `ai.*`, `src/hand/`, `tools/render/hand_film.py`, `sharpen.py` (`hand.py` is the old render) | done, looked at at 390 and 1440. Not tested: speed on a real phone |

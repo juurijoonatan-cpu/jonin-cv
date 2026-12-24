@@ -150,7 +150,7 @@
     var stage = h('div', 'map-stage'), cv = h('canvas', 'map-earth'), words = h('div', 'map-words'); cv.setAttribute('aria-hidden', 'true');
     el.classList.add('map'); el.style.setProperty('--long', long.toFixed(3));
     var studied = h('div', 'map-studied map-p', [h('h2', '', abroad.studiedTitle), h('ul', 'map-places', abroad.studied.map(function(s, i){
-      var mark = s[3] && JJ.logoFor ? JJ.logoFor(s[3]) : null, li = h('li', 'map-place', [h('span', 'map-mark', mark || h('b', '', s[2].split(',')[0])), h('span', 'map-where', [h('strong', '', s[0]), ' ', s[1]]), h('span', 'map-what', s[2])]);
+      var mark = s[3] && JJ.logoFor ? JJ.logoFor(s[3]) : null, li = h('li', 'map-place', [h('span', 'map-mark', mark || h('b', '', s[2].split(',')[0])), h('span', 'map-where', [h('strong', '', s[0]), ' ', s[1]]), h('span', 'map-what', s[2].replace(/^[^,]+/, function(n){ return n.replace(/ /g, '\u00a0'); }))]);
       li.style.setProperty('--i', i); return li;
     }))]);
     var intro = h('div', 'map-text map-p', [h('h2', '', abroad.title), h('p', 'map-lead', abroad.lead), h('p', 'map-body', abroad.body)]);
@@ -188,7 +188,7 @@
       wide = innerWidth >= 960 && innerHeight >= 560; poses = [];
       var tall = innerHeight > innerWidth, z = wide ? 1 : tall ? 1.32 : 1.1, side = wide || !tall;
       function pose(v, up, lean, look, day, ox, oy, at, past, road, dawn){ poses.push([v[0], v[1], v[2], Math.log(up), lean, look, day, side ? ox : 0, side ? oy : tall ? .32 : .2, at, past, road, dawn]); }
-      if (side) pose(vec(46, -31), 2.14, 0, 0, .8, .43, -.02, 0, 1, 0, 0); else { pose(vec(45, -31), 3.5, 0, 0, .8, 0, 0, 0, 1, 0, 0); poses[0][OY] = .60; }
+      if (side) pose(vec(46, -31), 2.14, 0, 0, .8, .43, -.02, 0, 1, 0, 0); else { pose(vec(45, -31), 3.9, 0, 0, .8, 0, 0, 0, 1, 0, 0); poses[0][OY] = .66; }
       pose(vec(50, 13), side ? 1.05 : 1.45, 24, 8, .7, .34, -.1, 0, 0, 1, 0);
       var looks = [[.40, 48, 16, .6], [.30, 50, 2, .55], [.36, 50, 22, .6], [.50, 46, 34, .7]];
       legs.forEach(function(l, i){ var end = i === last - 1, k = end ? [.44, 58, 78, 1] : looks[i % looks.length]; pose(route[i + 1], k[0] * z, k[1], k[2], k[3], end ? .22 : .30, end ? -.24 : -.06, i + 1, 0, 1, end ? 1 : 0); });
@@ -283,7 +283,7 @@
       if (!quick && t - saidAt < 320) { later = setTimeout(say, 330 - (t - saidAt)); return; }
       var was = shown; shown = c; saidAt = t;
       panels.forEach(function(n, i){ n.classList.toggle('on', i === c); n.classList.toggle('was', i === was); n.classList.toggle('gone', i < c); });
-      wheels.forEach(function(w){ var i = clamp(c - 2, 0, last - 1); w.strip.style.transform = 'translate3d(0,' + (c < 2 ? 0 : -1.2 * w.at[i]) + 'em,0)'; if (c >= 2) w.el.style.transform = 'translate3d(' + spot(i, wheels.indexOf(w)) + 'em,0,0)'; });
+      wheels.forEach(function(w){ var i = clamp(c - 2, 0, last - 1); w.strip.style.transform = 'translate3d(0,' + (c < 2 ? 0 : -1.2 * w.at[i]) + 'em,0)'; if (c >= 2) w.el.style.transform = 'translate3d(' + spot(i, wheels.indexOf(w)) + 'px,0,0)'; });
       roll.classList.toggle('in', c >= 2 && was < 2);
     }
     function go(c){
@@ -318,10 +318,13 @@
 
     /* ── the only place that measures the page ── */
     var em = null;
-    function spot(i, d){ var x = 0; for (var k = 0; k < d; k++) x += em ? em[legs[i].year.charAt(k)] : .55; return (x || 0).toFixed(4); }
-    function digits(){
-      var box = h('b', ''), out = {}, px = parseFloat(getComputedStyle(roll).fontSize) || 1; box.style.cssText = 'position:absolute;visibility:hidden'; roll.appendChild(box);
-      '0123456789'.split('').forEach(function(c){ box.textContent = c; out[c] = box.getBoundingClientRect().width / px; }); box.remove(); em = out;
+    function spot(i, d){ var x = 0; for (var k = 0; k < d; k++) x += em ? em[legs[i].year.charAt(k)] : 0; return (x || 0).toFixed(2); }
+    function digits(again){
+      if (!again) roll.style.removeProperty('--fit');
+      var box = h('b', ''), out = {}; box.style.cssText = 'position:absolute;visibility:hidden'; roll.appendChild(box);
+      '0123456789'.split('').forEach(function(c){ box.textContent = c; out[c] = box.getBoundingClientRect().width; }); box.remove(); em = out;
+      var full = Math.max.apply(null, legs.map(function(l, i){ return +spot(i, 4); })), have = intro.clientWidth;      // a phone may enlarge the text: the year never leaves the margins
+      if (!wide && !again && full > have) { roll.style.setProperty('--fit', (have / full).toFixed(4)); digits(true); }
     }
     function size(){
       if (dead) return; var w = stage.clientWidth, ht = stage.clientHeight; if (!w || !ht) return;
@@ -329,7 +332,7 @@
       top = el.getBoundingClientRect().top + scrollY; plan(); digits(); sharpness();
       if (inside) scrollTo({ top: top + held * H, behavior: 'instant' });      // a turned phone stays in its chapter
       /* the years stand as far apart as they were, as long as a finger has room between them */
-      var room = years.clientWidth - items[last].offsetWidth, from = +legs[0].year, all = +legs[last - 1].year - from || 1, true_ = legs.map(function(l){ return (+l.year - from) / all; }), k = 1, least = wide ? 84 : 47;
+      var room = years.clientWidth - items[last].offsetWidth - (parseFloat(getComputedStyle(items[last]).marginLeft) || 0), from = +legs[0].year, all = +legs[last - 1].year - from || 1, true_ = legs.map(function(l){ return (+l.year - from) / all; }), k = 1, least = wide ? 84 : 47;
       for (; k > 0; k -= .05) { for (var i = 1, ok = true; i < last; i++) if ((k * (true_[i] - true_[i - 1]) + (1 - k) / (last - 1)) * room < least) ok = false; if (ok) break; }
       k = Math.max(0, k); place = legs.map(function(l, i){ return last < 2 ? 0 : k * true_[i] + (1 - k) * i / (last - 1); });
       items.slice(1).forEach(function(b, i){ b.style.transform = 'translate3d(' + (place[i] * room).toFixed(1) + 'px,0,0)'; }); years.style.setProperty('--room', room + 'px');

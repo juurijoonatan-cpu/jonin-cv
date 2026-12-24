@@ -78,7 +78,7 @@
     var img = h('img', { alt: s.hero.photoAlt, width: 1100, height: 1001, draggable: 'false' });
     load(img, data, s.hero.photo);
     at.hero.append(
-      h('div.h-top', h('h1', s.hero.title), h('p', s.hero.lines[0], h('br'), s.hero.lines[1])),
+      h('div.h-top', h('h1', s.hero.title), h('p', s.hero.lines[0], h('br'), s.hero.lines[1].replace(' and ', ' and\u00a0'))),
       h('div.h-photo', h('div.h-pic', img), h('span.h-note', s.hero.note)),
       h('p.h-intro', s.hero.intro),
       h('div.notch', JJ.goBtn('The CV', { onclick: cv }))
@@ -146,7 +146,7 @@
       var setting = function (top, high, H, W) {
         if (!n || top > H) return;
         var p = calm.matches ? 1 : Math.min(1, Math.max(0, ((H - top) / Math.min(high, H) - .35) / .65)), t = nightState(W);
-        t.sun = .13 - .23 * p; t.night = .62 + .38 * p; t.warm = 1 - p; n.set(t, 0);
+        t.sun = .13 - (innerWidth < 760 ? .125 : .23) * p; t.night = .62 + .38 * p; t.warm = 1 - p; n.set(t, 0);
       };
       new IntersectionObserver(function (e) {
         if (e[0].isIntersecting && !n) try { n = JJ.sea.mount(night, { lazy: true }); n.set(nightState(innerWidth), 0); JJ.track(touch, setting); addEventListener('resize', n.resize); } catch (x) { return; }
@@ -159,7 +159,7 @@
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) { p.append(text); return p; }
     var w = text.split(' ').map(function (t, i) { var e = h('span', t); if (i) p.append(' '); p.append(e); return e; }), was = [];
     p.classList.add('lit'); JJ.track(p, function (top, high, H) {
-      var k = (H * .86 - top) / (H * .34 + high) * (w.length + 6);
+      var k = (innerWidth < 760 ? (H * .92 - top) / (H * .12 + high) : (H * .86 - top) / (H * .34 + high)) * (w.length + 6);
       w.forEach(function (e, i) { var o = Math.round(Math.max(0, Math.min(1, (k - i) / 6)) * 30) / 30; if (was[i] !== o) { was[i] = o; e.style.color = o === 1 ? '' : 'rgba(16,24,29,' + (.17 + .83 * o).toFixed(3) + ')'; } });
     });
     return p;
@@ -169,7 +169,7 @@
     img.style.visibility = 'hidden'; img.decoding = 'async';
     data.url(name).then(function (u) { var show = function () { img.style.visibility = ''; }; img.src = u; if (img.decode) img.decode().then(show, show); else show(); }, function () { addEventListener('online', function () { load(img, data, name); }, { once: true }); });
   }
-  function nightState(W) { return { horizon: W < 760 ? .5 : .56, sun: -.1, sunX: W < 760 ? .72 : .74, mist: .1, night: 1 }; }
+  function nightState(W) { return { horizon: W < 760 ? .45 : .56, sun: -.1, sunX: W < 760 ? .72 : .74, mist: .1, night: 1 }; }
   function near(el, fn, m) {
     var o = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { o.disconnect(); fn(); } }, { rootMargin: m }); o.observe(el);
   }

@@ -92,7 +92,7 @@ def the_flight_says_every_place(b, c):
             while was != p.evaluate("scrollY"): was = p.evaluate("scrollY"); p.wait_for_timeout(400)
         still(); assert at("chapter") == at("target") == 3; p.keyboard.press("ArrowRight"); until(lambda: at("chapter") == 4 and at("on") == 4, 30); still()
         for i, t in enumerate(("Studied", "Some years away", "2001", "2003", "2005")): p.evaluate("i=>JJ.map.at(i)", i); assert p.locator(".map-p.on").count() == 1 and t in on() and at("chapter") == i and not at("moving"), (i, on(), p.evaluate("JJ.map.at()"))
-        assert all(q["width"] >= 43.5 and q["height"] >= 44 for q in (p.locator(".map-go").nth(i).bounding_box() for i in range(4))); assert not err, err; x.close()
+        assert all(q[0] >= 43.5 and q[1] >= 44 for q in p.evaluate("[...document.querySelectorAll('.map-go')].map(e=>{let r=e.getBoundingClientRect(),a=parseFloat(getComputedStyle(e,'::after').right)||0;return [r.width-Math.min(0,a),r.height]})"));      # the last one's finger room is an ::after assert not err, err; x.close()
 
 
 @test
@@ -111,6 +111,18 @@ def the_line_walks_and_lights(b, c):
         go(.1); assert at("lit") == seen[1][0]      # and back again
         assert p.locator(".line-say .unseen").text_content() == one and p.locator(".line-run").get_attribute("aria-hidden") == "true"
         p.emulate_media(media="print"); assert p.evaluate("[...document.querySelectorAll('.line-w>span')].every(e=>getComputedStyle(e).color==='rgb(0, 0, 0)')&&!document.querySelector('.line-pic').offsetWidth&&document.querySelector('.line-run').offsetWidth<=innerWidth"); assert not err, err; x.close()
+
+
+@test
+def larger_text_still_fits_a_phone(b, c):
+    for big in (False, True):      # as some phones and apps enlarge all text by a third, and nothing the page says about it is heard
+        for w, h in ((402, 758), (320, 568)):
+            x = b.new_context(viewport={"width": w, "height": h}, has_touch=True, is_mobile=True); p = x.new_page(); err = []; p.on("pageerror", lambda e: err.append(str(e)))
+            if big: p.route("**/a/*.css", lambda r: (lambda q: r.fulfill(response=q, body=q.text() + "html{-webkit-text-size-adjust:130%!important;text-size-adjust:130%!important}"))(r.fetch()))
+            p.goto(c.url + "#k=" + c.code); p.wait_for_selector("#hero h1"); p.wait_for_timeout(4500)
+            assert (p.evaluate("JJ.text") > 1.25) == big, p.evaluate("JJ.text"); assert p.evaluate("document.documentElement.scrollWidth") <= w
+            q = p.locator("#hero h1").bounding_box(); assert p.evaluate("(()=>{let r=document.createRange();r.selectNodeContents(document.querySelector('#hero h1'));return r.getBoundingClientRect().right})()") <= w - 10, (w, big, q)
+            assert not err, err; x.close()
 
 
 @test

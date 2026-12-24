@@ -10,7 +10,7 @@
   --edge:clamp(10px,1.1vw,16px);
   --top:calc(var(--edge) + env(safe-area-inset-top,0px));   /* the frame begins under a phone's clock or an app's bar */
   --gut:max(clamp(22px,5.4vw,88px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
-  --t-giant:clamp(60px,12.4vw,196px);--t-title:clamp(40px,6vw,92px);--t-lead:clamp(24px,2.7vw,40px);--t-item:clamp(21px,1.75vw,26px);--t-body:clamp(17px,1.3vw,20px);--t-small:15px;
+  --t-giant:calc(clamp(60px,12.4vw,196px)*var(--tz,1));--t-title:calc(clamp(40px,6vw,92px)*var(--tz,1));--t-lead:calc(clamp(24px,2.7vw,40px)*var(--tz,1));--t-item:calc(clamp(21px,1.75vw,26px)*var(--tz,1));--t-body:calc(clamp(17px,1.3vw,20px)*var(--tz,1));--t-small:calc(15px*var(--tz,1));
   --out:cubic-bezier(.16,1,.3,1);--soft:cubic-bezier(.3,.1,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -99,7 +99,7 @@ html[data-open=no]{overflow:hidden}
 @media(max-width:759px){
   .lk{padding-left:var(--edge);padding-right:var(--edge)}
   .lk-top{padding-top:clamp(66px,9.5svh,92px);padding-left:var(--gut);padding-right:var(--gut)}
-  .lk-top h1{font-size:min(19.6vw,13svh)}
+  .lk-top h1{font-size:calc(min(19.6vw,13svh)*var(--tz,1))}
   .lk-top p{margin-top:14px;font-size:clamp(18px,5vw,21px)}
   .lk-card{width:100%;margin:auto 0 0}
 }
@@ -605,4 +605,275 @@ html:has(#cv[hidden])::view-transition-new(root){mix-blend-mode:normal;animation
   .cv h2,.cv h3,.cv-fig,.cv-role .cv-muted:not(:last-child),.cv-stat:not(:last-child){break-after:avoid}
   .cv-experience{break-before:page}
   .cv-points li,.cv-qual,.cv-stat,.cv-boxes li,.cv-head,.cv-summary,.cv-projects,.cv-expertise,.cv-education,.cv-boards,.cv-tools{break-inside:avoid}
+}
+/* The phone, section by section. Last in the line, so it has the last word. Looked at at 402 px, with the text as it is and a third larger */
+
+/* ---- hero ---- */
+/* The first screen. The photo takes the height the words leave, so nothing is empty and nothing runs over.
+   object-position keeps the photo's horizon at the same share of its box however it is cropped: the drawn sea goes on from it. */
+@media screen and (max-width:759px){
+  #stage,#hero{min-height:100svh}
+  #hero{--in:calc(100vw - 2*var(--edge) - 2*var(--gut))}
+  .clock{top:calc(var(--top) + 19px);font-size:calc(15px*var(--tz,1))}
+  .notch .go{font-size:calc(16px*var(--tz,1))}.notch .w{padding:0 18px}
+  .h-top{flex:none;margin:0 0 clamp(18px,3.4svh,32px);padding-top:clamp(70px,calc(10*var(--sh)),92px)}
+  .h-top h1{font-size:calc(var(--in)*.222*var(--tz,1));line-height:.86}   /* 3.91em wide: one line across the card */
+  .h-top p{margin-top:clamp(12px,2svh,18px);font-size:calc(clamp(17px,4.9vw,21px)*var(--tz,1));line-height:1.22;text-wrap:balance}
+  .h-photo{--w:calc(var(--in)*.79);flex:1 1 176px;width:var(--w);min-height:176px;max-height:calc(var(--w)*1.4);aspect-ratio:auto;margin:auto auto auto 0}
+  .h-pic img{object-position:42% 68.8%}
+  .h-note{right:-25%;bottom:-23px;font-size:calc(34px*var(--tz,1))}
+  .h-intro{flex:none;margin-top:clamp(34px,5.6svh,48px);font-size:calc(clamp(16px,4.23vw,18px)*var(--tz,1));line-height:1.42;text-wrap:balance}
+}
+
+/* ---- role ---- */
+@media(max-width:759px){
+  .role{padding-block:96px;gap:34px}
+  /* "Chief Financial" is 6.25 times its size wide: it stays on one line from 320 px up, also with text 1.3 times as large */
+  .role-who h2{font-size:calc(clamp(30px,(100vw - 64px)/8.3,46px)*var(--tz,1));line-height:1}
+  .role-who p{margin-top:14px;line-height:1.45}
+  .role .lead{font-size:calc(clamp(22px,6.2vw,26px)*var(--tz,1));line-height:1.3;letter-spacing:-.022em;text-wrap:pretty}
+}
+@media(max-width:759px) and (max-height:700px){
+  .role{padding-block:80px;gap:28px}
+}
+
+/* ---- studies ---- */
+/* The places studied, on a phone held upright: the Earth and its stars keep the top, the list fills the room from there to the rail.
+   Words that grow push the title up, never the last row down over the rail. */
+@media(max-width:759px) and (orientation:portrait){
+  .map-studied{isolation:isolate;bottom:calc(var(--rail) + 18px);top:max(21%,calc(100% - var(--rail) - 18px - 440px));display:flex;flex-direction:column;justify-content:flex-end}
+  /* the ground behind the list: dark from the title down, whatever the size of the words */
+  .map-studied::before{content:"";position:absolute;z-index:-1;left:calc(-1*var(--pad));right:calc(-1*var(--pad));top:-72px;bottom:calc(-1*(var(--rail) + 40px));background:linear-gradient(rgba(7,13,17,0),rgba(7,13,17,.5) 72px,rgba(7,13,17,.86) 150px,rgba(7,13,17,.94) 60%,#070d11);pointer-events:none}
+  .map-studied h2{flex:none;font-size:calc(clamp(24px,7.7vw,34px)*var(--tz,1));line-height:1.05;white-space:nowrap}
+  .map-places{flex:0 1 auto;min-height:min-content;height:100%;margin-top:6px;display:flex;flex-direction:column}
+  .map-place{flex:1 0 auto;align-content:center;padding:4px 0;font-size:var(--t-small);line-height:1.27}
+  .map-where strong{font-weight:580}
+  .map-what{color:rgba(232,239,241,.8);text-wrap:balance}
+}
+/* the marks alone, in one narrow column: the names stand beside them, and most lines stay whole */
+@media(max-width:599px) and (orientation:portrait){
+  .map-place{grid-template-columns:52px minmax(0,1fr);column-gap:16px}
+  .map-mark .logo{width:min(52px,calc(var(--lh)*var(--ar)))}
+  .map-place:nth-child(2) .logo,.map-place:nth-child(n+5) .logo{aspect-ratio:auto;-webkit-mask-size:auto 100%;mask-size:auto 100%}
+  .map-place:nth-child(2) .logo{width:17px;height:36px}
+  .map-place:nth-child(n+5) .logo{width:28px;height:38px;max-height:38px;position:relative;top:-3px}
+}
+@media(max-width:759px) and (max-height:620px) and (orientation:portrait){
+  .map-studied{top:max(30%,calc(100% - var(--rail) - 18px - 320px))}
+  .map-place{padding:3px 0}
+  .map-place:nth-child(n+5) .logo{height:32px;max-height:32px;width:24px}.map-place:nth-child(2) .logo{height:28px;max-height:28px;width:14px}
+}
+
+/* ---- years ---- */
+/* Seven years abroad, on a phone: one column on one margin. Boxes are measured in --fs, not in em, so enlarged text cannot push them about */
+@media(max-width:759px){
+.map{--name:56px;--lift:clamp(18px,3.4vh,32px)}
+@supports(height:100svh){.map{--foot:max(14px,env(safe-area-inset-bottom,0px),calc(100lvh - 100svh + 8px))}}   /* clear of the home indicator and of Safari's bar */
+.map-shade{background:linear-gradient(transparent 30%,rgba(7,13,17,.62) 58%,rgba(7,13,17,.95) 82%)}
+/* the title */
+.map-text{bottom:calc(var(--rail) + var(--lift))}
+.map-text h2{max-width:7.2em;font-size:calc(clamp(40px,11vw,46px)*var(--tz,1));line-height:1}
+.map-lead{margin-top:20px;font-size:calc(clamp(20px,5.7vw,24px)*var(--tz,1));line-height:1.2;letter-spacing:-.03em;text-wrap:balance}
+.map-body{margin-top:12px;font-size:var(--t-body);line-height:1.45;text-wrap:balance}
+/* a year */
+.map-stop{bottom:calc(var(--rail) + var(--lift))}
+.map-year,.map-roll{--fs:clamp(84px,min(38vw,30vh),250px);height:calc(var(--fs)*.94);font-size:calc(var(--fs)*var(--fit,1))}
+.map-roll{bottom:calc(var(--rail) + var(--lift) + 52px + 6px + var(--name) - 8px);-webkit-mask:linear-gradient(transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
+.map-roll b{height:calc(var(--fs)*.94);display:flex;align-items:center}
+.map-stop h3{height:var(--name);margin-top:-8px;font-size:calc(34px*var(--tz,1))}
+.map-stop h3>span{height:100%;display:flex;align-items:flex-end}
+.map-co{margin-top:6px}
+/* the rail: from margin to margin. It names where the line begins, where you are and where it ends; the big number says the rest */
+.map-rail{right:var(--pad);gap:clamp(10px,3.4vw,16px)}
+.map-go{font-size:var(--t-small)}
+.map-years .map-go>span{transition:opacity .4s}
+.map-years .map-go:not([aria-current]):not(:last-child)>span,.map-years .map-go[aria-current]+.map-go:last-child>span{opacity:0}
+.map-years .map-line+.map-fill+.map-go:not(.past)>span{opacity:1}
+.map-years .map-go>span{pointer-events:none}
+.map-years .map-go:last-child{width:29px;min-width:0;margin-left:-22px;justify-content:flex-end}   /* a finger's 44 px lie round the last dot: 22 before it, the rest into the margin */
+.map-years .map-go:last-child::after{content:"";position:absolute;inset:0 -15px 0 0}
+.map-years .map-go:last-child::before{left:auto;right:0}
+.plain .map-year{height:auto}.plain .map-stop h3{height:auto;margin-top:12px}
+}
+@media(max-width:759px) and (max-height:700px){
+.map-text h2{font-size:calc(38px*var(--tz,1))}.map-lead{margin-top:14px}.map-body{margin-top:8px}
+}
+
+/* ---- cards ---- */
+/* Current priorities: the picture stands whole on top, the words on their own dark foot under it, so nothing lies on the coins or the eagle at any text size */
+@media(max-width:759px){
+  .cards{--cw:min(82vw,340px);--ph:calc(var(--cw)*1.02);margin-top:32px}
+  .card{align-items:flex-start;min-height:0}
+  .art{inset:0 0 auto;height:var(--ph)}
+  .art::after{inset:64% 0 0;background:linear-gradient(transparent,rgba(14,27,34,.45) 45%,var(--deep) 90%)}
+  .card::after{content:"";position:absolute;z-index:-1;inset:calc(var(--ph) - 4px) 0 auto;height:8px;background:var(--deep)} /* no hairline where the picture ends */
+  .card-t{padding:calc(var(--ph) - 14px) var(--gut) 30px}
+  .card h3{font-size:calc(32px*var(--tz,1));line-height:1.04}
+  .card p{margin-top:14px;max-width:none;font-size:calc(17px*var(--tz,1));line-height:1.45;color:rgba(255,255,255,.86)}
+}
+/* upright: one under the other, as wide as the frame, each a screen of its own. No sideways swipe to miss */
+@media(max-width:519px){
+  .cards{--cw:calc(100vw - 2*var(--edge));display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:12px;overflow:visible;scroll-snap-type:none}
+}
+/* a short phone: a little less picture, so the words come up with it */
+@media(max-width:519px) and (max-height:700px){.cards{--ph:calc(var(--cw)*.94)}.art::after{top:70%}.card-t{padding-bottom:26px}}
+
+/* ---- line ---- */
+@media(max-width:759px){
+  /* the stage is a card with air above and under it, not the whole screen; both follow the small viewport, so an app's bars cut nothing */
+  .line{--ls:clamp(300px,82svh,760px);--lt:max(0px,(100svh - var(--ls))/2)}
+  .line-hold{height:calc((var(--long,1.7) + 1)*var(--ls) + var(--lt))}
+  .line-stage{top:var(--lt);height:var(--ls)}
+  .line-card{inset:0 var(--edge);background:linear-gradient(#e3eaed,#eef2f4 46%)}
+  /* one wide horizon just under the word, a second one low in front of it */
+  .line-card i:nth-child(1){display:none}
+  .line-card i:nth-child(2){left:-75vw;right:auto;top:57%;width:260vw;height:260vw;background:linear-gradient(184deg,#fff 1%,#e4ebee 20%);box-shadow:0 -10px 44px rgba(74,98,110,.13)}
+  .line-card i:nth-child(3){left:-60vw;top:80%;width:340vw;height:340vw;background:linear-gradient(176deg,#fbfcfc 1%,#e6edef 9%);box-shadow:0 -10px 40px rgba(74,98,110,.12)}
+  .line-say{top:47%;translate:0 -50%;font-size:calc(clamp(116px,min(38vw,22svh),164px)*var(--tz,1))}
+  /* the pictures ride as tall cards, sized by the stage and not by the text */
+  .line-pic{height:min(calc(var(--ls)*.46),calc(76vw/var(--ar)));margin:0 .2em 0 .16em;vertical-align:middle}
+  .line-pic>span{border-radius:var(--r-card);box-shadow:0 6px 14px rgba(20,34,42,.12),0 14px 28px rgba(20,34,42,.18)}
+  .line-rest{padding-top:40px;padding-bottom:96px}
+  .line.plain .line-say{font-size:calc(clamp(52px,15.5vw,72px)*var(--tz,1))}
+}
+
+/* ---- track ---- */
+@media(max-width:759px){
+  .track{padding-bottom:clamp(88px,24vw,104px)}
+  .track ol{margin-top:26px}
+  .track li{grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:start;padding:17px 0 19px}
+  .track .when,.track li p{font-size:calc(15px*var(--tz,1));line-height:1.4}
+  .track .when{grid-row:1;grid-column:1;align-self:center;white-space:nowrap}
+  .track li>div{grid-row:2;grid-column:1/-1}
+  .track h3{font-weight:450;font-size:calc(clamp(19px,5vw,22px)*var(--tz,1));line-height:1.2;letter-spacing:-.03em}
+  .track li p{margin-top:4px;text-wrap:balance}
+  /* every mark in the same box, flush right: long words end up equally wide, compact marks equally high */
+  .track .marks{grid-row:1;grid-column:2;align-self:center;gap:18px;height:25px;min-height:0}
+  .track .marks .logo,.track .marks .logo-c{width:82px;height:25px;aspect-ratio:auto;object-fit:contain;object-position:100% 50%}
+  .track .marks>:not(:only-child){width:min(70px,18.5vw)}
+}
+
+/* ---- ai ---- */
+/* AI on a phone: the whole hand across the screen, the words right under it. --hw the picture's width, --ht its top, --wt where the words begin; 90 px at the foot stay free */
+@media screen and (max-width:759px) and (orientation:portrait){
+  .ai{--H:100vh;--hw:min(152vw,calc(var(--H)*1.36 - 366px));--ht:max(env(safe-area-inset-top,0px),calc(12px + (var(--H)*.828 - 213px - var(--hw)*.609)*.85));--wt:calc(var(--ht) + var(--hw)*.609)}
+  .ai-hand{left:calc(50vw - var(--hw)*.329);top:var(--ht);width:var(--hw);-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 74%,transparent 98%);mask-image:linear-gradient(transparent,#000 5%,#000 74%,transparent 98%)}
+  .ai-shade{background:linear-gradient(transparent calc(var(--wt) - 48px),rgba(7,13,17,.7) calc(var(--wt) + 28px),#070d11 calc(var(--wt) + 84px))}
+  .ai-p{left:calc(var(--edge) + var(--gut));right:var(--edge);top:var(--wt);bottom:90px;display:flex;flex-direction:column}
+  .ai-p::before{content:"";flex:1 0 0}.ai-p::after{content:"";flex:1.3 0 0}
+  .ai h2{font-size:calc(min(14.5vw,var(--H)*.08)*var(--tz,1));line-height:.98}
+  .ai h3{font-size:calc(9.5vw*var(--tz,1));line-height:1.02;letter-spacing:-.05em}
+  .ai-fig{font-size:calc(min(33vw,var(--H)*.165)*var(--tz,1))}
+  .ai-more{margin-top:18px;max-width:none;font-size:calc(clamp(20px,5.5vw,23px)*var(--tz,1));line-height:1.22;letter-spacing:-.025em;text-wrap:balance}
+  .plain .ai-words{padding:var(--wt) var(--gut) 88px calc(var(--edge) + var(--gut))}
+}
+@supports(height:100lvh){@media screen and (max-width:759px) and (orientation:portrait){.ai{--H:100lvh}}}
+
+/* ---- outside ---- */
+@media(max-width:759px){
+  .out{padding-top:96px;padding-bottom:96px}
+  .out h2{font-size:calc(clamp(38px,11vw,46px)*var(--tz,1));line-height:1.02}
+  .out-g{gap:40px;margin-top:36px}
+  .out h3{font-size:calc(clamp(22px,6vw,25px)*var(--tz,1));line-height:1.16;letter-spacing:-.03em}
+  .out article p{margin-top:12px;max-width:none;line-height:1.45}
+  .out .tags{margin-top:10px}
+  /* the photo is as wide as the words and lies almost straight, so its corners stay on the page */
+  .found{max-width:none}
+  .found>div{margin:0 calc(-1*var(--gut)) -30px;padding:0 var(--gut)}
+  .found img{margin:24px 0 52px;box-shadow:0 10px 24px rgba(13,19,24,.18)}
+}
+
+/* ---- contact ---- */
+@media(max-width:759px){
+  /* one screen, framed: the same margin over it, beside it and under it */
+  .touch{min-height:calc(100vh - 2*var(--edge));min-height:calc(100svh - 2*var(--edge))}
+  .touch{grid-template-columns:minmax(0,1fr)}
+  .touch-in{padding:clamp(40px,7.5svh,64px) var(--gut) calc(24px + env(safe-area-inset-bottom,0px)*.5)}
+  .touch h2{font-size:calc(clamp(32px,10.6vw,46px)*var(--tz,1));line-height:1;letter-spacing:-.05em}
+  .touch-top p{margin-top:12px;line-height:1.4}
+  .ways{padding-top:clamp(128px,28svh,260px)}
+  .way>a,.way>button:not(.way-c){min-height:clamp(64px,9.6svh,80px);gap:12px;font-size:calc(clamp(20px,6.4vw,28px)*var(--tz,1));letter-spacing:-.035em}
+  .way i,.way-c{width:44px;height:44px}
+  .way-c{right:48px;margin-top:-22px}
+  .mail>a{gap:4px}.mail span{padding-right:44px;white-space:nowrap}
+  .touch-end{margin-top:22px;flex-wrap:wrap;gap:4px 12px;line-height:1.4}
+}
+
+/* ---- cv ---- */
+/* The CV on a phone. "screen and" matters: an A4 page is narrower than 759 px, and paper stays as it is. 699 px is where cv.css itself turns into the phone's sheet. */
+@media screen and (max-width:699px){
+  .cv-doc{padding:26px var(--gut) 56px;font-size:calc(17px*var(--tz,1));line-height:1.45}
+  .cv::after{height:calc(100px + max(12px,env(safe-area-inset-bottom,0px)))}
+  .cv .cv-micro{font-size:calc(15px*var(--tz,1));line-height:1.35;letter-spacing:-.005em;text-transform:none}
+
+  /* Masthead: the face and the name on one line, the title under them over the whole width */
+  .cv-head{grid-template-columns:minmax(0,1fr);column-gap:0}
+  .cv h1{grid-area:1/1;font-size:calc(clamp(44px,14.6vw,64px)*var(--tz,1));line-height:.95}
+  .cv-name{display:flex;align-items:center;min-height:64px;margin-bottom:14px;padding-left:78px;font-size:calc(19px*var(--tz,1));letter-spacing:-.015em}
+  .cv-face{grid-area:1/1;justify-self:start;align-self:start;width:64px;height:64px}
+  .cv-under{margin-top:20px}
+  .cv-avail{margin-top:14px}
+
+  /* Four ways to reach him: a row each, the whole height of a thumb */
+  .cv-contact{grid-template-columns:max-content minmax(0,1fr);gap:0 16px;margin-top:20px;padding:5px 0}
+  .cv-contact li{display:grid;grid-column:1/-1;grid-template-columns:5em minmax(0,1fr);grid-template-columns:subgrid;gap:inherit;align-items:center;min-height:44px}
+  .cv-contact .cv-micro{margin:0}
+  .cv-val{display:block;padding:11px 0;white-space:normal;font-size:calc(clamp(15px,4.5vw,17px)*var(--tz,1));overflow-wrap:anywhere}
+  .cv .cv-val .cv-word{white-space:normal}
+
+  /* Sections */
+  .cv-sec{margin-top:48px;padding-top:40px}
+  .cv-summary{margin-top:0}
+  .cv h2{font-size:calc(clamp(28px,8vw,34px)*var(--tz,1));line-height:1.04;letter-spacing:-.036em}
+  .cv-lead{margin-top:20px;font-size:calc(21px*var(--tz,1));line-height:1.3}
+  .cv-body{margin-top:14px;line-height:1.5}
+
+  /* Projects: the same quiet hairline as every other list, no box inside the sheet */
+  .cv-boxes{gap:0;margin-top:8px}
+  .cv-boxes li{padding:24px 0;border:0;border-radius:0}
+  .cv-boxes li+li{border-top:1px solid var(--hair)}
+  .cv-boxes li:last-child{padding-bottom:0}
+  .cv-boxes .cv-line{margin-top:4px;font-size:calc(22px*var(--tz,1))}
+  .cv-boxes p{margin-top:8px}
+
+  .cv-areas{margin-top:12px}
+  .cv-areas li,.cv-areas li:nth-child(2){gap:14px;padding:13px 0;font-size:1em}
+  .cv-areas li:last-child{padding-bottom:0}
+  .cv-key{font-size:calc(15px*var(--tz,1));letter-spacing:0}
+
+  /* A role: when, what, where, then the figure and the points */
+  .cv h2+ul>.cv-role:first-child{margin-top:4px}
+  .cv-role{gap:6px;padding:28px 0 32px}
+  .cv-dates{font-size:calc(15px*var(--tz,1));letter-spacing:.01em;text-transform:none;color:var(--grey)}
+  .cv-role h3{font-size:calc(22px*var(--tz,1));line-height:1.2;letter-spacing:-.025em}
+  .cv-role h3 .cv-line+.cv-line{margin-top:6px}
+  .cv-experience .cv-role:last-child h3{text-wrap:wrap}   /* three titles in one line of text: each gets its own line */
+  .cv-role .cv-muted{margin-top:6px;font-weight:500;line-height:1.4;color:var(--text)}
+  .cv-stat{margin-top:20px;padding:18px 18px 20px;border-radius:14px}
+  .cv-fig{margin-bottom:8px;font-size:calc(26px*var(--tz,1));text-wrap:balance}
+  .cv-points{gap:12px;margin-top:20px}
+  .cv-points li{padding-left:20px}
+
+  /* Schools, tools, languages */
+  .cv-halves{gap:40px;margin-top:24px}
+  .cv-halves .cv-micro{font-weight:600}
+  .cv-quals{margin-top:4px}
+  .cv-qual{grid-template-columns:3.3em minmax(0,1fr);gap:0 12px;align-items:start;padding:14px 0}
+  .cv-qual .cv-key{padding-top:.12em;white-space:nowrap}
+  .cv-meta{margin-top:3px}
+  .cv-tool+.cv-tool{margin-top:28px}
+  .cv-tool p{margin-top:6px}
+  .cv-langs{gap:10px 16px;margin-top:8px}
+
+  /* The toolbar: solid, so the lines that pass under it do not show through */
+  .cv-bar{font-size:calc(17px*var(--tz,1))}
+  .cv-bar::before{background:var(--white);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media screen and (max-width:359px){
+  .cv-contact{gap:0 10px}
+  .cv-contact li{padding:0}
+  .cv-name{padding-left:76px}
+  .cv-stat{padding-left:15px;padding-right:15px}
+  .cv-langs{grid-template-columns:minmax(0,1fr)}
+  .cv-mark{display:none}
 }

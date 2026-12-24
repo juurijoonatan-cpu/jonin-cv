@@ -10,7 +10,7 @@
   --edge:clamp(10px,1.1vw,16px);
   --top:calc(var(--edge) + env(safe-area-inset-top,0px));   /* the frame begins under a phone's clock or an app's bar */
   --gut:max(clamp(22px,5.4vw,88px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
-  --t-giant:clamp(60px,12.4vw,196px);--t-title:clamp(40px,6vw,92px);--t-lead:clamp(24px,2.7vw,40px);--t-item:clamp(21px,1.75vw,26px);--t-body:clamp(17px,1.3vw,20px);--t-small:15px;
+  --t-giant:calc(clamp(60px,12.4vw,196px)*var(--tz,1));--t-title:calc(clamp(40px,6vw,92px)*var(--tz,1));--t-lead:calc(clamp(24px,2.7vw,40px)*var(--tz,1));--t-item:calc(clamp(21px,1.75vw,26px)*var(--tz,1));--t-body:calc(clamp(17px,1.3vw,20px)*var(--tz,1));--t-small:calc(15px*var(--tz,1));
   --out:cubic-bezier(.16,1,.3,1);--soft:cubic-bezier(.3,.1,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}

@@ -7,7 +7,7 @@
 
   JJ.ai = function(el, data){
     var h = JJ.h, still = matchMedia('(prefers-reduced-motion:reduce)'), F = JJ.hand || [], n = F.length;
-    var cv = h('canvas.ai-hand', { width: innerWidth < 700 ? 910 : 1300, height: innerWidth < 700 ? 630 : 900, 'aria-hidden': 'true' }), g = cv.getContext('2d'), fig = null;
+    var cv = h('canvas.ai-hand', { width: innerWidth < 700 ? 1040 : 1300, height: innerWidth < 700 ? 720 : 900, 'aria-hidden': 'true' }), g = cv.getContext('2d'), fig = null;
     var beats = data.beats.map(function(b, i){
       var big = null;
       if (b.count) { fig = h('span', { 'aria-hidden': 'true' }, String(b.count[1])); big = h('p.ai-fig', h('span.unseen', b.count[0] + ' to ' + b.count[1] + '%'), fig, h('span.ai-pc', { 'aria-hidden': 'true' }, '%')); }
