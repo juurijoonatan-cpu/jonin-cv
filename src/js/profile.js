@@ -49,7 +49,7 @@
       h('div.role-txt', h('p.lead', s.role.body[0]), h('p', s.role.body[1])));
 
     /* The years abroad */
-    var abroad = h('section.abroad');
+    var abroad = h('section.abroad', { 'aria-label': s.abroad.title });
     if (JJ.map) JJ.map(abroad, s.abroad);
 
     /* Three lights */
@@ -118,7 +118,7 @@
   function card(it) {
     var pic = function (n, cls) { var i = JJ.img && JJ.img[n]; return i ? h('img' + (cls || ''), { src: i.src, alt: '', decoding: 'async', draggable: 'false' }) : null; };
     var art = h('div.art', { 'aria-hidden': 'true' }, pic(it.art, '.ground'));
-    if (it.art === 'shore') art.append(h('i.mist'), h('i.mist.b'));
+    if (it.art === 'shore') { art.textContent = ''; ['far', 'mid', 'near'].forEach(function (d) { art.append(h('div.deep.' + d, pic('shore-' + d), pic('shore-' + d + '-sun', '.sun')), d === 'far' ? h('i.mist') : d === 'mid' ? h('i.mist.b') : ''); }); }
     if (it.art === 'coins') { art.textContent = ''; art.append(coins(pic)); }
     if (it.art === 'flight') art.append(
       h('div.cast', h('div.as-b', pic('wing-shadow', '.l'), pic('wing-shadow', '.r')), h('div.as-e', pic('eagle-wing', '.l'), pic('eagle-wing', '.r'), pic('eagle-body', '.eb'))),

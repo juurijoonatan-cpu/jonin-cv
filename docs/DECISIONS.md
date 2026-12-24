@@ -19,6 +19,9 @@
 | 24 Dec 2026 | The sun's path stays beside the sailing photo | Design review: the sun hid behind the photo |
 | 24 Dec 2026 | **The three priorities have three pictures in one light**: cool mist, a dark foot, white words, one touch of ember. Green finance = a real photo of a misty Helsinki shore. Enterprise transformation = a butterfly whose shadow grows into an eagle. Capital planning = one stack of gold coins, gold lines, and coins that land on three projects (14.49; the gates before it are in git) | Joonatan, 13.54 to 14.36: a different background each, transformation as a butterfly after his picture, but not in different styles |
 | 24 Dec 2026 | The cards move with CSS transforms on drawn pictures, no video | A photoreal film took about an hour to render for 5 seconds. This is sharp at any size, light, and changes in minutes. Tried and dropped: wooden cubes rolling from PLAN to MAKE (good, but another style) |
+| 24 Dec 2026 | **The years abroad and the studies are one flight over the real Earth at night**, steered by the scroll. Free data, baked into two pictures, no map service | Joonatan, 15.07: the map was too simple, dive through while scrolling, logos for every place studied |
+| 24 Dec 2026 | **The CV is the old layout for now**, in the new code | Joonatan, 15.07: the new one was messy |
+| 24 Dec 2026 | The credit is only "Family made", small | Joonatan, 15.07 |
 
 ## Open, for Joni or Joonatan
 

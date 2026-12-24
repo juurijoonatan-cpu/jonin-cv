@@ -21,7 +21,7 @@ SITE = {
     "abroad": {"title": "Some years away", "lead": "Three towns", "body": T % 4,
                "cities": [{"name": "Oslo", "lat": 59.91, "lon": 10.75}, {"name": "Lyon", "lat": 45.76, "lon": 4.84}, {"name": "Bonn", "lat": 50.73, "lon": 7.1}],
                "legs": [{"year": "2001", "to": "Lyon", "who": "Example A"}, {"year": "2003", "to": "Bonn", "who": "Example B"}, {"year": "2005", "to": "Oslo", "who": "Example C"}],
-               "studiedTitle": "Studied", "studied": [["2001", "Course", "School", ""]]},
+               "studiedTitle": "Studied", "studied": [["Oslo", "Norway", "Course, School", "", [59.91, 10.75]], ["Lyon", "France", "Another course", "imd", [45.76, 4.84]]]},
     "priorities": {"title": "Three things", "items": [{"art": k, "title": k.title(), "body": T % 5} for k in ("shore", "flight", "coins")]},
     "track": {"title": "Earlier", "rows": [["2001–2003", "Tester", "Example Ltd", ["nokia"]]]},
     "outside": {"title": "Outside", "items": [{"title": "Thing", "body": T % 6}]},

@@ -9,7 +9,7 @@ The page is one view over the sea, from morning mist to night. A single line, th
 | Lock | Mist. The sun is a blurred disc behind the glass. It sinks as the code is typed and rises when it opens |
 | Hero | Clear pale morning. The horizon in Joni's sailing photo continues as the drawn horizon across the whole frame |
 | Current role | Paper. Only words and one figure |
-| Seven years abroad | Deep sea. The sun is the dot that travels the map |
+| Seven years abroad | The Earth at night. The scroll flies the camera from space to every place, the sun is the dot that travels, and it rises over Espoo |
 | Priorities | Three pictures in one light: a shore in mist, a butterfly with an eagle's shadow, a stack of coins that becomes three projects |
 | Track record, outside the role | Paper |
 | Get in touch | Night, the sun just under the horizon |
@@ -29,9 +29,9 @@ content/            plain text and originals, never committed
   site.json cv.json files/
 v/                  the same, locked, committed (made by tools/vault.mjs)
 src/shell.html      page skeleton
-src/img/            pictures anybody may see (`JJ.img`); tools/render/ made shore, flight, wing, eagle and coins
+src/img/            pictures anybody may see (`JJ.img`); tools/render/ made earth, europe, shore, flight, wing, eagle and coins
 src/css/*.css       base, lock, profile, map, cv
-src/js/*.js         sea, vault, lock, land, map, profile, day, cv, main (plain scripts, one global JJ)
+src/js/*.js         sea, vault, lock, map, profile, day, cv, main (plain scripts, one global JJ)
 build.mjs           src + v → index.html, a/   (needs no code)
 tests/              lock.py and site.py, Playwright in Chrome
 ```

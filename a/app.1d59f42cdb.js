@@ -1,4 +1,4 @@
-(function(){var JJ=window.JJ=window.JJ||{},i=JJ.img={"coin":{"src":"a/coin.9298721d23.webp","ar":1.7094},"coins-after":{"src":"a/coins-after.e011b29209.webp","ar":0.7142},"coins":{"src":"a/coins.0a9085d7b5.webp","ar":0.7142},"eagle-body":{"src":"a/eagle-body.08d51a508a.webp","ar":0.6452},"eagle-wing":{"src":"a/eagle-wing.d0604ce579.webp","ar":2.4},"flight":{"src":"a/flight.56fa5912e6.webp","ar":0.717},"fortum":{"src":"a/fortum.c50c886669.webp","ar":4.2417},"harvard":{"src":"a/harvard.845f7a089d.webp","ar":3.425},"imd":{"src":"a/imd.30f55353b7.webp","ar":2.725},"neste":{"src":"a/neste.73a2a894f4.webp","ar":5.9417},"nokia":{"src":"a/nokia.bebfc601d3.webp","ar":5.925},"posiva":{"src":"a/posiva.554dd60580.webp","ar":2.3333},"shore":{"src":"a/shore.568fd843fa.webp","ar":0.7166},"siemens":{"src":"a/siemens.51fdd75ee8.webp","ar":6.25},"tvo":{"src":"a/tvo.88ef1ab388.webp","ar":2.0167},"uhelsinki":{"src":"a/uhelsinki.6ef7ef45ca.webp","ar":1.0417},"wing-shadow":{"src":"a/wing-shadow.ae5506cf55.webp","ar":1},"wing":{"src":"a/wing.f35edde472.webp","ar":1},"winwind":{"src":"a/winwind.145e857b4a.webp","ar":3.0667}};for(var k in i)i[k].src=new URL(i[k].src,document.baseURI).href})();
+(function(){var JJ=window.JJ=window.JJ||{},i=JJ.img={"coin":{"src":"a/coin.9298721d23.webp","ar":1.7094},"coins-after":{"src":"a/coins-after.e011b29209.webp","ar":0.7142},"coins":{"src":"a/coins.0a9085d7b5.webp","ar":0.7142},"eagle-body":{"src":"a/eagle-body.08d51a508a.webp","ar":0.6452},"eagle-wing":{"src":"a/eagle-wing.d0604ce579.webp","ar":2.4},"earth":{"src":"a/earth.239480d976.webp","ar":2},"europe":{"src":"a/europe.abeb51ce26.webp","ar":1.1429},"flight":{"src":"a/flight.56fa5912e6.webp","ar":0.717},"fortum":{"src":"a/fortum.c50c886669.webp","ar":4.2417},"harvard":{"src":"a/harvard.845f7a089d.webp","ar":3.425},"imd":{"src":"a/imd.30f55353b7.webp","ar":2.725},"neste":{"src":"a/neste.73a2a894f4.webp","ar":5.9417},"nokia":{"src":"a/nokia.bebfc601d3.webp","ar":5.925},"posiva":{"src":"a/posiva.554dd60580.webp","ar":2.3333},"shore-far-sun":{"src":"a/shore-far-sun.77ef83ff94.webp","ar":0.7166},"shore-far":{"src":"a/shore-far.3cc79d181f.webp","ar":0.7166},"shore-mid-sun":{"src":"a/shore-mid-sun.570a6223c2.webp","ar":0.7166},"shore-mid":{"src":"a/shore-mid.8fe91be3d1.webp","ar":0.7166},"shore-near-sun":{"src":"a/shore-near-sun.fa2787f58c.webp","ar":0.7166},"shore-near":{"src":"a/shore-near.6e460c5006.webp","ar":0.7166},"siemens":{"src":"a/siemens.51fdd75ee8.webp","ar":6.25},"tvo":{"src":"a/tvo.88ef1ab388.webp","ar":2.0167},"uhelsinki":{"src":"a/uhelsinki.6ef7ef45ca.webp","ar":1.0417},"wing-shadow":{"src":"a/wing-shadow.ae5506cf55.webp","ar":1},"wing":{"src":"a/wing.f35edde472.webp","ar":1},"winwind":{"src":"a/winwind.145e857b4a.webp","ar":3.0667}};for(var k in i)i[k].src=new URL(i[k].src,document.baseURI).href})();
 /* sea.js: the open sea behind the lock, the hero and the contact section.
 
    JJ.sea.mount(canvas)        -> { set(state, ms), get(), resize(), pause(on), destroy() }
@@ -930,449 +930,276 @@
 
   JJ.lock = { show: show, notify: notify };
 })();
-/* Made by tools/land.mjs. Coastline: Natural Earth, public domain. */
-(function(){var JJ=window.JJ=window.JJ||{};JJ.land={k:2600,west:-24,north:68.5,w:3267,h:2510,d:"2ia 1j3-j 1b-n y o d h u-6 1a o 11 0 8w-q5 0 g-f-j-5 4-x-n-g-o-4 v-9-a-h f-c-j-k e-i-11 7 2-u q-q 32-1-8-d h-7-g-g 8-c w 5 i-4 18 6 7-c 13-p 1c-i 1v 3 7-8 g n u-1 m u 8-8 17 k 5-6 u e 1d-c w b 1l-r i-r-g-1k-i-g-v-9-1q-1r-11-h-i-k-d 3-9-g-w-g c-h c d j-8 a 3-6-m a-6 4-g b-8 i 0-k-h-7 1-a-l d 3 h-d 14-c-1-h-1g d-p-1-b d-1t g-n i-5-4-l h 3 g k 10 h 3 7-9 t 2-2 o-r 5-a-8-m e-3 7-f-2-d 6-6 b-h b-q-c 6-4 5-j-3-b-e-4-g-c-h 0 0-7 j-d 12-i-8-f-4 8-d-c-5 6-g 0-c 4-b-4-k-e 8-7-j-6 10 5 3-5-d-1-b-7-16 4-a 6 2 4-e o-g h-8-1-b f-3-c-2 k 6 3-6 11-o 6-5-f-1 f-8 4-6 o-2 1d-6 c-g-2-b o 1 i-c g h q 3 o e c x c-6 f-y-6-w 6-g m-m a-o o 2-g t-h-z 0-5-e-16-a-l 4-l d-j 2 b j-r a-n-i-d m 10 1l-i-b 2 o-d 6 s c y p 0 u-12-g 2 w-o-a c x-1q 0-4-w-k-g c-m q-6 16 n g-d-1l-f-11 7-l-19-w-10-6-m-h-9-8-q a-i-6-s 9-p-j-7-i-l-1e-11-10-x-p-9-g 3-2-b-m-f-f-m 9-5-j-m-3-r-n-f-g x-g-f-5-t e-6-8-b-j 0-6 9-v d-9 8 6 f 9 7-d e 6 y d d 17 u l 1m u w h 9 15-1 7 a-b j 1m r y l p w-6 k-e-6-a-n-17-9-d l-4 o t g 0 q-r b 0 l-l q-l-1 0-f q-13-r-1w-d 4-j-e-6-q-w-9-g-q-v 2-1j-1d-8-f-v-r-l-d 2-e-b-l-9-x-d-2-r-j-n-5-c 8-d m-w b-f e-j 9-2 d-q 7-y-8-1-7-n-1-13-c-13 r-2 y c e-a a 6 d-e f-13 q-1d e-1o 2j 6 p k j-y p-g z-11 l-a k-5w 0-n-b-x b-1i-1 9-r 1-14-x-u j-1f i-1z 1-l-a-11-1-m d-c-i-f 6-g-j-8 7-h 11-d j-m p 5 9 8 17-3 10 3 v 9 j 1 y-8 m a e-6 t b m-7 8-c e-23-4 9 5-1j h a-3-c-g-d 6-d-2-m-w-h-2-8-d-g 7-b-c-7 5-a-6 3-d-9 8-3-5-7-f 2 6-7-h 2-l-e-f-1-5-7-i 6-3-b-c-6 i-3-b-d 8-7-i 4 2-f y-c i 4 3-b i-2 m m e-a 5 8 g-9 6 7 f-3-7-7 0-i-3-g-9-9-3-b 2-6-5-7 g 5 e-4-1 a 5 e 5-3 u 4 9 5 d-6 5-4 b-2-e-3-2-3 5-b j-c 8-1 i-6 a-8 6-a 7 1-6-5 2-m-1-a 2-5-1-6 7-5 b-5 7-1 9-3 6 0 5-3 6-4 a-6 9-6 j-6 9 4 5 1 5-2 1-3 3 1 1 2 4 1 1-2 3 2 2 4-2-8-6 0-5-3-2 0-4 4-2 0-7-4-6 0-4-6 0-1 5-3 c-2 3 3-1 2 4 0 4 3 3 5 7-1 1-3-3-2-6-1-5-4 4-2 5 0-3-1 0-3 3-1-5-2-2-5-2-2-5 1-1-2 6-2 4 0-2-2 0-4-1-4 6-2 7-8 5-8 5-8 4-d 2-e 1-7 2-5 1-8 4 0 0 4 4 0 3-2 5-1 a-a 3-1 3-9 8-7 b-5 6-3 g 0 7-2 a-2 7 2 1 7 6 3 2 0 0 3 5 2 2-2 0-2 3-3-a 0-2-3 0-6 2-5 2 0 1-2-2-3 6-6 4-2 6-1 3 2 6-2 e-2 3 2 1 5 4 3 2 5-5 2 2 4 2 0 2 3 2 0 2-2 2-5-2-2-2 0 1-6 3-1 3 3 5 2 2 2-2 2-1 8 1 3 0-9 3-5-2-5-2-6 3-b 4-4 2 0 5 3 3 1 g-3 3 0 6 a 3 4 4 7 6 3 6 1-2-2-4 0-7-5 0-6-5-3-2-6-7-5-a 0-4-3-4-8 3-1 4 2 1-6-2-3-2 0-3 1-2-4 1-6 3-1 3-4-a 2-4 2-3-5 5-2-3-2 5-2 5 0 7-4 0-3-7-9-2-5-6-4 1-2-2-5-1-4 2-6-2-6 2-9-5-1-1 4-2 3-2-3 0-6 3-2 3 1-2 3 6 1-1-c 0-3-2-9-3-1-5-1-6-8 0-2-3 2 3 8-6-6-3 0-1-2 4-a 0-7-2-g 1 0 2 9 0 4 7-5 2-2 0-2-3-5-1-6-1-1-5-3-1 0-1 9-1-2 0-6 1-9 0-s 2-a 2-3-1 5 5 5 6 0 4 3 2-3 1 7 3 2 3-1 2-6-3-3 0-3 2 0 3-5 5-1-4-1 2-4 3-3 5-1 2 1 1 3 2 5-1 0-4 7 0 4 4-6 6 1-1 4 3 4 2-3-3 1 1-9-1-3-4 2-2-1 3-2 1-2-2-2-2-4 2-3-2-4 2-3 4-5 6-2 7 2 2 2 3-6 3-1 7 0-6-4-3 3-2-1-4 2-4 0-a 4-2 0-5-4 0 1-3 2-3-1-4 4-1-2-5 4-4 0-3 5 0 4-2 3-4 2 0 5 2 1-1 4 4-2 1 5-3 3-4-5-4-2-2-3-1-4-3-1 1 5-1 1 0-5 1-6 9-e 2-2 5-8 8 2 6-2 3-3 b 2 8-2 4-3 4-4 9-i 5-6 3-5 b-1 7-4 5-6 4-3 4 2-5 3-3 6-2 5 2 3 4 8-2 4 1 d-4 4-2 6-2 9-5 1-7-6-4-2 9 8 5 1-1 2-1 4 1 b 2 5-4 0-2 1-2-1-a 5-6 1 2 1 7-2 6-3 7 0 2-1 1 5-1 2-5 5-1 6 1 1 0-5 5-6 1 4 5 3 4 1 b-2 3 2 5 5-2 4-1 5-4 7-3 2-1 6-1 0-3-3 2-2-3-2-3 5 1 6-2 1-2-4 2-1-3-2-3 1-2-3 3-1 3 1-1-3 2-3-5-2-4 7-2 2-2 4 2 4 0 3-2 3 2 0-1 3 0 4-3 5 1 2-2 1-2-4-5 0-1 2-5 1 1 1 6 1-1 a-1-1-8 3-5-3-5 0 3 1 4 6 5 0-6 7-5 2-5 2 5-1 2 2 0 2-3 2 1 5 5 8-1 5-5 0-4 4 3 5-5 5 5-2 5 3 3 1 1 8-3 1 2 4-2-2-3-1-2-4-2 3-4 3-1 3 4-2 3-3 0 3 5 1 5 3 1 2 3-1 1-2 3 3 2 4-2 0-2 3 4 0 0 8-1 3-3 3-4 1 2 1 b-3 3 3 0 4-3 3 1 4 3-7 4-2 3 0 3 2 7 4 4 3 4 1 7-5 4-1 1 2 3-2 1 0-2 3 0 5 0 6-1 2-5 3-2 3-5 1-2 4 1 2 5 1 0 3 8-4 5 0 3 2 1 4 3-2 6 4 2-7 2-2 4-4 1-5 3-1 4 0 b-2 2-1 0 4 2-3-1 0 3-5 7-5 5-7 2-6 2 0 2 2 e 0 1 1-2 2-8-2-3 1-4 4-4-1-1 3-2 0-1 6 2 0 4-5 8-4 2-2 0 2 3 0 2 2 2 0 3-4 3-2 2 4 2 1 0 2 1 5 8 4 3 4 2 1 4 6 0-3 5-1 5-2 0 1 5 4-3 5 4 4 0 2 3 1-1 3-3 2 0 2 8 6 5 3 4 0 2-2 2 2-3 3 4-1 0-3 5 5 6 2 2 5 2-4-3-1-1-3 1-5 3 0 0-7-2 3-2-3-5-1 0-2-3 1 2 2-6 2-3-4-7 0-3 2-5 1-3-2 5-2 1-2-2-6 3 1 0 2 3 1 1-4-5-5-2 4-2 1 1-4-5 2 2-4 0-3-2-4 2 0 2 4 7 4 8 9 4 2 4 0 4-1 3-2 c-6 a-2 d-6 h-4 9-4 9-1 1 0 6-1 0-2-4 1 7-4 2-2 0-3 6-9 5-3 9-2 8-2 4-5 e-6 h-4 8-2 c-1 7 0 k b 3 4 0 4-5-9-2 0-9-6-2 4 2 4 1 4 1 0 3 6 0 5 1 4 4 3 1 1 8 3 3-1 2 1 h-2 7-3 a-9 4-5 3-6 3-7 0-3-2-7 2-5 1-2 2 2 8-1 7 1 6-2 6-6 9-b 8-e 4-b 0-9 0-7 2 4 0 7-1 6-1 4 1 1-5 c-5 5-3 6-6 7-7 7 2 2 8-1 5 3 5 1 5 0 7-3-2-m 3 1 0-7 1-1-2-6-3 2 3-5-1-9-4-d-3-5-1-a 1-6 0-7-1-7-3-7 0-4 0-5 0-4 1-6 0-6 1 0 1 4-1 4 2 2 0-7-1-3-2-2 1-5 2-8 0-d 7-5 3-3 4-5 2-6-1-6 1-8 1-5 2-2 2-5 3-4 5-a 3-3 a-1 m-c 5-1 1 1-1 7 1 3 2 3 a 9 4 4 3 3 5 3 2 6 0 4 2 3 1 8 4 5 8 2 3 4 5 1 8-2 6-3 2-3 2-1 6-4 7-9 2-5-2-f-1-7 1-5-1-6-2-5-1-9 5-f 3-4 1-7-1-4 1-5 3-3 1-2-2-3-4-3-5 0-2 6-2 3-4 0-1 3-2-1-5-5-5-2-1-1-5 0-1-4-2-3 1-8-3-1-3-4-2 2 0-4-1-6 2-3 0-4 2 1 5-1 5 2 0-5 3 1-2-2-a 0-3 2-5 1 2-3 3-2-5-8 1-3 6-1 2-2 0-3-4 4-3-2-1-6 2-3 1 2 0-5-2-8 3-1 2 0 3-3 3 3 1-3 1-2 8 0 5-1 2 2 0-3-3-6 3-2 4 4 2 0-2-5 6-1 1-5 3 0 5 3 2-2 5 2-2-3 3-2 3 5 2-1 1-3-2-7 2 0 4 5 5-1 4 2 2-4 2 2 a 3 2-4 4 0-3-7 1-5 6 8 4 1 0-2-2-6 2-1 3 3 1 4 3 0 1-4 2 3 3-3 4 4 9 0 a 4 3-2 6 2 5 6 5 2 9 1 d-1 7 2 7 0 7 2 5-3 3-8 1-4-3-9 0-7 4-4 4 4 2 6 5 2 3-2 1-b 4-5 9 7 5 0 7-4 3-5-2-4 7-6 t 5 f 6 3 0 1-b-c-3-4-c-7-3-8-1-5 3-f 0-3-2-3-6-4-3-2-6-5 1-5-4-7-f 3 0 1 4 6 4 2-1-2-5 1-8-2-5 4-2-2-4-5 5-8 2-9 b-8 2-6-1-2-3-2 4-2-5-1 3 1 4-6 1 3-3-3 0-2 4-4-3-2 4-4-3-5-1-1-1 3 0-6-4 0 5-3-3-3 0-2 5-9 3 1-3-3 2-1 3-2 2-2-3-4 1-3-5 2-2 1-6 3-3 2 0 4 3-2-6-2-1-3 2-6 b 0 3 1 3-3 5-4 1-4-6-1 1 2 3-4-1-2 2-6-6-2-2 3 4-1 3 5 6-1 3-2 0-2-5-2 0-5-4 3 4-1 5 2 5-2 0-1-3-3-1-1-2-2 2 5 3-5 1-4-5 0-3 3 0-2-2-3 2-4 1 1 4-2 3-8 0-5 0 0 4-1 2-9 2 2-3-1-2-3 7-3 0-2-5-1 0 1 3-3 2-4 1-5-2 1 2-2 4 3-1-1 3-3 3-3 3-2 1 2-5-4 3 0-1-3 2 2-4 1-3-3 0-3 3-3-1 0 3-3-1-4 2-1-3-2 4-4 0-3 4-1-1-8 1-1-2-7 2 3-6 2-1 1-4-3 1-2 3 0 3-5 7-4 2-1 3 1 2-b 1-5 2 2-4 a-3 0-3 4 0 2-3 2-7-5 9-6-1 2-4 3-1 3-4-3-1-6 1-3-2 0-2 2-3-1-2-3 4 0-2-4-3 0-3 3-6 3-3 3-7-3 5-3-1-3 1-6 6-a 3 3-2 1-4-7 2 0-2 4-6 4-4 0-2-2 2-6 0 1-2-7 2-2 0-4-4-3-1-1-2-2 2-5-5 0-3-4 0 1 4-4 0 1-9 1-1 0-4-5 5-2 0-2 7-3 1 1-1-3-6-5-1 0-3 2 0-4-4-1-3 4 0-1-4 2 0-3-2 1-1-4-7-1-3 5 0-3-3 4 0-5-a 0-2-1-3 5 2-1-3 3 2 0-5-1-4 1-3 4-3 0-2-3-1 1-4 2 0 0-4-1-5-4-2 6-2-3-4-4-2 6 1 2-1-1-3-3 0-2-5 2 0 a 4-5-6-1-4-3-2 0-5 3 1-6-6 1-5-4-8-1-5-4-1-2-3 2-6 0-7 5-9-2-5-2 3 1-c-2 1-1-6-3 5-1-7-2 2 0-f 3-4-4-2-1-6 3-5 3-d 5 1 6-a-1-9 2-3 9 5-7-a-1-9 g-5 1 7 7-5 8 0 7-8-8-e a 4-6-7 7 2 7-o 7 8 4-2 4-g b-9 9-1 1-f a 2-1-8 7-b a-4 2-f g-f 3-f c-h i-9 8 b 8-o-a-9 5-e 2-p-d-e-i-3-6-c-e-9-e 7-b-7-c 7-b-6-2 b-n-l 3 b-h 1-3 c 7 g-d-4-8 j-l 1 a c-7 4 3 b-k y-6 1 e r c c-h g-d g-3 h-5 c-a a-2-5-7 e-i 7-a 9-3 a-9-d-1 9-8 1-1 c-6 3-4 d-7-9-8 5 2 7-6-3-7 g-9 3 c 0-1 9-5-1 3 5-6 2-6-3 0 9-a-3-3-a-5-7 7 k 2 c 3 6-4 4-2-5-4 c-7-1 1 6-8-1-5-9-4 4 2 6-1 8 3 2 5 8 5 2-4 3-2-2-2 f-6 e 1 3-1 6 3 1 0 9 3-1 2 3-1 7-3-1-2-5-2-2 0 4-3-5-6 0 6 3-4 5-4 1 6 1 0 2-4-2-3 0 3 2-4 2 6 2-4 0 3 3-2 1 2 2-1 3 1 2 3-1-3 3-1-2-2 5 5 5 3 2-3 0-3-1 2 3-2-2 3 8-3 2 2 2-1 4 2 5-2 2 0 5 4 0-4 2 0 4 2 2 3 8-1 1 1 5 2 3-6 5 2 0 6 4-1 3 3-2 8-1 3 4-2 2 1 7 5 1 0-3 3-5 5-1 3 1 1 4-2 3 3 1 3 3 1 3 3 3 4 2-3 2 2 3 3-3 5 1 2 5-2 1 7 2 1 2-2 1-7-3-4-6 1 4 5 6-2 1 6 5 1-2 0 4 1 5 0-6 2-1 5 3 1 6 2 3-2-6 1-2 2-1 0 5 4 b 8 4-1 6-2-1-5-7 1 6-4 5-4 1 2 1 b-1 2 1-2 4-4 1-2-3-2 4-4 1-4 4 3 0-3 4-7 6-2 1-5 5-5 0 2 2-3 0 1 3 3 1-4 1-4-2 2 0-1-3-4 1 0 3-2 1 5 5-3 1 6 1 1-4 3-1 8 2-2-4 2 0-3-4 5 2 1 2 3 2 1 4-1 2-4 1-4-2-4 1 0-2-4 1 2 4-1 1 3 2 3 4-4-4 3 6 1 0 0 3-2-1-3 2 1 2-4 0 0-1-5 2-2 3-2 0-4 8 0 4-3 1 0 4-2-5-4 0 0-e 0-3-1 0-1 5-2-2 1-4-4 3 1 7-1 4-1 1 2 3-1 2-3 0 2 3-1 1-5-4 1 3-1 6-5-1 1 3 0 2-4 0 0 2-7-1-2-2-1 5 4 1-2 3-6-2 3 4-5 1-v-4 2 5 2-2 2 4 2 0 2-5 3 2 5 0 2 2 5 0 0 3 2 1 0 2 5 4-5 1 1 1-6 2-6-1-7-3 0 1 a 5 2 1 1 4 1-1 1 3-6-1 3 3 4-1-2 4-2 0 5 3 0 6-2 4-7-6 3 4-1 0 3 6 0 2 1 3-3 2-2-2 3 5 1 0 3 4-2 4-3-2-3 0 0-3 1 1-5-7-1 1 1 3 3 2-1 4-2-2-3 1 a b-3-1-3-5-6-5 1 3 4 3 3 4 5 4 0 4-6-2 2 3-1 2 2 2-3 3-1-3-1 5 5 1 2 7-2 2 2 3-2 3-4 0 1 5-5 3 2 3-2 1 0 5 2 4 2 1 2 6-3-2-4 4 1 6-1 3 0 4-1 5 2 3-3-1-2 2 1 2 0 6-5 0-2 4 0 5-2 1-4 a-2 d-5 7-4 7-2-2 1-4-4 0-4-3-2 3-1-4-4 2-1 2-3-2-2 3-2 0-1-4-4 3-2-1-5 1-4-1-5 0-1 2-2-2-4 1 0 4 3 6-2 3-5-1 0-4-6 2-3 5-3 2-1 3-2 1-3 6-1 8 4 5 0 3 4 5 0 3-5 5-3 6-4 0-8-4-4 1-3 0-6 0-3 3-3 0-6 3-4 0-8-2-6-2-3 1-4 0 2-4 3 2 2-3-2-5 0-5 4-4 2-5-2-3-5-2 1-3 0-4-5-4-2-5-1-4-3-4-4-6-2-5-2-8-3-2 9 4 3 3 4-1 1-4-2-1-2-6-5-4 1-3 3-1 5 2 3-1 2-6-2-9-2-2-5 1-2-3-4-9 0-3-3-2-3-4-4-1-2-3 1-4-4-4-2-4 0-2-1-6-3 0 2-2-4-2 2-5-2-4-2-1 3-3-3 0 2-3-2-3-2 2-1 6-2 0-2-2 0-5 2-4-1-1 0-a-2 2-2-5 1-3-7-2 5-5-3-1-3-4 1-5 3-1-1-3 3-8-1-4 2-3 1-9-2-5 1-3-5-1-6 6-4 0 1-4 2-4 5-6-2-1-2 2-2-2-1 8-3 4-3 2 2-3-2 0 0-3 3 0-2-4-3 3 3-7-5 6-2 0-1 2-1-6 4-5-3-4 2-6-1-2 0-3-2-4 0-2-2-1 3-8-2-4 0-6-3-2 1-4-1-4 4-5 6 0 2 6 2 2-3-9-3-1-4 0-2-2 2-1-2-4-1 3-2 2-3 1-2-4-3-1 0 4-1-1 0-4-4 3-2-6-2 1 1-4 1-5-2-1-3 1-1-5 1-2-3-2 2-7 0 5 2-3-2-5 1-6-2-4 0-5-1 1-2-3 3-a 2-2 3 b 1-b 0-3-3-2-1 2-6 0-3 3 1 b 1 4 3 2 2 5-1 4-5 5-3-2 0-7-1-7-5-4-3 1 2 2 4 2 2 6 0 5-2 2-5-3 6 a 4 1 1 3-2 4 3 5-2 5-5-2 0 5-1 0-1 8-1-1 0 6-1-4 0 7-2-7-1 3 1 5-2 2-3 0 3-3-1-1-4 3-2-2 0 4-3 3-5 0-1-5-2-3-1 1-3-5-2 3-1-6-4 1 4 4 1 3 3 2-3 3 2 2-4 1-1 2-5-1 2 3-3 2-2-2-1 3-2 0-2-1-1 4 2 1 4-2 2 1-7 8-2 1-8-1-1 1 5 1-3-2 5 2 0 4-3 2-5 5-4 1 0 5-6 6-3 2-2 4-3 2-1 2-2-1-3 6 0 2-4-1 0 2-3 0-6 7-1 3-2-1-1 3-4-1-1-2 3-2-3-5-1 7-3 3-1 2-c 2-1 2-2 2-9 0-5-2-1-2-3 2-1-1-3 1-1 2-3 1 0-3 4-3 1 1 1-3-5 3-4 1 2-5-4 5 1-4-2 1-3-1 3-2 3 0 2-2-4 1-5-5 1 6-4 0 0-6-1 6 4 4-8 0-3-3 2-6 3 0 1-3 8-5-4 1-3 3-1-1-2-5 4-2-1-1-4 1 1 6-3 0-3-2-5 0-8-6-3 0-7-5-2-7-7-1-1-3-3 0-6-9-3-9-1-2 2-3 0-7 2-3-1-5 3 4 0-2-4-5 1-4 7 5 0 5 0 5 1-6 4 0 2-3 3 3 2 3 6 5 1-1-3-4 3-5 3-2 k-7-d 2-2 2-6 1-2 2-4 7-2-5 0-2 3-2-2-2-3 1-3-3 0-3 2-3 9-3-5 0 2-5 5-5 4-1 3-4 6-1-6 1-6 4-4 0-1-3 7-1-2-3-1 3-1-2-2 2-2-3-1 2-2 0 2-5 5-4 2 0 2-7 9-4 5-1-2-1-7 2-5 2 2-4 0-5-1 1-1 6-4 9-5 4-2-2-1 2 1 2-3 3-2-6 0-2 2 0 a-3-1-1-5 1-5 0-4-6-2 1 2 3-1 3-3 1-3 4 3-2 3 0 3 4 0 3-5 1-2 0-2 3-2 1 1-3-2-8-1 8-1 3-4 2-2-5 1-7-2 4 0 5-1 0-2-9 0 5-2 1-2-7-2-1-1-7 3-2-2-1 7-9 2-1 1 5 0-3-1-3 4-6 1 5-1 4 0 5-3 3 0 3 4-2 1-6 0-2 1-4 1-1 5 1 2 2-1 3 2 0 1-3 5-1 0-2-4 2-2-2 3-5 3 0 1-3 4 3 2-1 7-6 2-3-5 3-4 4-3 1-2-4 1-1 0-4-1 5-2 2-3 0-3-4-5-3 5-3 1-4 4-2 5 0-1-4 3-6 4-3 9-2-2-4-3 3-4 2 0-2-1-6 3-2 3-5-1-3 4-1 3-5 4-2 3-4 3 0 3 2-3 8 1 2-2 3-1 c 0 6 0-8 3-6-1-4 4-a 2-2 2-4 3-3 6-1 6 1 1-2-9 0 3-4 3-4-2 0-3 3-3 5-4 1-4 5-3 0 0-3 4-5-2 1-4 4-9 4-2 3-2 0-4-4 2 4-5 2 3 1-2 5 1 2-3 3-4-2-2 5-3 5-2 0 1 7-1 6-5 3-3-5 1-2 3 0 1-3-3 2-1-3 1-2-1-3 1-2 3-3-3 1-3 3-1 2-3 1-1-2 1-1 0-3 6-3-5 1 2-3-2-1 3-7 3-4-4 2-6 e-4 5 0 3-5-5 0-3-4 0 3-3-1-1-4-2 0-4-1-2 1-4 5 0-2-4 0-5 3-3 6 7 4 2 4 1 4-5 0-d 2-4-1-1 1-5-4 1 1-4-4 5-3 0 0 6-4 1-3 4-3 1-3 0-2-3-5-6 2 0 4 4-3-5-3-4 3 1-1-2-3 0-5-6 1-2 4 3 2 1 3 3 6 2 1 6 1-1 4 3-3-4 2 1 0-4-3-4-3 0-2-1 1-3 4-2 0-4 4-1 2 1 2-2-2-1-1-2-6 4-2 4-2 1-4-2-1 2-1-2-3-1-2-b 4 2 2-3-5-1 0-6 2-2 3-1 8 5 6 0 1 2 0-4 3-2 5 1-2-2 4-1 2-2 3 1-1 4 5-6 7 1 3-1 7 3 1 4 2-2 2 1-1 4 5-7 4-1 3-7 2 2 6 0 3 2 1 4 4 0 2 8-6 6 6-3 5 3 1 3-2 5 3-4 0-5-3-1-4-8 0-4 3-1 4-1 2-2 4 0 3 3 4 0-5-4 5-4 7-1 4-3-4 2-a 1-2-2-1-8 2-2 1-5 4-6 3-1 2-3-4 2-7 7-3-1 2 3-3 7 2 3 1 4 2 3-3 2-4-2-3 4-9 3-1-2 4-5-5 2-4-1-6-2-5-3 3-4 3-6 1-6-1 0-3 9-3 4-2-2-1 1 2 6-2 2 0 4-3 3-7-1-3-2-2-4-4 4-5-2 3-4-4 4-6 1-1-4-2 4-3 1-6 1-4 4-4 1-4-4-1 1-3 1-2-5-1 1-4-2 1-2 2 0 5 2 1-2-5-4-5 1-2-5 5-3 3-1 1-2 3 0 2 3 1 5 0-6-2-3 8-2 9 1-4-2-i 2-3 3-2 0-2-5 2-2 1 2 1-4-6 0 5-2 4-1 3-2 4 2 1-1 7 3 6-3 1-2 5-1-4 0-4 3-6 0-2-2-5 0-7-4 0-3 a 0-9-4 8 0-1 2 5-1-7-3 3-2-5 1-a 0-3-5 2-5 4-1 3 3 2-1-2-3 3-1-6 1 3-4 5-2 5-8 6-1 9 2 3 4-5 1-1 2 5-2 9-1 1 1-2 a 5-9 5 6 3 0-6-7 b 0 4 3 6-1 3-5 2-1 7 4 2-3-8-2-5 1-3 5-a-3-7 1-3-2-7-1-3 2-4-4 9 0 2-2-f 0-a-1-c 4-3-3 2-5 4 2 4-7 3 1-8-8-4-1-2-5 5-5 4 4 0 3 9 7 0 6 5-8-7-2-1-2 2-6 8 2 2 5 1-6 8-2 3 2-1 9-3 7 5-7 0-5 4 4 1 3 3-2 b 2-d-4-7-9 2-8 5-4 a-5 4 9 7 b 0 6 2-3-4-b-4-6-1-7 4-1 4 4-1-5 7-4 8 3 1 7 5 9 0 7-3 4 1 4 3-8 0-8 4-2 4 3 4-4-6 1-6-2-5-6 3-1-6-8-7-2-a 5-5 0-3-3 7-4 a 0-6-4-d 1 0-5 3-3 a-1 3 4 7-8 7 8 1-8 7 1 2 b 1-9 9 4 7 5 c-4-c 1-4-3 4-7 f-6 9 0 1-5-j 5-5 4-7 0-3-5-g 1 0-5 4-4-6-b f-8 b a 8-7 5 0-4 7 d-7 5 3 5 f 6 2 4 5 6 1-h-e 0-6-a-b 6-8 4 9 8 6-1 8 9 4 4-4-6-2-3-6 a-1-e-3 5-3-9 1-3-9 3-4 e 2 1-4 h-4-f 1-6-9 a-3-3-7 7-4 f 1 1 9 3-4-2-a 9-a 2 5 5-9 8-4 5 d 7 9-6 a c-3 0-8 a-3 m 5 5-5-7-5 8-9-c 6 4-8 d-a j-8-2-5-e 0 0-4 i-e-c-3-i h a 3-7 d-b 5-b b-8 2-c 7-7-c-1-9 9-3 1-6-m c 6-g i-a-6-4 b-p a-7 2-9 7-2 9-f 4 4 3-e b h b 1 2-9 e-8-c 3-7-j-6-8 8-b i-6 8-9 8 3 m-a d-m-k l-7-e e-g-3-j-8 6-2-b j-10 c 4-8-n l-j-f-6 b-w p-k-9-f s-5 7-l 1b-9-1d 0 i-t y-b-c-8 i-d-a-6-p j-1-m 1h-m-w-3 12-h 6 z a-2-2-11-c-d p-b 6 a w-d-1-9 pz 0 m e 15 12 13 l t p 5 1g 9 2 2 q-8 o-y 1a-1e v-z 9-t-4-1b-m-m-1-1a-e-r-n-g 8-d-m-9 6-k-h-2 c-s-s-2-e-p-4 d g a t j 5-b j z a-4 f o a g c g o 2 l-a-b 4 n-f p h z-5 7 b d-7 b 8 f-6 9 k g 6 a i-6 9 f a 8 3 c j 8 m 4 4 7 w-d 4-c-7-g 4-a-f-d-g a-9-6-k-x-6-1-5-l g-4 1-l 8-3 w h g i-1 9 m-2 1j o 5-c v e-7-15-t-1d 4-p l-d n-t p-8 13-1h g g w-5 q s f x-3-16 i-1b 1-s-a-j-m-b-1-j g-1i 5-1n-q-r 2i 0 14 19 8 z-1q e-i 1c t j c w x 8 1g-l c-24 0 1g6|qm xd 5 b 9 4-9 7-8-1-a c-i 3 m 6 d-a 8 1 e a 8 1 e n 9 4 3 o 4 g 5 a 8 r i 4 b 7 7 g 8 9 7 3-7 7 3 a d j-9 2-b-9-b 2 c 1 5 6 6 4 c c 6 e-1 a-8 7-7 9 5 0 6 7 6 0 7-c 7-3 d 3 0-2 e 4 5 2 c 9 2 3 2 8 1 b-4 c-2 4 0 5-2 9-5 2-6 8-4 0-2 5 3 2-6 5-4 0-3-4-7 7 4 0 1 9-8 6-6 0-8 2 b 2-7 5 a 3 9 2 6-2 f-2-2 5 1 b-2 3-d 4-5 7 1 5-9-2-8 6-b 3-5 5-k-6-i 2-a 5-3-5-7-3-6 4-d-8 5 7-s 8-2 7-k-3-3 3-h-a-p 7-3 g-7 d-7 1-h-c 0-5-f 9-c 0-d 9-6 h-c-h r-m e-m 1-e 8 1 9-g h-2 h 4 i-2 2-d c-8 9-h-a b-c 2-9 c-h 0-e-h-k 5 9-6-d-6-d 1-c 8-2-8-b-1 5-a-8-4 9-8 c 0 t-j 6-j-3-q-f 1-e 6 i-i 9-e 12-a 9 7-2-9 5-5-1-8 8-f-6-2 1-d 8-5 2-a-b-7-5 c-m-z b-t 8-5-g-4-1 a-a 0-7 8-9-2-b-9 2 i-o-e 2 i-e-k 7-k i-t-e-h 1-f c-4-9-8-7 e-9-8-l 1i-6-1 7-10-3-c 8-n-2-c 9-b 5-k-j i-n-l h-3-3-8 a-k 4-k-c 1-1-j 6-d-5-9 9-8 8 7 7-j-5-f e-3-4-6 9-o r 9 q-4 i-8 i 2-5 b 2 8-6 a-10 u 4 d-h a d 1-b f y-i a-1 9 4 8-3 h 3 o-3 8 8 3 c-a d-3 h-8 k-a c-4 c|1k az 17 4-v-l s-k-1n-h-10 h-1-15 p-1a 1d w-z-1m q-4 1a 16 d r-g n w w u-17-8-12 f-5 l 16 6-p t-p y 1i-a-17 h-6 g l i-p y 5-5-12 p-6 t 18 p-r-b 12 i-1-8 10 l 1 r m d 12-m 1b-k 7-5 s-1u s-10 y-10 7-p r-r 8-1u-f-19-y-1y 5 15-x 5-q-t-h-3-s-1i 1|mj 144 6 w-i 19 1 e-r-5-2 8-j 1-1m 14-1e 9 g-h-q 6 h-k-m 9-7-g h-c-p 2 d-d e 4 c-q-a-1 m-q 3-g f-9-u 2-1-b-i 0-7-d c-g g-2-k-x 7-8 1r 4-9-7 o-j-u-7 l-b-6-d 8-d s-9 9 i-2-j 7-8 j e 12 0 i 11 c k-5 f-e 5-1 a-j 7 3 p 7 b|16n 1s1-c 29-m-4-m j-a-k 4-1r-e-j 3-e p-3 i-k i 7-2 c|1bs 1xl-1v-14 f-m p-3 m f 29-g-m 19 8 q|19f 10v 3 0 3 5-4 3-2 5-3 3 0 a-2-1-2-6 2-5-5-7 0-2-3-3 0-4-1-2 2-2 2 2 3-2-2-4-5-3-3 0-2-2 a 3-5-6 4-1-1-2-3 1 1-4-2-1-3 2-9-3-8 2-1-6-7-7 3 0 3-3-2-8-4-3 3-2-1-3-4-4-5-1 7 0-6-5-3-1 7 1 4-1 2 3 2-1-2-1 4 0 5-3 0-3-1-3 6 0 1-6-1-3-4 0-5-3 0-1 5 3 9 1 1 0 8-1-2 3-4 1 3 7-2 1-2 3 5-2 1 4-4 1 3 1 3 4 2-4 1-6 3-2 1-2-2-5 1-2 2 3 0 3 3 7-1 5-3-1-2 5 2 0 2-3 2 4 2-6-2-9 0-4-2-6-2 0-5 2 0-3 7-5 7-6 4-2 4 0 3 3 4 0 6 4-3 4-2 6 2 4 2 6-1 6 1 1-3 5-3 4-3-1-3 1-4 4-2 5 1 4 2 2 4 1 3 3 2 6-4 3-9 2-2 1-3 5-1-3-2 2 2 2 5 1 1 1-3 3 2 4-1 2-4 2-3 0-3-3-2 6 2 1 2-2|151 1oz c-g m-4 6-m 5 1l-9 v-a 9-l-j 7-9|1ib u7-3 0-3 3 0 5-4 1-2-1 0 2-3 8 3 0-3 9 2 3 0 2 6 2 0 3-3 0-4 2-4 5 0 2 1 3-7 3 0 1-6 4-2 2 4 0-5 2-1 6 3 2-2 1-3 4-4 3-3-1 3-5 0-3 3-2 1-4-3 2 0-6-2-1-1-7-3-2 1-3 3-3 0-5-1-2-2-8 2-6 8-8 6-b 4-3 3 0 2-6 4-1 0 4 2 4 2-4 0-3 3-1 0 2 2 1 1-2|1nk sl 3 2 1 3-3-2-1 2-4-3-1 3-2 1 0 3-3 3-3 0-3 4-3 3-5 1 2 2-4 2-2-3-3 2-1-2-5 3-5 1-2 3-1 7-3 6 1 3-7 6-2 0-2-6 2 0 0-3 4-5 2 0 3-6-6-2-3-5-4-1-3-2-1-3 3 0-1-3 3 2 1-3 2 0-3-7-5-7 2 1 2-2 3 1 5 7 0-5 5-5 1 3 2 1 1-6 1-1 6-1 6-4 3 4 1-1 3 1 3-3 4 1 9 4 2 3|17m 10i-3 3-a-3-5-3 0 3-2-2-4 0 4-4-2-4-5 0 1 4-2 1 0-7-3-1-2-3 1-7-3 0-2-2 3-2-3-2-2-1 0-2 3 2-4-4-2-1 4-4 3 0 3 3 7-4 6-2 6-2 4 2 4 7-3 3 2 2 2-2 4-2 0-a 1 0 5 8 0 2-3 2 6 8 2 6-2-2-1 2 2 6-1 7-3 4|lg uf-5-7 c-a-d-5 4-m 10-n 3 e-a c 2 f|yn 1tb-j s-w-k q-i|lw v3 m-d 0 g b e b 2-c f-4-d-e 3|16g 1x7 r 9-3 a-1p 0|1fu ve-2 1-2 3 2 2-1 5-4 7 0 3-3 2 1 2-2 4 0 5-1 1-1 6-3 2-1 5-3 a 0 2-2 3-1 7-2 7 0 3-4 9-1 2-2-2-1-5 1-8-1-5 0-7 1-3 9-o 5-2 3-9 5-9 0-7 2-2 1-7 2-3 4-1|sx ns-1 f-3 4-6 y-4-5 5-j-3-8-6 5-2-8-6 2-3-6 k-7-6-3-3-9-7 1 9-c 4 0 1 b|1oz 1w7-f-p-15-q 7-b e g o 6|1m8 rn-6-3 0-3 5 1 d-2 2-4 2-1 3-6 5 2-1 3 2 3 4 0 5 2 0 4 4 4 1 4-1 1-3-1-4 1 1 4-2 1-3-2 2-2-1-1-3 2-3 7-1 2-4 2-5-3 2-2-2-4-1-5-2-4-3-1|1cv u-q d 9-r 10-a|195 11a 2 1-2 3-2 1-7-2-7 3-c-8-7-2-2-2 2-2 2 0 0-3-3-3 1-3 2-2 7-1 5 3 1 3 a 6-1-3 4-2 0-3 3 3 3 5 2 2 1 3|1c4 u-w n 2-l m-c|1bm 122-3 3-3 0 3-2-5-1-4 0-7 7 3-1 0 3-5-1 1-3-3 2-2-1-5-5 2-3 3 0 1-4-4 0 1-2 4-1-1-4-3 1-1-3 4-1 2 1 4-4-1 5 2-1 2 4 3 0 1-3-1-2-3 0-3-5-5 4 0-2 1-4-3 1 2-3 6-2 2 2-2 1 0 4 3 2 6-1 3 2 1 2-5 5 2 5 3 1|1dy p-e-7 c-i n 0|n4 xi-r b 6-h-9-b c-3|15t fd-e 8-g 6-a-4 6-9 e-1-8-4 j-5 1 6|1rt 1ug-9 5-r-c o-c|1jq ob-2 5-3-1 0-3 4-3-3 1-3 2-1-4 1-4-1-1 0 4-2-1 2 6-1 3-2-1 0-3-2 1 1 3 3 3 2-2-1 5 1 3-5 0 1 3-2-4-3 2-2-2-2 2-3-9-2-8 1 0 5-4-1 5 2 5 0-3 2 1 2-5 2-1-3-6-1 3-2-3-1-1 3-4 2 0 1 4 8 0 4 4 1 2 3 1-2 5|1n4 o6 3-1-1 2-4 6-1 6 1 3-2 2-4 4 2 1-2 2-2 1-1-3-2 3-1-4-2 3-3 1 0-8-2-3 3-2 5 0-9-1 2-6 0 3 5-1 3-2 8-1|1a0 a1-j j 6-s 3-c|1dc 10f-1 4 0 2-2 2-4 0-6-3-3-1-5-4 1-2 0-8 3-7 4 5 3 3 3 0 1 2 6 3|p6 14a-f d-9-b 1-9 c 0|l5 j6 2-c l r 0 a|mo z4-a 2-9-f d-8|o9 12o 2-c h-f 1 a-c f|1db q-5-3 c-n d 0|1r8 1va 0 e-7 8-8-m|11f n6 0 c 0 6-3 1 0 2-4 1-2-1-4-6-3-3 3-1 2-2 6-5 1-4 2-2|15b wu-5 1-3-5-3 0 1-4 4-1-1-2 2-6 7-1 3-4 2 3-2 5 0-3-2 2 2 6|195 ta 0 7-5 3-3 0-2-3-3 4-3-2-2-2 1-3 4-4 4-2 2 0 1-4 3 0|qi rh-a 4-8-9 2-a f 5-6 6|1ar 1d 2 i-g h 7-l|lc iu f 5 4 k-b-a|299 ch-c 0-d-f f 1|nv zn-c-3-3-d b-2|zo 1t7-l-7-1-6 d-2|lc um-4 c-h-7 3-6|1k4 1vz-1-c 4-9 a n|l6 vg-1 g-7-1-2-n|n3 y3-d s-5-3 4-e|ss 19t-7 1-8-8 9-5 9 3|143 fx-1-4 f-6 3 8-4 6|16w 10q 2 6-5 2-3-2 0-2-2 1-3-2-1-4 3 2 0-2-1-3-4 0-2-1 1-2-3-1 4-2 4 1 2 3 4 1|1aj 84-j f-6-1 5-a|14q f3 n-f 1 9-4 4|17y 10j 2-6 2-2-2 a-3 7-5 e-2 1-1-5-3-2 3-1 2-7|116 p8 1 6-4 4-2-3-3-1-2-7-1-3 3-6 5 3|11d op 1 7-3 3 2 4-3 0-3 2-1-6-2 1-3-2 0-2 3-1 1-4|23a b4-a-7 1-5 d-2|1nr sg-2 2-4-1-2 1-4-4-3-2 0-2 2 0 2-4 6 0 2 2 1 4|1j9 1tn-9-c a-4 4 k|11k iy-1 6-3 2-7 0-2-3 3-7 6-1|13z gy-8 6-6-4 0-8 7 4 4-9|sx nc 2 a-5 0-2-d 4-9 4 1|1cp 1ka-9-3 6-b b i|1cg 1ky-6-i 3-f 4 i|19s av-7 6-7-2 9-e|10e jz 4-1 c 5-2 2-4 0-3 3-5 2-2-3 3-2-6-1|1a1 10l 1 2 1 3-3 1-5-1-5 2-2 3-5-1 3-5 5-1 0-3-2-2 1-1 3 2|28s bx b-2 3 7 0 9|10y pi 2 4-2 1-1-5-3 0-1 2 0 3-2 3 2 1 0 4-2 2-2-6 1-5 3-4-5-1-1-2 3-5-1-2 2-1 1 2 4 5|11v is-7 8-3-b 2-5 5 0|kx je 6-5 b 7-7 6|10w qn 2 2 0 4-1 5-2 3-3-3-1-4 1-7 2 1-2-6 1-2-1-2 1-2|ln l3-6-f a 5 3 9|18o ck-1 7-b-4 1-9|zc 17n 3 1-2 3-4 0-4-3-4-2-1 2-4-2 0-2 6-2 7 1|10p oe-2 0-2-5 0 3-3-4-1-3 4-1-2-3-1-9 1-1 1 4 3 5 1 5-2 1 2 3|1ey 1nb 0-5 m 5-c 3|lu kd-9-9-1-7 b 4|19a 9f-7-3 3-8 7-1|18d vd 0 3-6 0 1 3-2 5-2 0-2-3-3-1-1-2 4-3 4-1|1a2 7z-b 5 9-d 5-8|18i 11x-5-1-4 1-1-3-2 0-1-1 1-4 4-2 5 3|1pj b2-8 8-3-7 c-6|192 tp-1 4-1-2-2 4-3 3-3-2-1-6 1-2 6 0 3-1|10g 14p-2 4-3 4-3 0-1-2 1-4 3-4 2-4 2 0|qa rw-7 1-6-9 9-2|152 ge-7 4-7-7 6 0 2-5|185 bi 3-6 8 6-6 6|10i lv 1 5-1 3-3 3-1-4-3 4 0-9 1-1 2 3-1-6 1 0 1 6 1-3|1in tv-2 2-2-1-5 4 1 2-2 3-2-2-2-3 2-5 6-2 1 2|17s bn 2-8 c-5 3 0|14l gj-8 1-4-4 7-6|1nr rd-1 2-5 1-2-1-3 0-2-4 3-2 4 1 3 0|12w hn 3 5-b 4 1-8|t1 n5 2-b 5-4 3 4|17l yn 0-2-3-2 2-4 1 5 2 1 1 5-1 5-2 3-2-2-1-5|1lz o2-7-3-2-2 2-3-2-3 2-2 3 2 2 5-2 0 4 3|ss 1iq-2 6-9-g 8 4|1ji oq 3-3 3 1 1 2 2 5-2 3-1-2-2 1 0-3-4-2|14s 10u 4 2 a-1-1 1-6 0-3 1-6 0 0 8-1-1 1-a 3-a 2-2 0 4-3 3|1cv 1ky d e 9 6-5 2|17f 10v 3 4-6 1-8-8 0-3 5 4 2 2 2-1 1 3|1j2 oe-1 4-3-4 0 5-2 1-1-5 1-4 2-3 2 1|10i nh 3 3 6 2 2 3 0 4-3 2 0-4-3-2-1-3-2 0|1hn o4-4-4-3-2-1-4 1-9 1 2 2 5-2-1 3 8 2-1|1a8 zb-5 4-2-4 1-3 3-4|1m5 o3 6 0 3 2 1 2-4 1-3-2-1 2-4-1 0-3|rp 1ci 0 4-9-1-1-4|148 gq-6 6-4-3 2-4|18i ce-6-4 6-6 2 3|1hr q6-2 0 0 3-2 3-2-6 4-5 2-1 2 2|1l7 ge-6 5-6-8 8 2|1lo oe 5 0 1 2-6 5-2 0 0-5|193 aw-9 6-2-1 3-6|nt yw-4-a 5 3 3 5|128 il-b 0-3-3 8-1|114 140 7-1-2 1-4 1 1 1-6 2-7 3-1-3 4-2 6-1|10y or-2 5-3-2-1-2 2-7|10r jp-2 6-4-1 1-3-3-6|12z hd-1 8-6-5 1-3|151 116 2 2-1 4-5-1-3-2 2-2|1hh qq-1-2-2-1 5 0 7 3-3 3|1m6 g9-3-1 0-6 8 1|1gk rm-3-3 0-3 2-9 2 6|1hk r5-2 4-1 3-2 1-2-3 2-4 4-3|1l8 nh 3 1 0 4-2 2-4-4 0-3|1h4 ht-6-2 3-5 4 1|1ld oj 1-2 4-1 2 2-2 2 0 2-5 1-1-2 3 0|11y qp-2 3-4 1-2-4 3-2|tb nd-6 3-2-6 5 0|vf 188-1 2-5 0-1-6|1l4 g5-4-4 6-3 1 3|11f 13y a-1 2 1-4 1-5 0-3 2-2-2|1ug o6-4 1-4-4 3-2|14r gh-6 0-1-5 3 0|1mi or 0-3 2 2 0 6-4-2-1-4 1-1|14y zv-1 1-3-3-1-6 2-1 0 2 2 1 0 3|1n1 es-4 5-3-4 5-3|11j r3-1 4-8-5 2-1|108 m9-1 4-3-4 0-3 2-2|10h mp-7-6 1-2 4 1|15k 11o-3 4-3 1-1-3 3-2|1ju ol-1 5-3-2 1-6 1 4 0-3|1l3 mm 1-3-3-3 3-2 3 4-2 2-1 3|1i7 pf-5-1 3-6 2 2|1qk oa-3-2 1-3 5 4-3 4-1-1|r6 qn-3 6-4-1 1-3|1m3 oe-3 2 0 3-3-1 0-2 4-4|1mh o2-3 0 1-2 6 2-1 2-4 1|1hr qg 3 1 2 3-3 3|1jt oy 3-4 4 1-1 3|1h5 rd-1 3-2-1-2 1 3-5 5 0|18l 12u 1-1 3-2 2 0-2 4|1h4 qf 5 1-2 3-2 0-2-2|1he rf-3 3 1 2-4 2 0-4|123 13v 4-1 1 1-8 3-1-1|188 r6-2 5-2-1 0-4|115 qv 0 4-4-4 1-3|1im sw-3 3-2-1-1-4|1l6 oc 3 3-1 2-6-3|1k9 os-2 3-3-1 1-3|11d it-2 0 7-4-1 4|1rs nr 3 2-4 2-2 2-1-3 2 0|18r wu 1-2 6-1-4 4|10d na 0 4-2 0-1-7|1hv oc 4 5-3 1-2-2|158 11m-1 4-3 1-1-3|1l1 nm 0-5 3 3 1 4|1ky h4-2-3 1-4 3 4|10f 14h 4-6 3 0-6 6|1k0 o8 1 1-3 5 0-4-2-1|1og ti 0-3 3 0 0 2-2 3|14t 11f-1 2-3-4 2-2|1sb os-1 2-2-7 1 0|1n6 oo-4 0 1-2 3-1|1m9 ob 3-2 1 3-3 3|1uc nd-1 2-2-2 1-4|1fh t0-2-5 3-1-1 3 2 2|1l0 nb 2-3 1 3 0 3|12u 13n-6 3-1-2 6-2|1i7 pt-3 1-1 3-2-2 4-4|1u8 o2-1 1-4-4 3 0|1md nz-5 2-1-2 5-2|13b 13e 7 0-2 1-5 1|10c ki 2-2 2 6-3-2|1tf ow-4 1 0-1 0-3|1mg od 0 3-3 2 0-3|1n4 oq 1 0-2 5-1-4|1ly o6-3 0-1-2 4 0|1hz qo-2 3-2-1 1-3|1ki ob-1-1-1-4 3 2|11b is-3 0-1-3 4 1|1e3 y6-2 3-2-3 1-1|1i1 pw-4 2 4-5 3-1|17z r7-2 0 0-3 3-1|1p6 pw 1 4-1 1-2-3|1ll nq 1-5 2-1 1 1|1as 11j 0 5-2 2 2-8|1li o9-1 3-1-1 0-3|13u 13b 1 1-5 1-1-2|13y 13a 2-1 4 1-5 2|1ke o3 0-2 1-3 2 2|12x 13i 2-1 6 0 2 0|1k4 os-2 0 0-2 3-1|1hw qv-4 3 0-1 1-2|1k0 or 2-1-2 4-2-1|1i4 qb-1 2-2-1 2-2|1l5 nx 1 3-2-1 0-3|1m9 nx-4 3 1-3|1nl u9 0 1-2-1 0-2|1l8 lv-2 0 0-1 1-3|1m0 ol-1 1-3-1 2-2|1kc ok-1 2-1-2 0-2|1of oz-1 1-3 0 2-2|1mm p7 0 1-3 1-1-1|1kk p3 0-1 1-1 1 3|1fj t2 0 2-1 0-1-2|1kc ob 1 2-1 1-1-1|1kp p1 0 2-3-3 4 0|1le ko-1 1-2-1 1-1|1qt oc 2 0-1 2-1 0|18s 12m 4-1-3 2-1 2|1i5 qg-1 0-1-2 1-1|14i 13e 0-1 3 1-2 1|1ku np 0 2-1-2 1-1|1l2 mp 0 3-3-3 1 1"}})();
-/* Seven years abroad: a sea chart at night, and a sun that sails the route.
-   JJ.map(el, abroad) → {destroy()}. Needs JJ.land (land.js). Logos come from JJ.img[name] = {src, ar}, if there.
-   The coast is drawn once and only moved after that. One small canvas on top carries the sun and its trail.
-   The clock is the frame's own time, so a page that is hidden or scrolled away simply waits. */
+/* Seven years abroad, and the places studied: one flight over the Earth at night, steered by the reader's own scroll.
+   JJ.map(el, abroad) → {destroy()}. The pictures are JJ.img.earth (the world) and JJ.img.europe (close by), made by tools/render/earth.py from
+   NASA city lights, Natural Earth (both public domain) and GeoNames towns (geonames.org, CC BY 4.0).
+   A tall section with a stage that stays: the scroll says where the camera is, a spring makes it glide. The words are ordinary elements,
+   so without WebGL, with reduced motion or on paper the same section is a plain list over a still picture. */
 (function(){
-  var JJ = window.JJ = window.JJ || {};
-  var EMBER = '255,122,31', WARM = '255,176,120', FOAM = '232,239,241', DEEP = '#0e1b22';
-  var TOUR = 9, REST = .34, WAKE = .42;            // seconds: whole route, each stop, length of the bright wake
+  var JJ = window.JJ = window.JJ || {}, R = Math.PI / 180;
+  var EMBER = '255,122,31', WARM = '255,190,130';
+  /* The pictures' own frames in degrees: west, east, south, north */
+  var EU = [-13, 42, 35, 67];
 
-  function make(tag, cls, text){
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text) n.textContent = text;
+  function h(tag, cls, kids){
+    var n = document.createElement(tag); if (cls) n.className = cls;
+    [].concat(kids == null ? [] : kids).forEach(function(k){ if (k != null) n.appendChild(typeof k === 'object' ? k : document.createTextNode(k)); });
     return n;
   }
   function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
-  function smooth(t){ t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
-  function merc(lat){ return Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)); }
+  function mix(a, b, t){ return a + (b - a) * t; }
+  function ease(t){ t = clamp(t, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); }
+  function vec(lat, lon){ var c = Math.cos(lat * R); return [c * Math.sin(lon * R), Math.sin(lat * R), c * Math.cos(lon * R)]; }
+  function dot(a, b){ return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function add(a, b, k){ return [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]; }
+  function norm(a){ var l = Math.sqrt(dot(a, a)) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+  function cross(a, b){ return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function slerp(a, b, t){ var w = Math.acos(clamp(dot(a, b), -1, 1)); if (w < 1e-5) return a; var s = Math.sin(w), p = Math.sin((1 - t) * w) / s, q = Math.sin(t * w) / s; return [a[0] * p + b[0] * q, a[1] * p + b[1] * q, a[2] * p + b[2] * q]; }
+  function turn(a, b, t){ var d = ((b - a) % 360 + 540) % 360 - 180; return a + d * t; }
 
-  /* ── the chart ── */
-  var shores;
-  function readLand(){
-    if (shores || !JJ.land) return shores;
-    shores = JJ.land.d.split('|').map(function(s){
-      var v = s.match(/-?[0-9a-z]+/g), p = [], x = 0, y = 0;
-      for (var i = 0; i < v.length; i += 2){ x += parseInt(v[i], 36); y += parseInt(v[i + 1], 36); p.push(x, y); }
-      return p;
-    });
-    return shores;
-  }
-  function place(c){                                // a city in the units of the land file
-    var L = JJ.land || {west: 0, north: 70, k: 1};       // no land file: the words and the years still stand
-    return {x: (c.lon - L.west) * Math.PI / 180 * L.k, y: (merc(L.north) - merc(c.lat)) * L.k};
-  }
-  function trace(g, s, ox, oy){
-    g.beginPath();
-    readLand().forEach(function(p){
-      g.moveTo(p[0] * s + ox, p[1] * s + oy);
-      for (var i = 2; i < p.length; i += 2) g.lineTo(p[i] * s + ox, p[i + 1] * s + oy);
-      g.closePath();
-    });
-  }
-  /* Depth lines: the coast stroked wide in the line's tone, then a hair narrower in the water's tone. */
-  function drawChart(g, s, ox, oy, w, h, u){
-    g.fillStyle = DEEP; g.fillRect(0, 0, w, h);
-    g.lineJoin = 'round';
-    trace(g, s, ox, oy);
-    [[25, '#1c2d36', '#0f1e26'], [14, '#21343d', '#11232a'], [6, '#273b44', '#142830']].forEach(function(b){
-      g.lineWidth = (b[0] * 2 + 1.5) * u; g.strokeStyle = b[1]; g.stroke();
-      g.lineWidth = b[0] * 2 * u; g.strokeStyle = b[2]; g.stroke();
-    });
-    g.fillStyle = '#1f323b'; g.fill();
-    g.lineWidth = 1 * u; g.strokeStyle = '#4b616b'; g.stroke();
-  }
-  /* The same coast as the sun shows it. Only a round patch of it is ever seen. */
-  function drawLit(g, s, ox, oy, u){
-    g.lineJoin = 'round';
-    trace(g, s, ox, oy);
-    g.fillStyle = 'rgba(' + EMBER + ',.1)'; g.fill();
-    g.lineWidth = 1.5 * u; g.strokeStyle = 'rgba(' + WARM + ',.95)'; g.stroke();
-  }
-  function glow(size, stops){                       // a soft light with a little grain, so that the dark never bands
-    var c = make('canvas'), g = c.getContext('2d'), r = size / 2, f, d, i, n;
-    c.width = c.height = size;
-    f = g.createRadialGradient(r, r, 0, r, r, r);
-    stops.forEach(function(s){ f.addColorStop(s[0], s[1]); });
-    g.fillStyle = f; g.fillRect(0, 0, size, size);
-    d = g.getImageData(0, 0, size, size);
-    for (i = 3; i < d.data.length; i += 4) if (d.data[i]){ n = d.data[i] + (Math.random() - .5) * 5; d.data[i] = n < 0 ? 0 : n; }
-    g.putImageData(d, 0, 0);
-    return c;
-  }
+  /* ── the Earth: one triangle, a ray for every pixel ── */
+  var VERT = 'attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,0.,1.);}';
+  var FRAG = [
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH', 'precision highp float;', '#else', 'precision mediump float;', '#endif',
+    'varying vec2 q;uniform vec3 eye,fx,fy,fz,sun;uniform vec2 asp,off;uniform vec4 eu;uniform float near,day,seen,px;uniform sampler2D world,close;',
+    'const float PI=3.14159265;',
+    'float hash(vec2 v){v=fract(v*vec2(123.34,456.21));v+=dot(v,v+45.32);return fract(v.x*v.y);}',
+    'float noise(vec2 v){vec2 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}',
+    'void main(){',
+    ' vec3 d=normalize(fz+fx*((q.x-off.x)*asp.x)+fy*((q.y-off.y)*asp.y));',
+    ' float b=dot(eye,d),h2=dot(eye,eye)-b*b,alt=sqrt(max(h2,0.));',
+    ' vec3 c=vec3(0.);float disc=1.-h2;',
+    /* the air: thin and cold all round, warm where the sun waits under the edge */
+    ' vec3 g=normalize(eye-d*b);float s=dot(g,sun);',
+    ' float warm=smoothstep(-.25,.95,dot(normalize(d+g*.2),sun))*day;',
+    ' vec3 air=mix(mix(vec3(.30,.50,.62),vec3(.62,.46,.44),clamp(warm*2.4,0.,1.)),vec3(1.,.49,.22),clamp(warm*1.5-.25,0.,1.));',
+    ' float w=mix(.010,.034,smoothstep(1.02,2.6,length(eye)));',
+    ' if(disc<0.||b>0.){',
+    '  float o=max(alt-1.,0.);float a=exp(-o/w)*(.30+1.15*warm)+exp(-o/(w*5.))*(.05+.40*warm);',
+    '  if(b>0.)a=0.;',
+    '  c=air*a+vec3(1.,.86,.66)*exp(-o/(w*.35))*warm*warm*.8;',
+    '  vec2 st=vec2(atan(d.x,d.z),asin(d.y))*160.;vec2 id=floor(st);float r=hash(id);vec2 f=fract(st)-.5-(vec2(hash(id+3.),hash(id+7.))-.5)*.7;',
+    '  c+=vec3(.8,.9,1.)*step(.965,r)*smoothstep(.10,.0,length(f))*(r-.965)*18.*(1.-min(a*3.,1.));',
+    '  c=1.-exp(-c*1.25);gl_FragColor=vec4(c+vec3(.0275,.0510,.0650)*(1.-c),1.);return;}',
+    ' vec3 n=eye+d*(-b-sqrt(disc));n=normalize(n);',
+    ' float lon=atan(n.x,n.z)*180./PI,lat=asin(clamp(n.y,-1.,1.))*180./PI;',
+    ' vec2 u=vec2(lon/360.+.5,.5-lat/180.);',
+    ' vec3 t=texture2D(world,u).rgb;',
+    ' vec2 e=vec2((lon-eu.x)/(eu.y-eu.x),(eu.w-lat)/(eu.w-eu.z));',
+    ' vec2 m=smoothstep(vec2(0.),vec2(.05),e)*smoothstep(vec2(0.),vec2(.16,.05),1.-e);float k=m.x*m.y*near;',
+    ' if(k>0.)t=mix(t,texture2D(close,e).rgb,k);',
+    ' float light=max(t.r-t.b,0.);vec3 land=t-vec3(1.,.62,.3)*light*.55;',
+    /* closer than the picture is sharp, the lights keep a fine grain of their own */
+    ' float fine=noise(vec2(lon,lat)*vec2(26.,40.))*.5+noise(vec2(lon,lat)*vec2(70.,110.))*.5;t+=t*light*(fine-.5)*px;',
+    ' float mu=dot(n,-d),limb=pow(1.-mu,3.);',
+    /* dawn: the ground takes colour and the towns go out */
+    ' float up=smoothstep(-.12,.34,dot(n,sun))*day;',
+    ' vec3 dawn=max(land,0.)*vec3(3.4,2.5,2.0)*(.35+.65*max(dot(n,sun),0.))+vec3(.09,.045,.025);',
+    ' c=mix(t,dawn+t*.35,up*.85);',
+    ' vec3 haze=mix(vec3(.16,.28,.35),vec3(.95,.46,.20),clamp(warm*1.15,0.,1.));',
+    ' c=mix(c,haze*(.55+.62*warm),clamp(limb*(.62+.55*warm),0.,.94));',
+    ' c+=(hash(gl_FragCoord.xy*.013)-.5)/255.;',
+    ' gl_FragColor=vec4(mix(vec3(.0275,.0510,.0650),c,seen),1.);',
+    '}'].join('\n');
 
-  /* ── the route: four arcs as one long line, measured in land units ── */
-  function layRoute(points){
-    var line = [], stops = [0], len = 0, k, i, a, b, dx, dy, d, cx, cy, t, x, y, last;
-    for (k = 0; k < points.length - 1; k++){
-      a = points[k]; b = points[k + 1]; dx = b.x - a.x; dy = b.y - a.y; d = Math.hypot(dx, dy);
-      var bow = d * (d < 500 ? .30 : .2);           // every arc leans outwards, so the four make one shape
-      cx = (a.x + b.x) / 2 - dy / d * bow * points.side; cy = (a.y + b.y) / 2 + dx / d * bow * points.side;
-      for (i = k ? 1 : 0; i <= 44; i++){
-        t = i / 44;
-        x = (1 - t) * (1 - t) * a.x + 2 * t * (1 - t) * cx + t * t * b.x;
-        y = (1 - t) * (1 - t) * a.y + 2 * t * (1 - t) * cy + t * t * b.y;
-        if (last) len += Math.hypot(x - last.x, y - last.y);
-        line.push(last = {x: x, y: y, at: len});
-      }
-      stops.push(len);
+  function globe(cv){
+    var o = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: false };
+    var gl = cv.getContext('webgl', o); if (!gl) return null;
+    function sh(type, src){ var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('link');
+    gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'p'), 2, gl.FLOAT, false, 0, 0);
+    var U = {}; ['eye', 'fx', 'fy', 'fz', 'sun', 'asp', 'off', 'eu', 'near', 'day', 'seen', 'px', 'world', 'close'].forEach(function(n){ U[n] = gl.getUniformLocation(pr, n); });
+    gl.uniform4fv(U.eu, EU); gl.uniform1i(U.world, 0); gl.uniform1i(U.close, 1);
+    var max = gl.getParameter(gl.MAX_TEXTURE_SIZE), two = gl.getExtension('EXT_texture_filter_anisotropic');
+    [0, 1].forEach(function(i){ gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([7, 13, 17])); });
+    /* WebGL 1 makes smaller copies (mipmaps) only of pictures whose sides are powers of two, so a picture is drawn into such a frame first */
+    function put(i, im, w, ht){
+      w = Math.min(w, max); ht = Math.min(ht, max);
+      var c = document.createElement('canvas'); c.width = w; c.height = ht; var x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, w, ht);
+      gl.activeTexture(gl.TEXTURE0 + i); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      if (two) gl.texParameterf(gl.TEXTURE_2D, two.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(two.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+      c.width = 0;
     }
-    return {
-      line: line, stops: stops, len: len,
-      point: function(p){
-        p = clamp(p, 0, len);
-        var lo = 0, hi = line.length - 1, m;
-        while (hi - lo > 1){ m = lo + hi >> 1; if (line[m].at > p) hi = m; else lo = m; }
-        var A = line[lo], B = line[hi], f = B.at > A.at ? (p - A.at) / (B.at - A.at) : 0;
-        return {x: A.x + (B.x - A.x) * f, y: A.y + (B.y - A.y) * f, i: lo};
-      }
-    };
-  }
-
-  /* ── the places studied ── */
-  function studied(abroad){
-    var box = make('div', 'map-studied'), list = make('ul', 'map-places');
-    box.appendChild(make('h3', '', abroad.studiedTitle));
-    abroad.studied.forEach(function(s){
-      var li = make('li'), where = make('p', 'map-where', s[0]), img = JJ.img && JJ.img[s[3]], logo;
-      where.appendChild(document.createTextNode(' '));
-      where.appendChild(make('span', '', s[1]));
-      li.appendChild(where);
-      li.appendChild(make('p', 'map-what', s[2]));
-      if (img){
-        logo = make('span', 'logo');
-        logo.setAttribute('aria-hidden', 'true');
-        logo.style.setProperty('--src', 'url("' + img.src + '")');
-        logo.style.setProperty('--ar', img.ar);
-        li.appendChild(logo);
-      }
-      list.appendChild(li);
-    });
-    box.appendChild(list);
-    return box;
+    return { gl: gl, put: put, draw: function(v){
+      gl.viewport(0, 0, cv.width, cv.height);
+      gl.uniform3fv(U.eye, v.eye); gl.uniform3fv(U.fx, v.x); gl.uniform3fv(U.fy, v.y); gl.uniform3fv(U.fz, v.z); gl.uniform3fv(U.sun, v.sun);
+      gl.uniform2f(U.asp, v.tx, v.ty); gl.uniform2f(U.off, v.ox, v.oy); gl.uniform1f(U.near, v.near); gl.uniform1f(U.day, v.day); gl.uniform1f(U.seen, v.seen); gl.uniform1f(U.px, v.px);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    } };
   }
 
   JJ.map = function(el, abroad){
-    var top = make('div', 'map-top'), text = make('div', 'map-text'), stage = make('div', 'map-stage'),
-        sea = make('canvas'), water = make('div', 'map-sea'), fade = make('div', 'map-fade'), over = make('canvas', 'map-route'),
-        list = make('ol', 'map-stops'), g = over.getContext('2d'), still = window.matchMedia('(prefers-reduced-motion: reduce)'),
-        lit = make('canvas'), patch = make('canvas'), pg = patch.getContext('2d'), halo, falloff, dead = false;
-
+    var still = matchMedia('(prefers-reduced-motion:reduce)'), legs = abroad.legs, last = legs.length, N = abroad.studied.length;
+    var stage = h('div', 'map-stage'), cv = h('canvas', 'map-earth'), over = h('canvas', 'map-over'), names = h('div', 'map-names'), words = h('div', 'map-words');
+    cv.setAttribute('aria-hidden', 'true'); over.setAttribute('aria-hidden', 'true'); names.setAttribute('aria-hidden', 'true');
     el.classList.add('map');
-    text.appendChild(make('h2', '', abroad.title));
-    text.appendChild(make('p', 'map-lead', abroad.lead));
-    text.appendChild(make('p', 'map-body', abroad.body));
-    sea.setAttribute('aria-hidden', 'true'); over.setAttribute('aria-hidden', 'true');
-    water.appendChild(sea);
-    [water, fade, over].forEach(function(n){ stage.appendChild(n); });
 
-    /* The route: it leaves from the last stop, which is home, and ends there. */
-    var legs = abroad.legs, home = legs[legs.length - 1].to, byName = {};
-    var cities = abroad.cities.map(function(c){
-      var n = make('div', 'map-city' + (c.site ? ' is-site' : '')), p = place(c);
-      n.appendChild(make('b', '', c.name));
-      if (c.caption) n.appendChild(make('span', '', c.caption));
-      stage.appendChild(n);
-      return byName[c.name] = {name: c.name, site: !!c.site, x: p.x, y: p.y, el: n, dx: 0, dy: 0};
+    /* ── the words ── */
+    var intro = h('div', 'map-text map-p', [h('h2', '', abroad.title), h('p', 'map-lead', abroad.lead), h('p', 'map-body', abroad.body)]);
+    var stops = h('ol', 'map-stops', legs.map(function(l){
+      return h('li', 'map-p map-stop', [h('span', 'map-year', l.year), h('h3', '', l.to), l.logo && JJ.logoFor ? JJ.logoFor(l.logo) : null, l.who ? h('span', l.logo ? 'unseen' : 'map-who', l.who) : null]);
+    }));
+    var rows = abroad.studied.map(function(s){
+      var mark = s[3] && JJ.logoFor ? JJ.logoFor(s[3]) : null;
+      return h('li', 'map-place', [h('span', 'map-mark', mark || h('b', '', s[2].split(',')[0])), h('span', 'map-where', [h('strong', '', s[0]), ' ', s[1]]), h('span', 'map-what', s[2])]);
     });
-    var points = [byName[home]].concat(legs.map(function(l){ return byName[l.to]; })), turn = 0;
-    points.forEach(function(a, i){ var b = points[(i + 1) % points.length]; turn += a.x * b.y - b.x * a.y; });
-    points.side = turn > 0 ? -1 : 1;
-    var route = layRoute(points), last = legs.length;
+    var studied = h('div', 'map-studied map-p', [h('h3', '', abroad.studiedTitle), h('ul', 'map-places', rows)]);
+    [cv, over, names, h('div', 'map-shade'), words].forEach(function(n){ stage.appendChild(n); });
+    [intro, stops, studied].forEach(function(n){ words.appendChild(n); });
+    el.appendChild(stage);
+    var panels = [intro].concat([].slice.call(stops.children), [studied]);
 
-    var buttons = legs.map(function(l, i){
-      var li = make('li'), b = make('button', 'map-stop'), w = make('span', 'map-stop-to');
-      b.type = 'button';
-      b.appendChild(make('span', 'map-stop-year', l.year));
-      b.appendChild(document.createTextNode(' '));
-      w.appendChild(document.createTextNode(l.to));
-      if (l.who){ w.appendChild(document.createTextNode(' ')); w.appendChild(make('small', '', l.who)); }
-      b.appendChild(w);
-      b.addEventListener('click', function(){ go(i + 1); });
-      li.appendChild(b); list.appendChild(li);
-      return b;
+    /* ── the places ── */
+    var by = {}; abroad.cities.forEach(function(c){ by[c.name] = c; });
+    var home = by[legs[last - 1].to], route = [home].concat(legs.map(function(l){ return by[l.to]; }));
+    function mark(c, name, cls){ var n = h('div', 'map-city' + (cls || ''), name); names.appendChild(n); return { at: vec(c.lat, c.lon), el: n, on: 0 }; }
+    var work = legs.map(function(l){ return mark(by[l.to], l.to); });
+    var site = abroad.cities.filter(function(c){ return c.site; }).map(function(c){ return mark(c, c.name, ' is-site'); });
+    var study = abroad.studied.map(function(s){ return mark({ lat: s[4][0], lon: s[4][1] }, s[0]); });
+    /* one arc over the ground for every leg */
+    var arcs = legs.map(function(l, i){
+      var a = vec(route[i].lat, route[i].lon), b = vec(route[i + 1].lat, route[i + 1].lon), w = Math.acos(clamp(dot(a, b), -1, 1)), p = [];
+      for (var k = 0; k <= 56; k++){ var t = k / 56, v = slerp(a, b, t), up = 1 + w * .16 * 4 * t * (1 - t); p.push([v[0] * up, v[1] * up, v[2] * up]); }
+      return p;
     });
-    points.slice(0, last).forEach(function(c, i){ c.el.addEventListener('click', function(){ go(i || last); }); });
+    function arcAt(i, t){ var p = arcs[i], x = clamp(t, 0, 1) * (p.length - 1), k = Math.min(p.length - 2, Math.floor(x)); return add(p[k], add(p[k + 1], p[k], -1), x - k); }
 
-    top.appendChild(text); top.appendChild(stage); top.appendChild(list);
-    el.appendChild(top); el.appendChild(studied(abroad));
-
-    /* ── state ── */
-    var pos = 0, seen = 0, veil = 1,                // where the sun is, how far the trail reaches, how bright the trail is
-        plan = null, whole = false, begun = false, near = false, frame = 0, before = 0, speed = 0, now = 0,
-        view = null, cam = {x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0};
-
-    function mark(i){
-      now = i;
-      buttons.forEach(function(b, k){ if (k + 1 === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-      cities.forEach(function(c){ c.el.classList.toggle('is-now', i > 0 && c === points[i]); });
+    /* ── the flight plan. Each key: how far down the scroll (in screens), where, how high, how much the camera leans, which way it looks ── */
+    var keys, total, wide;
+    function plan(){
+      wide = innerWidth >= 960 && innerHeight >= 560;
+      var z = wide ? 1 : innerHeight > innerWidth ? 1.32 : 1.1, c = function(n){ return by[n]; }, s = 0; keys = [];
+      function key(hold, go, lat, lon, up, lean, look, day, on){ s += go; keys.push({ s: s, lat: lat, lon: lon, v: vec(lat, lon), up: up * z, lean: lean, look: look, day: day, on: on }); if (hold) { s += hold; keys.push({ s: s, lat: lat, lon: lon, v: vec(lat, lon), up: up * z * .93, lean: lean, look: look + 5, day: day, on: on }); } }
+      key(.15, 0, 46, 12, 2.05, 0, 0, .75, 0);
+      var looks = [[.36, 50, -28, .55], [.27, 52, -4, .5], [.30, 58, 128, .85]];
+      legs.forEach(function(leg, i){ var k = i === last - 1 ? [.42, 48, 22, 1] : looks[i % 3], l = c(leg.to); key(.34, i ? .64 : .9, l.lat, l.lon, k[0], k[1], k[2], k[3], i + 1); });
+      var P = abroad.studied.map(function(q){ return q[4]; });
+      P.forEach(function(q, i){ var far = q[1] < -30; key(.12, i ? .32 : .62, q[0], q[1], far ? .75 : .6, far ? 40 : 34, far ? 40 : 0, .6, last + 1 + i); });
+      if (wide) key(.24, .6, 47, -44, 2.15, 0, 0, .85, last + 1 + N); else key(.24, .6, 50, -26, innerHeight > innerWidth ? 3.1 : 2.2, 0, 0, .85, last + 1 + N);
+      total = s;
+      el.style.setProperty('--long', total.toFixed(2));
     }
 
-    /* ── plans: each one says where the sun is after t seconds ── */
-    function tour(){
-      var legsLen = [], sum = 0, i, t = .5, run = TOUR - .5 - REST * (last - 1), parts = [];
-      for (i = 0; i < last; i++){ legsLen.push(Math.pow(route.stops[i + 1] - route.stops[i], .62)); sum += legsLen[i]; }
-      for (i = 0; i < last; i++){
-        var d = run * legsLen[i] / sum;
-        parts.push({t: t, d: d, a: route.stops[i], b: route.stops[i + 1]});
-        t += d + REST;
-      }
-      var fresh = seen > 0;
-      pos = 0; whole = false; if (!fresh) seen = 0;
-      return function(t){
-        if (fresh){                                 // a second look: the old trail fades before the sun leaves
-          veil = 1 - clamp(t / .6, 0, 1);
-          if (t < .6) return true;
-          fresh = false; seen = 0; veil = 1;
-        }
-        for (var i = 0; i < parts.length && t >= parts[i].t; i++){
-          pos = parts[i].a + (parts[i].b - parts[i].a) * smooth((t - parts[i].t) / parts[i].d);
-          if (now !== i + 1 && t >= parts[i].t + parts[i].d * .8) mark(i + 1);   // a year is said when the sun gets there
-        }
-        seen = Math.max(seen, pos);
-        return t < parts[last - 1].t + parts[last - 1].d;
-      };
-    }
-    function sail(i){
-      var a = pos, b = route.stops[i], L = route.len;
-      if (whole){                                   // the route is a ring now: take the shorter way round
-        if (i === last) b = 0;
-        a = a % L; b = b % L;
-        if (b - a > L / 2 + 1) a += L; else if (a - b > L / 2 + 1) b += L;
-      }
-      var d = Math.abs(b - a), time = .8 + 1.9 * Math.sqrt(d / L);
-      mark(i);
-      if (d < 1) return null;
-      return function(t){
-        var p = a + (b - a) * smooth(t / time);
-        pos = whole ? (p + L) % L : p;
-        seen = Math.max(seen, whole ? L : pos);
-        if (!whole && t >= time && i === last) whole = true;
-        return t < time;
-      };
-    }
-    function start(p){ plan = p && {at: p, t: 0}; wake(); }
-    function finish(){
-      plan = null; begun = whole = true; veil = 1; pos = seen = route.len; speed = 0; mark(last); aim(true); draw();
-    }
-    function go(i){
-      if (still.matches){ begun = whole = true; seen = route.len; pos = route.stops[i]; mark(i); aim(true); draw(); return; }
-      var home = i === last && whole && !plan && (pos < 1 || pos > route.len - 1);
-      begun = true; veil = 1;
-      start(home ? tour() : sail(i));
+    /* ── where the camera is for a scroll of p screens ── */
+    function cam(p){
+      var i = 0; while (i < keys.length - 2 && keys[i + 1].s < p) i++;
+      var a = keys[i], b = keys[i + 1], raw = clamp((p - a.s) / Math.max(.001, b.s - a.s), 0, 1), moves = a.on !== b.on, t = moves ? ease(raw) : raw;
+      var far = Math.acos(clamp(dot(a.v, b.v), -1, 1)), hop = moves ? Math.sin(Math.PI * t) * Math.min(.9, far * .55) : 0;
+      return { v: slerp(a.v, b.v, t), up: Math.exp(mix(Math.log(a.up), Math.log(b.up), t)) + hop, lean: mix(a.lean, b.lean, t) * (1 - Math.min(.45, hop * .8)), look: turn(a.look, b.look, t), day: mix(a.day, b.day, t),
+        from: a.on, to: b.on, t: moves ? t : 1, raw: raw, at: moves ? mix(a.on, b.on, t) : b.on };
     }
 
-    /* ── size ── */
-    function size(){
-      if (dead) return;
-      var w = stage.clientWidth, h = stage.clientHeight, i;
-      if (!w || !h || !JJ.land) return;
-      var beside = getComputedStyle(text).position === 'relative', R = stage.getBoundingClientRect(), T = text.getBoundingClientRect();
-      var left = beside ? T.right - R.left + 20 : 0, room = w - left, dpr = window.devicePixelRatio || 1;
-      var xs = cities.map(function(c){ return c.x; }), ys = cities.map(function(c){ return c.y; });
-      route.line.forEach(function(p){ xs.push(p.x); ys.push(p.y); });
-      var x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), y0 = Math.min.apply(0, ys), y1 = Math.max.apply(0, ys);
-      var pad = beside ? [Math.max(92, h * .115), 96, Math.max(92, h * .115), 40] : [Math.max(58, h * .125), 36, Math.max(74, h * .155), 26];     // top, right, bottom, left: room for the names
-      var s = Math.min((room - pad[1] - pad[3]) / (x1 - x0), (h - pad[0] - pad[2]) / (y1 - y0));
-      var ox = left + pad[3] + (room - pad[1] - pad[3] - (x1 - x0) * s) / 2 - x0 * s;
-      var oy = pad[0] + (h - pad[0] - pad[2] - (y1 - y0) * s) / 2 - y0 * s;
-      view = {w: w, h: h, s: s, ox: ox, oy: oy, left: beside ? Math.max(0, left - 180) : 0, cx: ox + (x0 + x1) / 2 * s, cy: oy + (y0 + y1) / 2 * s, big: beside};
+    var g = null, x2 = over.getContext('2d'), W = 0, H = 0, q = 1, pos = 0, want = 0, vel = 0, frame = 0, near = false, before = 0, seen = 0, ready = [0, 0], dead = false, shown = -1, V;
+    var STEEP = Math.tan(17.5 * R);
 
-      /* the chart, with a margin so that it can drift */
-      var m = view.m = Math.round(Math.max(w, h) * .09), cw = w + 2 * m, ch = h + 2 * m;
-      var q = Math.min(dpr, 3, Math.sqrt(6.5e6 / (cw * ch)));
-      sea.width = Math.round(cw * q); sea.height = Math.round(ch * q);
-      sea.style.width = cw + 'px'; sea.style.height = ch + 'px'; sea.style.left = sea.style.top = -m + 'px';
-      sea.style.transformOrigin = (view.cx + m) + 'px ' + (view.cy + m) + 'px';
-      drawChart(sea.getContext('2d'), s * q, (ox + m) * q, (oy + m) * q, sea.width, sea.height, q);
-      /* the lit coast is needed only near the route */
-      view.lq = Math.min(q, 2); view.lx = view.left - m;
-      lit.width = Math.round((w - view.left + 2 * m) * view.lq); lit.height = Math.round(ch * view.lq);
-      drawLit(lit.getContext('2d'), s * view.lq, (ox - view.lx) * view.lq, (oy + m) * view.lq, view.lq);
-      if (view.r !== (beside ? 230 : 130)){
-        view.r = beside ? 230 : 130;
-        halo = glow(view.r * 2, [[0, 'rgba(' + EMBER + ',.62)'], [.07, 'rgba(' + EMBER + ',.36)'], [.18, 'rgba(' + EMBER + ',.15)'], [.42, 'rgba(' + EMBER + ',.045)'], [1, 'rgba(' + EMBER + ',0)']]);
-        falloff = glow(view.r * 2, [[0, 'rgba(0,0,0,1)'], [.3, 'rgba(0,0,0,.7)'], [.7, 'rgba(0,0,0,.16)'], [1, 'rgba(0,0,0,0)']]);
-      }
-      patch.width = patch.height = Math.round(view.r * 2 * view.lq);
-      view.q = Math.min(dpr, 3, Math.sqrt(3.4e6 / ((w - view.left) * h)));
-      view.up = beside ? 100 : 64;                    // the light may reach a little past the chart
-      over.width = Math.round((w - view.left) * view.q); over.height = Math.round((h + 2 * view.up) * view.q);
-      over.style.width = (w - view.left) + 'px'; over.style.height = h + 2 * view.up + 'px'; over.style.left = view.left + 'px'; over.style.top = -view.up + 'px';
-      fade.style.setProperty('--from', (view.left ? view.left - 40 : 0) + 'px');
-      names();
-      aim(true); draw();
+    function view(c){
+      var t = c.v, up = t, east = norm([t[2], 0, -t[0]]), north = cross(up, east), a = c.look * R;
+      var ahead = add([north[0] * Math.cos(a), north[1] * Math.cos(a), north[2] * Math.cos(a)], east, Math.sin(a)), l = c.lean * R;
+      var eye = add(add(t, up, c.up * Math.cos(l)), ahead, -c.up * Math.sin(l)), fz = norm(add(t, eye, -1)), fx = norm(cross(fz, l < .01 ? ahead : up)), fy = cross(fx, fz);
+      var ty = STEEP * (W / H < .8 ? 1.12 : 1), tx = ty * W / H;
+      /* the look-at point sits beside the words on a wide screen and above them on a phone */
+      var side = wide || W > H * 1.3, ox = side ? .30 : 0, oy = side ? -.04 : .30;
+      return { eye: eye, x: fx, y: fy, z: fz, tx: tx, ty: ty, ox: ox, oy: oy };
+    }
+    function spot(p){                                   // a point in space → the screen, and whether the Earth hides it
+      var d = add(p, V.eye, -1), z = dot(d, V.z); if (z <= 0) return null;
+      var X = (dot(d, V.x) / z / V.tx + V.ox) * .5 + .5, Y = .5 - (dot(d, V.y) / z / V.ty + V.oy) * .5;
+      var L = Math.sqrt(dot(d, d)), u = [d[0] / L, d[1] / L, d[2] / L], b = dot(V.eye, u), h2 = dot(V.eye, V.eye) - b * b, hid = h2 < 1 && b < 0 && -b - Math.sqrt(1 - h2) < L - .004;
+      return { x: X * W, y: Y * H, hid: hid };
     }
 
-    /* Names: eight places round each mark, and the one that is free of the route, the frame and the other names wins. */
-    function names(){
-      var coast = [], v = view, gap = v.big ? 20 : 15, taken = [], track = route.line.map(function(p){ return [p.x * v.s + v.ox, p.y * v.s + v.oy]; });
-      var spots = cities.map(function(c){ return [c.x * v.s + v.ox, c.y * v.s + v.oy]; });
-      readLand().forEach(function(p){
-        for (var i = 0; i < p.length; i += 2){ var x = p[i] * v.s + v.ox, y = p[i + 1] * v.s + v.oy; if (x > 0 && x < v.w && y > 0 && y < v.h) coast.push([x, y]); }
-      });
-      cities.map(function(c, i){ return i; }).sort(function(a, b){ return cities[a].site - cities[b].site; }).forEach(function(i){
-        var c = cities[i], w = c.el.offsetWidth, h = c.el.offsetHeight, X = spots[i][0], Y = spots[i][1], best = null;
-        [[1, 0], [-1, 0], [0, -1], [0, 1], [.8, .8], [.8, -.8], [-.8, .8], [-.8, -.8]].forEach(function(o, k){
-          var dx = o[0] * gap + (o[0] > 0 ? 0 : o[0] < 0 ? -w : -w / 2), dy = o[1] * gap + (o[1] > 0 ? -h * .1 : o[1] < 0 ? -h * .9 : -h / 2);
-          if (!o[0]) dx = clamp(X + dx, v.left + 14, v.w - w - 14) - X;      // above or below: slide in from the edge
-          var a = X + dx, b = Y + dy, cost = k * .6, e = 7;
-          track.forEach(function(p){ if (p[0] > a - e && p[0] < a + w + e && p[1] > b - e + 4 && p[1] < b + h + e - 4) cost += 4; });
-          coast.forEach(function(p){ if (p[0] > a && p[0] < a + w && p[1] > b && p[1] < b + h) cost += .12; });
-          spots.forEach(function(p, n){ if (n !== i && p[0] > a - 10 && p[0] < a + w + 10 && p[1] > b - 8 && p[1] < b + h + 8) cost += 400; });
-          taken.forEach(function(t){ if (a < t[2] + 10 && a + w > t[0] - 10 && b < t[3] + 4 && b + h > t[1] - 4) cost += 900; });
-          var out = Math.max(0, 14 - a + v.left, a + w + 14 - v.w, 14 + v.h * .06 - b, b + h + 14 + v.h * .04 - v.h);
-          cost += out * 60;
-          if (!best || cost < best.cost) best = {cost: cost, dx: dx, dy: dy, box: [a, b, a + w, b + h]};
-        });
-        c.dx = best.dx; c.dy = best.dy; c.w = w; c.h = h; taken.push(best.box);
-      });
-    }
-
-    /* ── the view leans towards the sun, and comes back when it is home ── */
-    function aim(jump, dt){
-      if (!view) return false;
-      var p = route.point(pos), sx = p.x * view.s + view.ox, sy = p.y * view.s + view.oy;
-      var away = begun && now !== last && now ? 1 : 0;
-      var want = {x: (view.cx - sx) * (view.big ? .13 : .1) * away, y: (view.cy - sy) * .075 * away, z: .075 * away}, W = 1.7, moving = false;
-      ['x', 'y', 'z'].forEach(function(k){
-        var u = 'v' + k;
-        if (jump){ cam[k] = want[k]; cam[u] = 0; return; }
-        cam[u] += (W * W * (want[k] - cam[k]) - 2 * W * cam[u]) * dt;
-        cam[k] += cam[u] * dt;
-        var fine = k === 'z' ? .0001 : .04;
-        if (Math.abs(want[k] - cam[k]) > fine || Math.abs(cam[u]) > fine) moving = true;
-      });
-      return moving;
-    }
-
-    /* ── one picture ── */
+    function line(pts, w, col){ x2.beginPath(); var up = false; pts.forEach(function(s){ if (!s || s.hid) { up = false; return; } if (up) x2.lineTo(s.x, s.y); else x2.moveTo(s.x, s.y); up = true; }); x2.lineWidth = w; x2.strokeStyle = col; x2.stroke(); }
     function draw(){
-      if (!view) return;
-      var v = view, z = 1 + cam.z, q = v.q, i, n, a, b;
-      function X(x){ return (x * v.s + v.ox - v.cx) * z + v.cx + cam.x - v.left; }
-      function Y(y){ return (y * v.s + v.oy - v.cy) * z + v.cy + cam.y; }
-      sea.style.transform = 'translate3d(' + cam.x.toFixed(3) + 'px,' + cam.y.toFixed(3) + 'px,0) scale(' + z.toFixed(5) + ')';
-      cities.forEach(function(c){
-        c.el.style.transform = 'translate3d(' + clamp(X(c.x) + v.left + c.dx, 12, v.w - c.w - 12).toFixed(2) + 'px,' + (Y(c.y) + c.dy).toFixed(2) + 'px,0)';
-      });
-      g.setTransform(q, 0, 0, q, 0, v.up * q);
-      g.clearRect(0, -v.up, v.w, v.h + 2 * v.up);
-      var sun = route.point(pos), sx = X(sun.x), sy = Y(sun.y), r = v.r;
+      var c = cam(pos); V = view(c);
+      /* the sun waits south-east of Europe, under the edge, and rises over the last year abroad */
+      var dawn = ease(clamp(c.at - last + 1, 0, 1)) * clamp(last + 1.2 - c.at, 0, 1);
+      var s = norm(add(vec(mix(10, 18, dawn), mix(118, 150, dawn)), [0, 0, 0], 0));
+      V.sun = s; V.day = c.day; V.near = ready[1]; V.seen = seen; V.px = clamp(1.6 - c.up * 1.8, 0, 1.3);
+      if (g) g.draw(V);
 
-      /* the light on the water and on the coasts near the sun */
-      g.drawImage(halo, sx - r, sy - r, r * 2, r * 2);
-      var lq = v.lq, side = r * 2 / z, fx = (sx + v.left - cam.x - v.cx) / z + v.cx, fy = (sy - cam.y - v.cy) / z + v.cy;
-      pg.globalCompositeOperation = 'copy';
-      pg.drawImage(lit, (fx - side / 2 - v.lx) * lq, (fy - side / 2 + v.m) * lq, side * lq, side * lq, 0, 0, patch.width, patch.height);
-      pg.globalCompositeOperation = 'destination-in';
-      pg.drawImage(falloff, 0, 0, patch.width, patch.height);
-      var k = patch.height / (r * 2), T = (r - sy) * k, soft = pg.createLinearGradient(0, T, 0, T + v.h * k);   // it ends where the chart ends
-      soft.addColorStop(0, 'rgba(0,0,0,0)'); soft.addColorStop(80 / v.h, '#000'); soft.addColorStop(1 - 90 / v.h, '#000'); soft.addColorStop(1, 'rgba(0,0,0,0)');
-      pg.fillStyle = soft; pg.fillRect(0, 0, patch.width, patch.height);
-      g.drawImage(patch, sx - r, sy - r, r * 2, r * 2);
-
-      /* the trail that stays */
-      var line = route.line, end = route.point(seen), w = v.big ? 1.8 : 1.6;
-      if (seen > 0 && veil > 0){
-        g.lineJoin = g.lineCap = 'round';
-        g.beginPath(); g.moveTo(X(line[0].x), Y(line[0].y));
-        for (i = 1; i <= end.i; i++) g.lineTo(X(line[i].x), Y(line[i].y));
-        g.lineTo(X(end.x), Y(end.y));
-        [[7, EMBER, .07], [3.2, EMBER, .15], [1, WARM, .9]].forEach(function(l){
-          g.strokeStyle = 'rgba(' + l[1] + ',' + l[2] * veil + ')'; g.lineWidth = w * l[0]; g.stroke();
-        });
+      x2.setTransform(q, 0, 0, q, 0, 0); x2.clearRect(0, 0, W, H); x2.lineJoin = x2.lineCap = 'round';
+      var at = clamp(c.at, 0, last), fade = clamp(last + 1 - c.at, .0, 1), big = wide ? 1.25 : 1;
+      x2.globalAlpha = seen * (.0 + fade);
+      if (fade > 0 && c.at > 0) for (var i = 0; i < last; i++){
+        var k = clamp(at - i, 0, 1); if (k <= 0) break;
+        var pts = [], n = Math.ceil(k * 48); for (var j = 0; j <= n; j++) pts.push(spot(arcAt(i, k * j / n)));
+        var now = i === Math.ceil(at) - 1; line(pts, 11 * big, 'rgba(' + EMBER + ',.07)'); line(pts, 5 * big, 'rgba(' + EMBER + ',.16)'); line(pts, 1.7 * big, 'rgba(' + WARM + ',' + (now ? 1 : .5) + ')');
       }
-      /* the bright wake behind the sun, as long as it is fast */
-      var tail = clamp(speed * WAKE, -route.len * .16, route.len * .16);
-      if (Math.abs(tail) > 2){
-        var way = [], ax, ay, dl, ww;
-        for (i = 0, n = 18; i <= n; i++){
-          a = pos - tail * (1 - i / n);
-          if (whole) a = (a + route.len) % route.len;
-          else if (a < 0) continue;
-          a = route.point(a); way.push([X(a.x), Y(a.y), i / n]);
-        }
-        if (way.length > 2){                        // one tapered shape, thin at the back and as wide as half a sun in front
-          n = way.length - 1;
-          var edge = [], fire = g.createLinearGradient(way[0][0], way[0][1], way[n][0], way[n][1]);
-          fire.addColorStop(0, 'rgba(' + WARM + ',0)'); fire.addColorStop(.55, 'rgba(255,196,146,.5)'); fire.addColorStop(1, 'rgba(255,214,172,1)');
-          for (i = 0; i <= n; i++){
-            a = way[Math.max(0, i - 1)]; b = way[Math.min(n, i + 1)];
-            ax = b[0] - a[0]; ay = b[1] - a[1]; dl = Math.hypot(ax, ay) || 1; ww = w / 2 + way[i][2] * way[i][2] * (v.big ? 2.4 : 1.8);
-            edge.push([way[i][0] - ay / dl * ww, way[i][1] + ax / dl * ww]);
-            edge.unshift([way[i][0] + ay / dl * ww, way[i][1] - ax / dl * ww]);
-          }
-          g.fillStyle = fire; g.beginPath();
-          edge.forEach(function(e, k){ if (k) g.lineTo(e[0], e[1]); else g.moveTo(e[0], e[1]); });
-          g.closePath(); g.fill();
+      /* the small sun that sails the route */
+      if (fade > 0){
+        var o = c.at <= 0 ? spot(arcs[0][0]) : spot(arcAt(Math.min(last - 1, Math.ceil(at) - 1), at - (Math.min(last - 1, Math.ceil(at) - 1))));
+        if (o && !o.hid){
+          var dot0 = clamp(1.25 - c.up * .34, .55, 1), r = 46 * big * dot0, f = x2.createRadialGradient(o.x, o.y, 0, o.x, o.y, r);
+          f.addColorStop(0, 'rgba(' + EMBER + ',.75)'); f.addColorStop(.18, 'rgba(' + EMBER + ',.28)'); f.addColorStop(1, 'rgba(' + EMBER + ',0)'); x2.fillStyle = f; x2.beginPath(); x2.arc(o.x, o.y, r, 0, 7); x2.fill();
+          f = x2.createRadialGradient(o.x, o.y, 0, o.x, o.y, 8 * big * dot0); f.addColorStop(0, '#fff0dc'); f.addColorStop(.5, '#ffa258'); f.addColorStop(1, '#ff7a1f'); x2.fillStyle = f; x2.beginPath(); x2.arc(o.x, o.y, 8 * big * dot0, 0, 7); x2.fill();
         }
       }
-      /* the marks */
-      cities.forEach(function(c){
-        var x = X(c.x), y = Y(c.y), m = c.site ? 2.2 : v.big ? 4 : 3.4;
-        if (c.site){ g.fillStyle = 'rgba(' + FOAM + ',.6)'; g.beginPath(); g.arc(x, y, m, 0, 7); g.fill(); return; }
-        g.fillStyle = DEEP; g.strokeStyle = 'rgba(' + FOAM + ',.92)'; g.lineWidth = 1.5;
-        g.beginPath(); g.arc(x, y, m, 0, 7); g.fill(); g.stroke();
-      });
-      /* the sun */
-      var R = v.big ? 10 : 8, f = g.createRadialGradient(sx, sy, 0, sx, sy, R);
-      f.addColorStop(0, '#ffb066'); f.addColorStop(.55, '#ff8a35'); f.addColorStop(1, '#ff7a1f');
-      g.fillStyle = f; g.beginPath(); g.arc(sx, sy, R, 0, 7); g.fill();
+      x2.globalAlpha = seen;
+      /* names stand by their places only when the flight is about them */
+      var L = c.at - last - 1;
+      work.forEach(function(m, i){ put(m, fade * (i + 1 === last ? 1 : clamp(1 - Math.abs(c.at - (i + 1)) * 1.1, 0, 1)) * (c.at < .25 ? 0 : 1), 0); });
+      site.forEach(function(m){ put(m, 0, 0); });
+      study.forEach(function(m, i){ var w = clamp(L + 1, 0, 1), me = clamp(1 - Math.abs(L - i) * 1.4, 0, 1), end = clamp(L - N + 1, 0, 1); put(m, w * Math.max(me, wide ? end : 0), w * (.55 + .45 * Math.max(me, end))); });
+      x2.globalAlpha = 1;
+      say(c);
+    }
+    function put(m, a, ring){
+      var o = spot(m.at), on = o && !o.hid && a > .02 && o.x > -40 && o.x < W + 40;
+      if (o && !o.hid && ring > 0){ x2.fillStyle = 'rgba(255,190,130,' + ring * .16 + ')'; x2.beginPath(); x2.arc(o.x, o.y, 13, 0, 7); x2.fill(); x2.fillStyle = 'rgba(255,240,222,' + ring + ')'; x2.beginPath(); x2.arc(o.x, o.y, 3.4, 0, 7); x2.fill(); }
+      m.el.style.opacity = on ? a.toFixed(3) : 0; if (on) m.el.style.transform = 'translate3d(' + o.x.toFixed(1) + 'px,' + o.y.toFixed(1) + 'px,0)';
+    }
+    /* which words are up */
+    function say(c){
+      var p = Math.round(c.at), row = clamp(p - last - 1, 0, N), panel = Math.min(p, last + 1), code = panel * 100 + row; if (c.t < 1 && c.from !== c.to && panel !== Math.min(c.from, last + 1) && c.t < .62) { panel = -1; code = -1; }
+      if (code === shown) return; shown = code;
+      panels.forEach(function(n, i){ n.classList.toggle('on', i === panel); n.classList.toggle('gone', panel >= 0 ? i < panel : i <= c.from); });
+      rows.forEach(function(n, i){ n.classList.toggle('now', panel === last + 1 && (row === i || row === N)); n.classList.toggle('all', row === N); });
+      studied.classList.toggle('all', row === N);
     }
 
     /* ── frames ── */
-    function wake(){ if (!frame && near && !dead){ before = 0; frame = requestAnimationFrame(tick); } }
+    function scroll(){ var r = el.getBoundingClientRect(); want = clamp(-r.top / stage.clientHeight, 0, total); wake(); }
+    function wake(){ if (!frame && near && !dead) { before = 0; frame = requestAnimationFrame(tick); } }
     function tick(t){
-      frame = 0;
-      if (dead || !near) return;
-      var dt = before ? clamp((t - before) / 1000, 0, .05) : 0, p = pos, moving;
-      before = t;
-      try {
-        if (plan){ plan.t += dt; if (!plan.at(plan.t)){ plan = null; if (pos >= route.len - 1) whole = true; } }
-        if (dt){
-          p = pos - p; if (Math.abs(p) > route.len / 2) p -= Math.sign(p) * route.len;
-          if (veil < 1) p = 0;
-          speed += (p / dt - speed) * Math.min(1, dt * 14);
-        }
-        moving = dt ? aim(false, dt) : true;
-        draw();
-      } catch (e){ finish(); return; }
-      if (plan || moving || Math.abs(speed) > 4) frame = requestAnimationFrame(tick);
-      else speed = 0;
+      frame = 0; if (dead || !near) return;
+      var dt = before ? clamp((t - before) / 1000, 0, .05) : .016; before = t;
+      var S = 9; vel += (S * S * (want - pos) - 2 * S * vel) * dt; pos += vel * dt;                 // a critically damped spring: the scroll leads, the camera glides after
+      if (ready[0] && seen < 1) seen = Math.min(1, seen + dt * 1.6);
+      draw();
+      if (Math.abs(want - pos) > .0004 || Math.abs(vel) > .0008 || (ready[0] && seen < 1)) frame = requestAnimationFrame(tick); else { pos = want; vel = 0; }
+    }
+    function size(){
+      if (dead) return; plan(); W = stage.clientWidth; H = stage.clientHeight; if (!W || !H) return;
+      q = Math.min(window.devicePixelRatio || 1, 2); var e = Math.min(q, Math.sqrt((wide ? 3.2e6 : 1.7e6) / (W * H)));
+      cv.width = Math.round(W * e); cv.height = Math.round(H * e); over.width = Math.round(W * q); over.height = Math.round(H * q);
+      scroll(); pos = want; vel = 0; shown = -1; if (near) draw();
     }
 
-    var eye, wide, timer;
-    function begin(){ if (begun) return; if (still.matches) finish(); else { begun = true; start(tour()); } }
-    size();
-    if (still.matches || !('IntersectionObserver' in window)){ near = true; finish(); }
+    var eye, wide0, load0 = false;
+    function load(){
+      if (load0) return; load0 = true;
+      try { g = globe(cv); } catch (e) { g = null; }
+      if (!g || !JJ.img || !JJ.img.earth) { plain(); return; }
+      cv.addEventListener('webglcontextlost', function(e){ e.preventDefault(); plain(); });
+      var small = innerWidth < 700, get = function(n, i, w, ht){ var im = new Image(); im.decoding = 'async'; im.src = JJ.img[n].src; return (im.decode ? im.decode() : new Promise(function(a, b){ im.onload = a; im.onerror = b; })).then(function(){ if (dead || !g) return; g.put(i, im, w, ht); ready[i] = 1; near ? wake() : 0; }); };
+      get('earth', 0, 4096, 2048).then(function(){ return get('europe', 1, small ? 2048 : 4096, small ? 2048 : 4096); }).catch(function(){ if (!ready[0]) { plain(); addEventListener('online', function(){ location.hash || 0; }, { once: true }); } });
+    }
+    function plain(){ g = null; dead = true; el.classList.add('plain'); }
+    if (still.matches || !('IntersectionObserver' in window)) plain();
     else {
-      mark(0); draw();
-      eye = new IntersectionObserver(function(es){
-        var e = es[es.length - 1];
-        near = e.isIntersecting;
-        if (near && (e.intersectionRatio >= (view && view.w >= 700 ? .55 : .9) || e.intersectionRect.height > window.innerHeight * (view && view.w >= 700 ? .55 : .8))) begin();
-        if (near && begun) wake();
-      }, {threshold: [0, .2, .4, .55, .7, .9]});
-      eye.observe(stage);
+      plan(); size();
+      eye = new IntersectionObserver(function(e){ near = e[e.length - 1].isIntersecting; if (near) { load(); size(); wake(); } }, { rootMargin: '120% 0px' }); eye.observe(el);
+      addEventListener('scroll', scroll, { passive: true });
+      wide0 = innerWidth + 'x' + innerHeight;
+      if ('ResizeObserver' in window) new ResizeObserver(function(){ if (stage.clientWidth !== W || stage.clientHeight !== H) size(); }).observe(stage);
     }
-    function resized(){ clearTimeout(timer); if (!view){ size(); return; } timer = setTimeout(function(){ if (view && stage.clientWidth === view.w && stage.clientHeight === view.h) return; size(); }, 120); }
-    if ('ResizeObserver' in window){ wide = new ResizeObserver(resized); wide.observe(stage); }
-    else window.addEventListener('resize', resized);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if (!dead && view){ size(); } });
-    function calm(){ if (still.matches) finish(); }
-    if (still.addEventListener) still.addEventListener('change', calm);
-
-    return {destroy: function(){
-      dead = true; cancelAnimationFrame(frame); clearTimeout(timer);
-      if (eye) eye.disconnect(); if (wide) wide.disconnect();
-      window.removeEventListener('resize', resized);
-      if (still.removeEventListener) still.removeEventListener('change', calm);
-    }};
+    JJ.map.at = function(p){ if (p == null) return { pos: pos, want: want, total: total, keys: keys.map(function(k){ return [k.s, k.on]; }), ready: ready, on: shown }; want = pos = p; vel = 0; draw(); };
+    return { destroy: function(){ dead = true; cancelAnimationFrame(frame); if (eye) eye.disconnect(); removeEventListener('scroll', scroll); } };
   };
 })();
 /* The front page. Words come from the locked content and go in as text. */
@@ -1426,7 +1253,7 @@
       h('div.role-txt', h('p.lead', s.role.body[0]), h('p', s.role.body[1])));
 
     /* The years abroad */
-    var abroad = h('section.abroad');
+    var abroad = h('section.abroad', { 'aria-label': s.abroad.title });
     if (JJ.map) JJ.map(abroad, s.abroad);
 
     /* Three lights */
@@ -1495,7 +1322,7 @@
   function card(it) {
     var pic = function (n, cls) { var i = JJ.img && JJ.img[n]; return i ? h('img' + (cls || ''), { src: i.src, alt: '', decoding: 'async', draggable: 'false' }) : null; };
     var art = h('div.art', { 'aria-hidden': 'true' }, pic(it.art, '.ground'));
-    if (it.art === 'shore') art.append(h('i.mist'), h('i.mist.b'));
+    if (it.art === 'shore') { art.textContent = ''; ['far', 'mid', 'near'].forEach(function (d) { art.append(h('div.deep.' + d, pic('shore-' + d), pic('shore-' + d + '-sun', '.sun')), d === 'far' ? h('i.mist') : d === 'mid' ? h('i.mist.b') : ''); }); }
     if (it.art === 'coins') { art.textContent = ''; art.append(coins(pic)); }
     if (it.art === 'flight') art.append(
       h('div.cast', h('div.as-b', pic('wing-shadow', '.l'), pic('wing-shadow', '.r')), h('div.as-e', pic('eagle-wing', '.l'), pic('eagle-wing', '.r'), pic('eagle-body', '.eb'))),
@@ -1651,17 +1478,10 @@
   };
   JJ.day.altitude = altitude; JJ.day.dayOf = dayOf;
 })();
-/* The CV as a page. Every word comes from content/cv.json, in its order. Nothing is folded: it is two minutes of reading.
+/* The CV as one white sheet, the twin of the PDF. Every word comes from content/cv.json, in its order. Styles: css/cv.css.
    JJ.cv(el, data, {go}) */
 (function(){
   var JJ = window.JJ = window.JJ || {};
-  var SVG = 'http://www.w3.org/2000/svg';
-  var ICON = {
-    back: 'M19 12H5M11 6l-6 6 6 6',
-    down: 'M12 5v14M6 13l6 6 6-6',
-    share: 'M12 15V4M8 7.5 12 3.5l4 4M8 11H6v9.5h12V11h-2',
-    link: 'M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'
-  };
 
   /* h('p', 'class', text | node | [text, node …]). A word with a hyphen is never broken at the hyphen. */
   function text(n, t){
@@ -1680,98 +1500,93 @@
     });
     return n;
   }
-  function icon(name){
-    var s = document.createElementNS(SVG, 'svg'), p = document.createElementNS(SVG, 'path');
-    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
-    p.setAttribute('d', ICON[name]); s.appendChild(p);
-    return s;
-  }
   /* Safari drops the list role from lists without markers, so it is said out loud. */
   function list(cls, items){ var n = h('ul', cls, items); n.setAttribute('role', 'list'); return n; }
-  function spaced(parts, make){
+  function lines(parts, cls){
     var out = [];
-    parts.forEach(function(p, i){ if (i) out.push(' '); out.push(make(p, i)); });
+    parts.forEach(function(p, i){ if (i) out.push(' '); out.push(h('span', cls || 'cv-line', p.trim())); });
     return out;
   }
+  function micro(t){ return t && h('h3', 'cv-micro', t); }
 
   /* ---------- the document ---------- */
 
+  /* A rule, the heading with its last word in grey, the content. */
   function section(id, title, kids){
-    var t = h('h2', '', title), s = h('section', 'cv-sec cv-' + id, [t, h('div', 'cv-main', kids)]);
+    var cut = title.lastIndexOf(' ') + 1;
+    var t = h('h2', '', [title.slice(0, cut), h('span', cut ? 'cv-soft' : '', title.slice(cut))]), s = h('section', 'cv-sec cv-' + id, [t].concat(kids));
     t.id = 'cv-' + id; s.setAttribute('aria-labelledby', t.id);
     return s;
   }
 
   function head(cv){
-    var h1 = h('h1', '', [h('span', 'cv-name', cv.name), ' ', h('span', 'cv-title', spaced(cv.title, function(w){ return h('span', '', w); }))]);
+    var h1 = h('h1', '', [h('span', 'cv-name', cv.name), ' '].concat(lines(cv.title)));
     h1.tabIndex = -1;
     var pic = h('img', 'cv-face');
     pic.alt = cv.name; pic.width = 271; pic.height = 319; pic.decoding = 'async';
     return h('header', 'cv-head', [
-      h1,
-      h('div', 'cv-id', [
-        pic,
-        h('div', 'cv-under', cv.under.map(function(t){ return h('p', '', t); })),
-        h('div', 'cv-avail', cv.availability.map(function(t){ return h('p', '', t); })),
-        list('cv-contact', cv.contact.map(function(c){
-          var v = h(c[2] ? 'a' : 'span', c[2] ? 'link' : '', c[1]);
-          if (c[2]) v.href = c[2];
-          if (/^https/.test(c[2])) { v.target = '_blank'; v.rel = 'noopener'; }
-          /* A number, an address and a town say what they are. A bare path does not. */
-          return h('li', '', [h('span', c[1].charAt(0) === '/' ? 'cv-soft' : 'unseen', c[0]), ' ', v]);
-        }))
-      ])
+      h1, pic,
+      h('div', 'cv-under', cv.under.map(function(t){ return h('p', '', t); })),
+      h('div', 'cv-avail', cv.availability.map(function(t){ return h('p', '', t); })),
+      list('cv-contact', cv.contact.map(function(c){
+        var v = h(c[2] ? 'a' : 'span', 'cv-val', c[1]);
+        if (c[2]) v.href = c[2];
+        if (/^https/.test(c[2])) { v.target = '_blank'; v.rel = 'noopener'; }
+        return h('li', '', [h('span', 'cv-micro', c[0]), ' ', v]);
+      }))
     ]);
   }
 
-  /* What hangs from the years: a role, a school, a board seat, a tool. */
-  function row(key, kids, tag){ return h(tag || 'li', 'cv-row', [h('p', 'cv-key', key), h('div', 'cv-text', kids)]); }
-
-  /* Three jobs in one line break between the jobs, not inside one. */
-  function jobs(t){
-    var one = t.match(/[^.]+\.?/g).map(function(x){ return x.trim(); });
-    return h('span', '', one.length > 1 ? spaced(one, function(x){ return h('span', 'cv-part', x); }) : t);
-  }
   function role(r){
-    var kids = [h('h3', '', spaced(r.titles, jobs)), h('p', 'cv-soft', r.company)];
+    var kids = [h('h3', '', lines(r.titles)), h('p', 'cv-muted', r.company)];
     if (r.stat) kids.push(h('div', 'cv-stat', [h('p', 'cv-fig', r.stat[0]), h('p', '', r.stat[1])]));
     if (r.bullets) kids.push(list('cv-points', r.bullets.map(function(b){ return h('li', '', b); })));
-    return row(r.dates, kids);
+    return h('li', 'cv-role', [h('p', 'cv-dates', r.dates), h('div', '', kids)]);
   }
-  function plain(e){ return row(e[0], [h('p', 'cv-what', e[1]), h('p', 'cv-soft', e[2])]); }
+
+  /* A qualification: short key, what it is, where it was. "University, Country" takes two lines where it stands on the right; a name breaks at its comma first. */
+  function qual(e){
+    var name = lines(e[1].match(/[^,]+,?/g), 'cv-part'), at = e[2].split(', '), meta = [at[0]];
+    if (at[1]) meta.push(h('span', 'cv-comma', ', '), h('span', 'cv-land', at.slice(1).join(', ')));
+    return h('li', 'cv-qual', [h('span', 'cv-key', e[0]), ' ', h('span', 'cv-what', name.length > 1 ? name : e[1]), ' ', h('span', 'cv-meta', meta)]);
+  }
 
   function page(cv){
-    var ex = h('h3', 'cv-sub', cv.education.execTitle);
+    var ed = cv.education, to = cv.tools;
     return h('article', 'cv-doc', [
       head(cv),
       section('summary', cv.summary.title, [h('p', 'cv-lead', cv.summary.lead), h('p', 'cv-body', cv.summary.body)]),
-      section('projects', cv.projects.title, list('cv-four', cv.projects.items.map(function(p){
-        return h('li', '', [h('h3', '', [h('span', 'cv-soft', p[0]), ' ', h('span', 'cv-fig', p[1])]), h('p', '', p[2])]);
+      section('projects', cv.projects.title, list('cv-two cv-boxes', cv.projects.items.map(function(p){
+        return h('li', '', [h('h3', '', [h('span', 'cv-micro', p[0]), ' ', h('span', 'cv-line', p[1])]), h('p', '', p[2])]);
       }))),
-      section('expertise', cv.expertise.title, list('cv-lines', cv.expertise.items.map(function(t){ return h('li', '', t); }))),
-      section('experience', cv.experience.title, list('cv-roles', cv.experience.roles.map(role))),
-      section('education', cv.education.title, [list('cv-rows', cv.education.schools.map(plain)), ex, list('cv-rows', cv.education.exec.map(plain))]),
-      section('boards', cv.boards.title, list('cv-roles cv-seats', cv.boards.roles.map(role))),
-      section('tools', cv.tools.title, [
-        h('div', 'cv-rows', cv.tools.blocks.map(function(b){ return row(b[0], h('p', '', b[1]), 'div'); })),
-        list('cv-langs', cv.tools.languages.map(function(l){ return h('li', '', [h('span', 'cv-fig', l[0]), ' ', h('span', 'cv-soft', l[1])]); }))
-      ])
+      section('expertise', cv.expertise.title, list('cv-two cv-areas', cv.expertise.items.map(function(t, i){
+        var n = h('span', 'cv-key', (i < 9 ? '0' : '') + (i + 1));
+        n.setAttribute('aria-hidden', 'true');
+        return h('li', '', [n, h('span', '', t)]);
+      }))),
+      section('experience', cv.experience.title, list('', cv.experience.roles.map(role))),
+      section('education', ed.title, h('div', 'cv-two cv-halves', [
+        h('div', '', [micro(ed.schoolsTitle), list('cv-quals', ed.schools.map(qual))]),
+        h('div', '', [micro(ed.execTitle), list('cv-quals', ed.exec.map(qual))])
+      ])),
+      section('boards', cv.boards.title, list('', cv.boards.roles.map(role))),
+      section('tools', to.title, h('div', 'cv-two cv-halves', [
+        h('div', '', to.blocks.map(function(b){ return h('div', 'cv-tool', [micro(b[0]), h('p', '', b[1])]); })),
+        h('div', '', [micro(to.languagesTitle), list('cv-langs', to.languages.map(function(l){ return h('li', '', [h('strong', '', l[0]), ' ', h('span', 'cv-muted', l[1])]); }))])
+      ]))
     ]);
   }
 
-  /* ---------- the bar ---------- */
+  /* ---------- round the sheet: back, the PDF, the link ---------- */
 
-  function round(cls, name, label){
-    var b = h('button', 'cv-act ' + cls, [icon(name), h('span', 'cv-act-t', label)]);
-    b.type = 'button';
+  function pill(tag, cls, label){
+    var b = h(tag, 'cv-act ' + cls, label);
+    if (tag === 'button') b.type = 'button';
     return b;
   }
 
   function pdfButton(cv, data, say){
-    var a = h('a', 'go', [
-      h('span', 'w', h('span', '', [h('span', 'cv-long', 'Download '), 'CV (PDF)'])),
-      h('span', 'o', icon('down'))
-    ]);
+    var a = pill('a', 'cv-pdf', [h('span', 'cv-long', 'Download CV ('), 'PDF', h('span', 'cv-long', ')')]);
     var url = null, file = null, asking = null;
     /* Safari on iPhone saves a blob link with a name. The browsers inside other apps, and a page opened from the
        home screen, show it with no way back or do nothing: there the phone's own sheet takes the file. */
@@ -1805,7 +1620,7 @@
   function shareButton(cv, data, say){
     var link = location.origin + location.pathname + '#k=' + data.site.share;
     var sheet = !!navigator.share && matchMedia('(pointer:coarse)').matches;
-    var b = round('cv-share', sheet ? 'share' : 'link', sheet ? 'Share link' : 'Copy share link');
+    var b = pill('button', 'cv-share', sheet ? 'Share link' : 'Copy share link');
 
     function copied(){ say.text('Link copied'); }
     function refused(){ say.link(link); }
@@ -1827,7 +1642,7 @@
     return b;
   }
 
-  /* One small answer beside the bar: "Link copied", or the link itself when the browser will not copy. */
+  /* One small answer over the page's foot: "Link copied", or the link itself when the browser will not copy. */
   function answer(){
     var live = h('p', 'cv-say'), field = h('input', 'cv-link'), timer;
     live.setAttribute('role', 'status');
@@ -1845,14 +1660,15 @@
     };
   }
 
-  function bar(cv, data, go){
-    var back = round('cv-back', 'back', 'Back'), say = answer();
-    back.addEventListener('click', function(){ go('profile'); });
-    return h('div', 'cv-bar', [back].concat(data.site.share ? h('div', 'cv-pass', [shareButton(cv, data, say), say.live]) : [], pdfButton(cv, data, say), say.field));
-  }
-
   JJ.cv = function(el, data, opt){
-    var cv = data.cv, root = h('div', 'cv', [bar(cv, data, opt.go), page(cv)]);
+    var cv = data.cv, say = answer(), back = pill('button', 'cv-back', '← Back');
+    back.addEventListener('click', function(){ opt.go('profile'); });
+    var root = h('div', 'cv', h('div', 'cv-wrap', [
+      h('div', 'cv-bar', [h('span', 'cv-mark', cv.name), pdfButton(cv, data, say), back]),
+      page(cv),
+      h('div', 'cv-bar cv-foot', [data.site.share ? shareButton(cv, data, say) : null, pdfButton(cv, data, say), say.field]),
+      say.live
+    ]));
     el.textContent = '';
     el.appendChild(root);
     var face = root.querySelector('.cv-face');

@@ -1,8 +1,8 @@
 # Handoff: start here
 
-Last changed 24 Dec 2026, 14.50 (Paris).
+Last changed 24 Dec 2026, 15.40 (Paris).
 
-**State:** the new site is whole on the branch `redesign` and passes 27 tests in Chrome (16 for the lock, 11 for the site). A design review (12 findings) and a break test (15 faults) are done and mended. The live site (`main`) is untouched. The three priority cards were made anew after that (butterfly and eagle). Nobody works on any file right now.
+**State:** the new site is whole on the branch `redesign` and has 28 tests in Chrome (16 for the lock, 12 for the site; after the last change only those it touches were run). A design review (12 findings) and a break test (15 faults) are done and mended. The live site (`main`) is untouched. After that: new priority cards (shore, butterfly and eagle, coins), the map became a flight over the Earth at night, the CV went back to the old layout. Nobody works on any file right now.
 
 **Next**
 1. Joonatan tries the private preview on his own iPhone: is the water smooth, does everything fit, is the map smooth?
@@ -23,8 +23,8 @@ Last changed 24 Dec 2026, 14.50 (Paris).
 | Living day | `day.js` | done, looked at at 10 moments in winter and summer |
 | Sea and lights | `sea.js` | done. Not tested: speed on a real phone |
 | Vault, lock, build, checks | `tools/vault.mjs`, `tools/check.mjs`, `vault.js`, `lock.*`, `build.mjs`, `tests/` | done |
-| Map | `map.*`, `land.js`, `tools/land.mjs` | done, 13 sizes checked |
-| CV | `cv.*` | done, prints on 3 pages |
+| Earth and the flight | `map.*`, `tools/render/earth.py` | done, looked at in 6 sizes. Not tested: speed on a real phone |
+| CV | `cv.*` | the old layout, prints on 3 pages |
 
 **Not tested anywhere yet: Safari, a real phone, a screen reader, a real mail.**
 
@@ -33,7 +33,7 @@ Last changed 24 Dec 2026, 14.50 (Paris).
 ```
 npm run build      # src + v → index.html, a/ (needs no code). Always before a push
 npm run check      # nothing private in the commit, build is fresh
-npm test           # 27 tests (Python Playwright, Chrome)
+npm test           # 28 tests (Python Playwright, Chrome)
 npm run unlock     # v/ → content/, needs the code in .pass or SITE_PASS
 npm run lock       # content/ → v/ after editing texts or photos
 npm run preview    # out/preview.html, everything open. Private, never commit

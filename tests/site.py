@@ -92,6 +92,17 @@ def paper(b, c):
 
 
 @test
+def the_flight_says_every_place(b, c):
+    v, p = home(b, c); assert p.evaluate("document.querySelector('.map').classList.contains('plain')") and all(p.locator(".map-stop h3").nth(i).is_visible() for i in range(3)) and p.locator(".map-what").nth(1).is_visible(); v.x.close()
+    for w, h in ((1440, 900), (390, 844)):
+        x = b.new_context(viewport={"width": w, "height": h}); p = x.new_page(); err = []; p.on("pageerror", lambda e: err.append(str(e))); p.goto(c.url + "#k=" + c.code); p.wait_for_selector("#hero h1"); p.wait_for_timeout(4500)
+        p.evaluate("scrollTo(0,document.querySelector('.map').getBoundingClientRect().top+scrollY)"); until(lambda: p.evaluate("JJ.map.at().ready[1]"), 60); said = []
+        for s, on in p.evaluate("JJ.map.at().keys"):
+            p.evaluate("s=>scrollTo(0,document.querySelector('.map').getBoundingClientRect().top+scrollY+s*document.querySelector('.map-stage').clientHeight)", s); until(lambda: p.evaluate("s=>Math.abs(JJ.map.at().pos-s)<.02&&document.querySelectorAll('.map-p.on').length===1", s), 40); said.append(p.inner_text(".map-p.on"))
+        assert all(any(t in q for q in said) for t in ("Some years away", "2001", "2003", "2005", "Studied")), said; assert not err, err; x.close()
+
+
+@test
 def cards_move_only_while_seen(b, c):
     v = Page(b, c); v.x.close(); x = b.new_context(viewport={"width": 1440, "height": 900}); p = x.new_page(); err = []; p.on("pageerror", lambda e: err.append(str(e)))
     p.goto(c.url + "#k=" + c.code); p.wait_for_selector("#hero h1"); p.wait_for_timeout(4500)

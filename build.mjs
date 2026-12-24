@@ -17,7 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url)), SRC = path.join(ROOT, 'src');
-const CSS = ['base', 'lock', 'profile', 'map', 'cv'], JS = ['sea', 'vault', 'lock', 'land', 'map', 'profile', 'day', 'cv', 'main'];
+const CSS = ['base', 'lock', 'profile', 'map', 'cv'], JS = ['sea', 'vault', 'lock', 'map', 'profile', 'day', 'cv', 'main'];
 const MIME = { woff2: 'font/woff2', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', svg: 'image/svg+xml' };
 
 const CSP = ["default-src 'none'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' blob: data:", "font-src 'self'",

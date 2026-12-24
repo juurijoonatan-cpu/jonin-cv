@@ -1,443 +1,272 @@
-/* Seven years abroad: a sea chart at night, and a sun that sails the route.
-   JJ.map(el, abroad) → {destroy()}. Needs JJ.land (land.js). Logos come from JJ.img[name] = {src, ar}, if there.
-   The coast is drawn once and only moved after that. One small canvas on top carries the sun and its trail.
-   The clock is the frame's own time, so a page that is hidden or scrolled away simply waits. */
+/* Seven years abroad, and the places studied: one flight over the Earth at night, steered by the reader's own scroll.
+   JJ.map(el, abroad) → {destroy()}. The pictures are JJ.img.earth (the world) and JJ.img.europe (close by), made by tools/render/earth.py from
+   NASA city lights, Natural Earth (both public domain) and GeoNames towns (geonames.org, CC BY 4.0).
+   A tall section with a stage that stays: the scroll says where the camera is, a spring makes it glide. The words are ordinary elements,
+   so without WebGL, with reduced motion or on paper the same section is a plain list over a still picture. */
 (function(){
-  var JJ = window.JJ = window.JJ || {};
-  var EMBER = '255,122,31', WARM = '255,176,120', FOAM = '232,239,241', DEEP = '#0e1b22';
-  var TOUR = 9, REST = .34, WAKE = .42;            // seconds: whole route, each stop, length of the bright wake
+  var JJ = window.JJ = window.JJ || {}, R = Math.PI / 180;
+  var EMBER = '255,122,31', WARM = '255,190,130';
+  /* The pictures' own frames in degrees: west, east, south, north */
+  var EU = [-13, 42, 35, 67];
 
-  function make(tag, cls, text){
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text) n.textContent = text;
+  function h(tag, cls, kids){
+    var n = document.createElement(tag); if (cls) n.className = cls;
+    [].concat(kids == null ? [] : kids).forEach(function(k){ if (k != null) n.appendChild(typeof k === 'object' ? k : document.createTextNode(k)); });
     return n;
   }
   function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
-  function smooth(t){ t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
-  function merc(lat){ return Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)); }
+  function mix(a, b, t){ return a + (b - a) * t; }
+  function ease(t){ t = clamp(t, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); }
+  function vec(lat, lon){ var c = Math.cos(lat * R); return [c * Math.sin(lon * R), Math.sin(lat * R), c * Math.cos(lon * R)]; }
+  function dot(a, b){ return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function add(a, b, k){ return [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]; }
+  function norm(a){ var l = Math.sqrt(dot(a, a)) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+  function cross(a, b){ return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function slerp(a, b, t){ var w = Math.acos(clamp(dot(a, b), -1, 1)); if (w < 1e-5) return a; var s = Math.sin(w), p = Math.sin((1 - t) * w) / s, q = Math.sin(t * w) / s; return [a[0] * p + b[0] * q, a[1] * p + b[1] * q, a[2] * p + b[2] * q]; }
+  function turn(a, b, t){ var d = ((b - a) % 360 + 540) % 360 - 180; return a + d * t; }
 
-  /* ── the chart ── */
-  var shores;
-  function readLand(){
-    if (shores || !JJ.land) return shores;
-    shores = JJ.land.d.split('|').map(function(s){
-      var v = s.match(/-?[0-9a-z]+/g), p = [], x = 0, y = 0;
-      for (var i = 0; i < v.length; i += 2){ x += parseInt(v[i], 36); y += parseInt(v[i + 1], 36); p.push(x, y); }
-      return p;
-    });
-    return shores;
-  }
-  function place(c){                                // a city in the units of the land file
-    var L = JJ.land || {west: 0, north: 70, k: 1};       // no land file: the words and the years still stand
-    return {x: (c.lon - L.west) * Math.PI / 180 * L.k, y: (merc(L.north) - merc(c.lat)) * L.k};
-  }
-  function trace(g, s, ox, oy){
-    g.beginPath();
-    readLand().forEach(function(p){
-      g.moveTo(p[0] * s + ox, p[1] * s + oy);
-      for (var i = 2; i < p.length; i += 2) g.lineTo(p[i] * s + ox, p[i + 1] * s + oy);
-      g.closePath();
-    });
-  }
-  /* Depth lines: the coast stroked wide in the line's tone, then a hair narrower in the water's tone. */
-  function drawChart(g, s, ox, oy, w, h, u){
-    g.fillStyle = DEEP; g.fillRect(0, 0, w, h);
-    g.lineJoin = 'round';
-    trace(g, s, ox, oy);
-    [[25, '#1c2d36', '#0f1e26'], [14, '#21343d', '#11232a'], [6, '#273b44', '#142830']].forEach(function(b){
-      g.lineWidth = (b[0] * 2 + 1.5) * u; g.strokeStyle = b[1]; g.stroke();
-      g.lineWidth = b[0] * 2 * u; g.strokeStyle = b[2]; g.stroke();
-    });
-    g.fillStyle = '#1f323b'; g.fill();
-    g.lineWidth = 1 * u; g.strokeStyle = '#4b616b'; g.stroke();
-  }
-  /* The same coast as the sun shows it. Only a round patch of it is ever seen. */
-  function drawLit(g, s, ox, oy, u){
-    g.lineJoin = 'round';
-    trace(g, s, ox, oy);
-    g.fillStyle = 'rgba(' + EMBER + ',.1)'; g.fill();
-    g.lineWidth = 1.5 * u; g.strokeStyle = 'rgba(' + WARM + ',.95)'; g.stroke();
-  }
-  function glow(size, stops){                       // a soft light with a little grain, so that the dark never bands
-    var c = make('canvas'), g = c.getContext('2d'), r = size / 2, f, d, i, n;
-    c.width = c.height = size;
-    f = g.createRadialGradient(r, r, 0, r, r, r);
-    stops.forEach(function(s){ f.addColorStop(s[0], s[1]); });
-    g.fillStyle = f; g.fillRect(0, 0, size, size);
-    d = g.getImageData(0, 0, size, size);
-    for (i = 3; i < d.data.length; i += 4) if (d.data[i]){ n = d.data[i] + (Math.random() - .5) * 5; d.data[i] = n < 0 ? 0 : n; }
-    g.putImageData(d, 0, 0);
-    return c;
-  }
+  /* ── the Earth: one triangle, a ray for every pixel ── */
+  var VERT = 'attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,0.,1.);}';
+  var FRAG = [
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH', 'precision highp float;', '#else', 'precision mediump float;', '#endif',
+    'varying vec2 q;uniform vec3 eye,fx,fy,fz,sun;uniform vec2 asp,off;uniform vec4 eu;uniform float near,day,seen,px;uniform sampler2D world,close;',
+    'const float PI=3.14159265;',
+    'float hash(vec2 v){v=fract(v*vec2(123.34,456.21));v+=dot(v,v+45.32);return fract(v.x*v.y);}',
+    'float noise(vec2 v){vec2 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}',
+    'void main(){',
+    ' vec3 d=normalize(fz+fx*((q.x-off.x)*asp.x)+fy*((q.y-off.y)*asp.y));',
+    ' float b=dot(eye,d),h2=dot(eye,eye)-b*b,alt=sqrt(max(h2,0.));',
+    ' vec3 c=vec3(0.);float disc=1.-h2;',
+    /* the air: thin and cold all round, warm where the sun waits under the edge */
+    ' vec3 g=normalize(eye-d*b);float s=dot(g,sun);',
+    ' float warm=smoothstep(-.25,.95,dot(normalize(d+g*.2),sun))*day;',
+    ' vec3 air=mix(mix(vec3(.30,.50,.62),vec3(.62,.46,.44),clamp(warm*2.4,0.,1.)),vec3(1.,.49,.22),clamp(warm*1.5-.25,0.,1.));',
+    ' float w=mix(.010,.034,smoothstep(1.02,2.6,length(eye)));',
+    ' if(disc<0.||b>0.){',
+    '  float o=max(alt-1.,0.);float a=exp(-o/w)*(.30+1.15*warm)+exp(-o/(w*5.))*(.05+.40*warm);',
+    '  if(b>0.)a=0.;',
+    '  c=air*a+vec3(1.,.86,.66)*exp(-o/(w*.35))*warm*warm*.8;',
+    '  vec2 st=vec2(atan(d.x,d.z),asin(d.y))*160.;vec2 id=floor(st);float r=hash(id);vec2 f=fract(st)-.5-(vec2(hash(id+3.),hash(id+7.))-.5)*.7;',
+    '  c+=vec3(.8,.9,1.)*step(.965,r)*smoothstep(.10,.0,length(f))*(r-.965)*18.*(1.-min(a*3.,1.));',
+    '  c=1.-exp(-c*1.25);gl_FragColor=vec4(c+vec3(.0275,.0510,.0650)*(1.-c),1.);return;}',
+    ' vec3 n=eye+d*(-b-sqrt(disc));n=normalize(n);',
+    ' float lon=atan(n.x,n.z)*180./PI,lat=asin(clamp(n.y,-1.,1.))*180./PI;',
+    ' vec2 u=vec2(lon/360.+.5,.5-lat/180.);',
+    ' vec3 t=texture2D(world,u).rgb;',
+    ' vec2 e=vec2((lon-eu.x)/(eu.y-eu.x),(eu.w-lat)/(eu.w-eu.z));',
+    ' vec2 m=smoothstep(vec2(0.),vec2(.05),e)*smoothstep(vec2(0.),vec2(.16,.05),1.-e);float k=m.x*m.y*near;',
+    ' if(k>0.)t=mix(t,texture2D(close,e).rgb,k);',
+    ' float light=max(t.r-t.b,0.);vec3 land=t-vec3(1.,.62,.3)*light*.55;',
+    /* closer than the picture is sharp, the lights keep a fine grain of their own */
+    ' float fine=noise(vec2(lon,lat)*vec2(26.,40.))*.5+noise(vec2(lon,lat)*vec2(70.,110.))*.5;t+=t*light*(fine-.5)*px;',
+    ' float mu=dot(n,-d),limb=pow(1.-mu,3.);',
+    /* dawn: the ground takes colour and the towns go out */
+    ' float up=smoothstep(-.12,.34,dot(n,sun))*day;',
+    ' vec3 dawn=max(land,0.)*vec3(3.4,2.5,2.0)*(.35+.65*max(dot(n,sun),0.))+vec3(.09,.045,.025);',
+    ' c=mix(t,dawn+t*.35,up*.85);',
+    ' vec3 haze=mix(vec3(.16,.28,.35),vec3(.95,.46,.20),clamp(warm*1.15,0.,1.));',
+    ' c=mix(c,haze*(.55+.62*warm),clamp(limb*(.62+.55*warm),0.,.94));',
+    ' c+=(hash(gl_FragCoord.xy*.013)-.5)/255.;',
+    ' gl_FragColor=vec4(mix(vec3(.0275,.0510,.0650),c,seen),1.);',
+    '}'].join('\n');
 
-  /* ── the route: four arcs as one long line, measured in land units ── */
-  function layRoute(points){
-    var line = [], stops = [0], len = 0, k, i, a, b, dx, dy, d, cx, cy, t, x, y, last;
-    for (k = 0; k < points.length - 1; k++){
-      a = points[k]; b = points[k + 1]; dx = b.x - a.x; dy = b.y - a.y; d = Math.hypot(dx, dy);
-      var bow = d * (d < 500 ? .30 : .2);           // every arc leans outwards, so the four make one shape
-      cx = (a.x + b.x) / 2 - dy / d * bow * points.side; cy = (a.y + b.y) / 2 + dx / d * bow * points.side;
-      for (i = k ? 1 : 0; i <= 44; i++){
-        t = i / 44;
-        x = (1 - t) * (1 - t) * a.x + 2 * t * (1 - t) * cx + t * t * b.x;
-        y = (1 - t) * (1 - t) * a.y + 2 * t * (1 - t) * cy + t * t * b.y;
-        if (last) len += Math.hypot(x - last.x, y - last.y);
-        line.push(last = {x: x, y: y, at: len});
-      }
-      stops.push(len);
+  function globe(cv){
+    var o = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: false };
+    var gl = cv.getContext('webgl', o); if (!gl) return null;
+    function sh(type, src){ var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('link');
+    gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'p'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'p'), 2, gl.FLOAT, false, 0, 0);
+    var U = {}; ['eye', 'fx', 'fy', 'fz', 'sun', 'asp', 'off', 'eu', 'near', 'day', 'seen', 'px', 'world', 'close'].forEach(function(n){ U[n] = gl.getUniformLocation(pr, n); });
+    gl.uniform4fv(U.eu, EU); gl.uniform1i(U.world, 0); gl.uniform1i(U.close, 1);
+    var max = gl.getParameter(gl.MAX_TEXTURE_SIZE), two = gl.getExtension('EXT_texture_filter_anisotropic');
+    [0, 1].forEach(function(i){ gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([7, 13, 17])); });
+    /* WebGL 1 makes smaller copies (mipmaps) only of pictures whose sides are powers of two, so a picture is drawn into such a frame first */
+    function put(i, im, w, ht){
+      w = Math.min(w, max); ht = Math.min(ht, max);
+      var c = document.createElement('canvas'); c.width = w; c.height = ht; var x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, w, ht);
+      gl.activeTexture(gl.TEXTURE0 + i); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      if (two) gl.texParameterf(gl.TEXTURE_2D, two.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(two.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+      c.width = 0;
     }
-    return {
-      line: line, stops: stops, len: len,
-      point: function(p){
-        p = clamp(p, 0, len);
-        var lo = 0, hi = line.length - 1, m;
-        while (hi - lo > 1){ m = lo + hi >> 1; if (line[m].at > p) hi = m; else lo = m; }
-        var A = line[lo], B = line[hi], f = B.at > A.at ? (p - A.at) / (B.at - A.at) : 0;
-        return {x: A.x + (B.x - A.x) * f, y: A.y + (B.y - A.y) * f, i: lo};
-      }
-    };
-  }
-
-  /* ── the places studied ── */
-  function studied(abroad){
-    var box = make('div', 'map-studied'), list = make('ul', 'map-places');
-    box.appendChild(make('h3', '', abroad.studiedTitle));
-    abroad.studied.forEach(function(s){
-      var li = make('li'), where = make('p', 'map-where', s[0]), img = JJ.img && JJ.img[s[3]], logo;
-      where.appendChild(document.createTextNode(' '));
-      where.appendChild(make('span', '', s[1]));
-      li.appendChild(where);
-      li.appendChild(make('p', 'map-what', s[2]));
-      if (img){
-        logo = make('span', 'logo');
-        logo.setAttribute('aria-hidden', 'true');
-        logo.style.setProperty('--src', 'url("' + img.src + '")');
-        logo.style.setProperty('--ar', img.ar);
-        li.appendChild(logo);
-      }
-      list.appendChild(li);
-    });
-    box.appendChild(list);
-    return box;
+    return { gl: gl, put: put, draw: function(v){
+      gl.viewport(0, 0, cv.width, cv.height);
+      gl.uniform3fv(U.eye, v.eye); gl.uniform3fv(U.fx, v.x); gl.uniform3fv(U.fy, v.y); gl.uniform3fv(U.fz, v.z); gl.uniform3fv(U.sun, v.sun);
+      gl.uniform2f(U.asp, v.tx, v.ty); gl.uniform2f(U.off, v.ox, v.oy); gl.uniform1f(U.near, v.near); gl.uniform1f(U.day, v.day); gl.uniform1f(U.seen, v.seen); gl.uniform1f(U.px, v.px);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    } };
   }
 
   JJ.map = function(el, abroad){
-    var top = make('div', 'map-top'), text = make('div', 'map-text'), stage = make('div', 'map-stage'),
-        sea = make('canvas'), water = make('div', 'map-sea'), fade = make('div', 'map-fade'), over = make('canvas', 'map-route'),
-        list = make('ol', 'map-stops'), g = over.getContext('2d'), still = window.matchMedia('(prefers-reduced-motion: reduce)'),
-        lit = make('canvas'), patch = make('canvas'), pg = patch.getContext('2d'), halo, falloff, dead = false;
-
+    var still = matchMedia('(prefers-reduced-motion:reduce)'), legs = abroad.legs, last = legs.length, N = abroad.studied.length;
+    var stage = h('div', 'map-stage'), cv = h('canvas', 'map-earth'), over = h('canvas', 'map-over'), names = h('div', 'map-names'), words = h('div', 'map-words');
+    cv.setAttribute('aria-hidden', 'true'); over.setAttribute('aria-hidden', 'true'); names.setAttribute('aria-hidden', 'true');
     el.classList.add('map');
-    text.appendChild(make('h2', '', abroad.title));
-    text.appendChild(make('p', 'map-lead', abroad.lead));
-    text.appendChild(make('p', 'map-body', abroad.body));
-    sea.setAttribute('aria-hidden', 'true'); over.setAttribute('aria-hidden', 'true');
-    water.appendChild(sea);
-    [water, fade, over].forEach(function(n){ stage.appendChild(n); });
 
-    /* The route: it leaves from the last stop, which is home, and ends there. */
-    var legs = abroad.legs, home = legs[legs.length - 1].to, byName = {};
-    var cities = abroad.cities.map(function(c){
-      var n = make('div', 'map-city' + (c.site ? ' is-site' : '')), p = place(c);
-      n.appendChild(make('b', '', c.name));
-      if (c.caption) n.appendChild(make('span', '', c.caption));
-      stage.appendChild(n);
-      return byName[c.name] = {name: c.name, site: !!c.site, x: p.x, y: p.y, el: n, dx: 0, dy: 0};
+    /* ── the words ── */
+    var intro = h('div', 'map-text map-p', [h('h2', '', abroad.title), h('p', 'map-lead', abroad.lead), h('p', 'map-body', abroad.body)]);
+    var stops = h('ol', 'map-stops', legs.map(function(l){
+      return h('li', 'map-p map-stop', [h('span', 'map-year', l.year), h('h3', '', l.to), l.logo && JJ.logoFor ? JJ.logoFor(l.logo) : null, l.who ? h('span', l.logo ? 'unseen' : 'map-who', l.who) : null]);
+    }));
+    var rows = abroad.studied.map(function(s){
+      var mark = s[3] && JJ.logoFor ? JJ.logoFor(s[3]) : null;
+      return h('li', 'map-place', [h('span', 'map-mark', mark || h('b', '', s[2].split(',')[0])), h('span', 'map-where', [h('strong', '', s[0]), ' ', s[1]]), h('span', 'map-what', s[2])]);
     });
-    var points = [byName[home]].concat(legs.map(function(l){ return byName[l.to]; })), turn = 0;
-    points.forEach(function(a, i){ var b = points[(i + 1) % points.length]; turn += a.x * b.y - b.x * a.y; });
-    points.side = turn > 0 ? -1 : 1;
-    var route = layRoute(points), last = legs.length;
+    var studied = h('div', 'map-studied map-p', [h('h3', '', abroad.studiedTitle), h('ul', 'map-places', rows)]);
+    [cv, over, names, h('div', 'map-shade'), words].forEach(function(n){ stage.appendChild(n); });
+    [intro, stops, studied].forEach(function(n){ words.appendChild(n); });
+    el.appendChild(stage);
+    var panels = [intro].concat([].slice.call(stops.children), [studied]);
 
-    var buttons = legs.map(function(l, i){
-      var li = make('li'), b = make('button', 'map-stop'), w = make('span', 'map-stop-to');
-      b.type = 'button';
-      b.appendChild(make('span', 'map-stop-year', l.year));
-      b.appendChild(document.createTextNode(' '));
-      w.appendChild(document.createTextNode(l.to));
-      if (l.who){ w.appendChild(document.createTextNode(' ')); w.appendChild(make('small', '', l.who)); }
-      b.appendChild(w);
-      b.addEventListener('click', function(){ go(i + 1); });
-      li.appendChild(b); list.appendChild(li);
-      return b;
+    /* ── the places ── */
+    var by = {}; abroad.cities.forEach(function(c){ by[c.name] = c; });
+    var home = by[legs[last - 1].to], route = [home].concat(legs.map(function(l){ return by[l.to]; }));
+    function mark(c, name, cls){ var n = h('div', 'map-city' + (cls || ''), name); names.appendChild(n); return { at: vec(c.lat, c.lon), el: n, on: 0 }; }
+    var work = legs.map(function(l){ return mark(by[l.to], l.to); });
+    var site = abroad.cities.filter(function(c){ return c.site; }).map(function(c){ return mark(c, c.name, ' is-site'); });
+    var study = abroad.studied.map(function(s){ return mark({ lat: s[4][0], lon: s[4][1] }, s[0]); });
+    /* one arc over the ground for every leg */
+    var arcs = legs.map(function(l, i){
+      var a = vec(route[i].lat, route[i].lon), b = vec(route[i + 1].lat, route[i + 1].lon), w = Math.acos(clamp(dot(a, b), -1, 1)), p = [];
+      for (var k = 0; k <= 56; k++){ var t = k / 56, v = slerp(a, b, t), up = 1 + w * .16 * 4 * t * (1 - t); p.push([v[0] * up, v[1] * up, v[2] * up]); }
+      return p;
     });
-    points.slice(0, last).forEach(function(c, i){ c.el.addEventListener('click', function(){ go(i || last); }); });
+    function arcAt(i, t){ var p = arcs[i], x = clamp(t, 0, 1) * (p.length - 1), k = Math.min(p.length - 2, Math.floor(x)); return add(p[k], add(p[k + 1], p[k], -1), x - k); }
 
-    top.appendChild(text); top.appendChild(stage); top.appendChild(list);
-    el.appendChild(top); el.appendChild(studied(abroad));
-
-    /* ── state ── */
-    var pos = 0, seen = 0, veil = 1,                // where the sun is, how far the trail reaches, how bright the trail is
-        plan = null, whole = false, begun = false, near = false, frame = 0, before = 0, speed = 0, now = 0,
-        view = null, cam = {x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0};
-
-    function mark(i){
-      now = i;
-      buttons.forEach(function(b, k){ if (k + 1 === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-      cities.forEach(function(c){ c.el.classList.toggle('is-now', i > 0 && c === points[i]); });
+    /* ── the flight plan. Each key: how far down the scroll (in screens), where, how high, how much the camera leans, which way it looks ── */
+    var keys, total, wide;
+    function plan(){
+      wide = innerWidth >= 960 && innerHeight >= 560;
+      var z = wide ? 1 : innerHeight > innerWidth ? 1.32 : 1.1, c = function(n){ return by[n]; }, s = 0; keys = [];
+      function key(hold, go, lat, lon, up, lean, look, day, on){ s += go; keys.push({ s: s, lat: lat, lon: lon, v: vec(lat, lon), up: up * z, lean: lean, look: look, day: day, on: on }); if (hold) { s += hold; keys.push({ s: s, lat: lat, lon: lon, v: vec(lat, lon), up: up * z * .93, lean: lean, look: look + 5, day: day, on: on }); } }
+      key(.15, 0, 46, 12, 2.05, 0, 0, .75, 0);
+      var looks = [[.36, 50, -28, .55], [.27, 52, -4, .5], [.30, 58, 128, .85]];
+      legs.forEach(function(leg, i){ var k = i === last - 1 ? [.42, 48, 22, 1] : looks[i % 3], l = c(leg.to); key(.34, i ? .64 : .9, l.lat, l.lon, k[0], k[1], k[2], k[3], i + 1); });
+      var P = abroad.studied.map(function(q){ return q[4]; });
+      P.forEach(function(q, i){ var far = q[1] < -30; key(.12, i ? .32 : .62, q[0], q[1], far ? .75 : .6, far ? 40 : 34, far ? 40 : 0, .6, last + 1 + i); });
+      if (wide) key(.24, .6, 47, -44, 2.15, 0, 0, .85, last + 1 + N); else key(.24, .6, 50, -26, innerHeight > innerWidth ? 3.1 : 2.2, 0, 0, .85, last + 1 + N);
+      total = s;
+      el.style.setProperty('--long', total.toFixed(2));
     }
 
-    /* ── plans: each one says where the sun is after t seconds ── */
-    function tour(){
-      var legsLen = [], sum = 0, i, t = .5, run = TOUR - .5 - REST * (last - 1), parts = [];
-      for (i = 0; i < last; i++){ legsLen.push(Math.pow(route.stops[i + 1] - route.stops[i], .62)); sum += legsLen[i]; }
-      for (i = 0; i < last; i++){
-        var d = run * legsLen[i] / sum;
-        parts.push({t: t, d: d, a: route.stops[i], b: route.stops[i + 1]});
-        t += d + REST;
-      }
-      var fresh = seen > 0;
-      pos = 0; whole = false; if (!fresh) seen = 0;
-      return function(t){
-        if (fresh){                                 // a second look: the old trail fades before the sun leaves
-          veil = 1 - clamp(t / .6, 0, 1);
-          if (t < .6) return true;
-          fresh = false; seen = 0; veil = 1;
-        }
-        for (var i = 0; i < parts.length && t >= parts[i].t; i++){
-          pos = parts[i].a + (parts[i].b - parts[i].a) * smooth((t - parts[i].t) / parts[i].d);
-          if (now !== i + 1 && t >= parts[i].t + parts[i].d * .8) mark(i + 1);   // a year is said when the sun gets there
-        }
-        seen = Math.max(seen, pos);
-        return t < parts[last - 1].t + parts[last - 1].d;
-      };
-    }
-    function sail(i){
-      var a = pos, b = route.stops[i], L = route.len;
-      if (whole){                                   // the route is a ring now: take the shorter way round
-        if (i === last) b = 0;
-        a = a % L; b = b % L;
-        if (b - a > L / 2 + 1) a += L; else if (a - b > L / 2 + 1) b += L;
-      }
-      var d = Math.abs(b - a), time = .8 + 1.9 * Math.sqrt(d / L);
-      mark(i);
-      if (d < 1) return null;
-      return function(t){
-        var p = a + (b - a) * smooth(t / time);
-        pos = whole ? (p + L) % L : p;
-        seen = Math.max(seen, whole ? L : pos);
-        if (!whole && t >= time && i === last) whole = true;
-        return t < time;
-      };
-    }
-    function start(p){ plan = p && {at: p, t: 0}; wake(); }
-    function finish(){
-      plan = null; begun = whole = true; veil = 1; pos = seen = route.len; speed = 0; mark(last); aim(true); draw();
-    }
-    function go(i){
-      if (still.matches){ begun = whole = true; seen = route.len; pos = route.stops[i]; mark(i); aim(true); draw(); return; }
-      var home = i === last && whole && !plan && (pos < 1 || pos > route.len - 1);
-      begun = true; veil = 1;
-      start(home ? tour() : sail(i));
+    /* ── where the camera is for a scroll of p screens ── */
+    function cam(p){
+      var i = 0; while (i < keys.length - 2 && keys[i + 1].s < p) i++;
+      var a = keys[i], b = keys[i + 1], raw = clamp((p - a.s) / Math.max(.001, b.s - a.s), 0, 1), moves = a.on !== b.on, t = moves ? ease(raw) : raw;
+      var far = Math.acos(clamp(dot(a.v, b.v), -1, 1)), hop = moves ? Math.sin(Math.PI * t) * Math.min(.9, far * .55) : 0;
+      return { v: slerp(a.v, b.v, t), up: Math.exp(mix(Math.log(a.up), Math.log(b.up), t)) + hop, lean: mix(a.lean, b.lean, t) * (1 - Math.min(.45, hop * .8)), look: turn(a.look, b.look, t), day: mix(a.day, b.day, t),
+        from: a.on, to: b.on, t: moves ? t : 1, raw: raw, at: moves ? mix(a.on, b.on, t) : b.on };
     }
 
-    /* ── size ── */
-    function size(){
-      if (dead) return;
-      var w = stage.clientWidth, h = stage.clientHeight, i;
-      if (!w || !h || !JJ.land) return;
-      var beside = getComputedStyle(text).position === 'relative', R = stage.getBoundingClientRect(), T = text.getBoundingClientRect();
-      var left = beside ? T.right - R.left + 20 : 0, room = w - left, dpr = window.devicePixelRatio || 1;
-      var xs = cities.map(function(c){ return c.x; }), ys = cities.map(function(c){ return c.y; });
-      route.line.forEach(function(p){ xs.push(p.x); ys.push(p.y); });
-      var x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), y0 = Math.min.apply(0, ys), y1 = Math.max.apply(0, ys);
-      var pad = beside ? [Math.max(92, h * .115), 96, Math.max(92, h * .115), 40] : [Math.max(58, h * .125), 36, Math.max(74, h * .155), 26];     // top, right, bottom, left: room for the names
-      var s = Math.min((room - pad[1] - pad[3]) / (x1 - x0), (h - pad[0] - pad[2]) / (y1 - y0));
-      var ox = left + pad[3] + (room - pad[1] - pad[3] - (x1 - x0) * s) / 2 - x0 * s;
-      var oy = pad[0] + (h - pad[0] - pad[2] - (y1 - y0) * s) / 2 - y0 * s;
-      view = {w: w, h: h, s: s, ox: ox, oy: oy, left: beside ? Math.max(0, left - 180) : 0, cx: ox + (x0 + x1) / 2 * s, cy: oy + (y0 + y1) / 2 * s, big: beside};
+    var g = null, x2 = over.getContext('2d'), W = 0, H = 0, q = 1, pos = 0, want = 0, vel = 0, frame = 0, near = false, before = 0, seen = 0, ready = [0, 0], dead = false, shown = -1, V;
+    var STEEP = Math.tan(17.5 * R);
 
-      /* the chart, with a margin so that it can drift */
-      var m = view.m = Math.round(Math.max(w, h) * .09), cw = w + 2 * m, ch = h + 2 * m;
-      var q = Math.min(dpr, 3, Math.sqrt(6.5e6 / (cw * ch)));
-      sea.width = Math.round(cw * q); sea.height = Math.round(ch * q);
-      sea.style.width = cw + 'px'; sea.style.height = ch + 'px'; sea.style.left = sea.style.top = -m + 'px';
-      sea.style.transformOrigin = (view.cx + m) + 'px ' + (view.cy + m) + 'px';
-      drawChart(sea.getContext('2d'), s * q, (ox + m) * q, (oy + m) * q, sea.width, sea.height, q);
-      /* the lit coast is needed only near the route */
-      view.lq = Math.min(q, 2); view.lx = view.left - m;
-      lit.width = Math.round((w - view.left + 2 * m) * view.lq); lit.height = Math.round(ch * view.lq);
-      drawLit(lit.getContext('2d'), s * view.lq, (ox - view.lx) * view.lq, (oy + m) * view.lq, view.lq);
-      if (view.r !== (beside ? 230 : 130)){
-        view.r = beside ? 230 : 130;
-        halo = glow(view.r * 2, [[0, 'rgba(' + EMBER + ',.62)'], [.07, 'rgba(' + EMBER + ',.36)'], [.18, 'rgba(' + EMBER + ',.15)'], [.42, 'rgba(' + EMBER + ',.045)'], [1, 'rgba(' + EMBER + ',0)']]);
-        falloff = glow(view.r * 2, [[0, 'rgba(0,0,0,1)'], [.3, 'rgba(0,0,0,.7)'], [.7, 'rgba(0,0,0,.16)'], [1, 'rgba(0,0,0,0)']]);
-      }
-      patch.width = patch.height = Math.round(view.r * 2 * view.lq);
-      view.q = Math.min(dpr, 3, Math.sqrt(3.4e6 / ((w - view.left) * h)));
-      view.up = beside ? 100 : 64;                    // the light may reach a little past the chart
-      over.width = Math.round((w - view.left) * view.q); over.height = Math.round((h + 2 * view.up) * view.q);
-      over.style.width = (w - view.left) + 'px'; over.style.height = h + 2 * view.up + 'px'; over.style.left = view.left + 'px'; over.style.top = -view.up + 'px';
-      fade.style.setProperty('--from', (view.left ? view.left - 40 : 0) + 'px');
-      names();
-      aim(true); draw();
+    function view(c){
+      var t = c.v, up = t, east = norm([t[2], 0, -t[0]]), north = cross(up, east), a = c.look * R;
+      var ahead = add([north[0] * Math.cos(a), north[1] * Math.cos(a), north[2] * Math.cos(a)], east, Math.sin(a)), l = c.lean * R;
+      var eye = add(add(t, up, c.up * Math.cos(l)), ahead, -c.up * Math.sin(l)), fz = norm(add(t, eye, -1)), fx = norm(cross(fz, l < .01 ? ahead : up)), fy = cross(fx, fz);
+      var ty = STEEP * (W / H < .8 ? 1.12 : 1), tx = ty * W / H;
+      /* the look-at point sits beside the words on a wide screen and above them on a phone */
+      var side = wide || W > H * 1.3, ox = side ? .30 : 0, oy = side ? -.04 : .30;
+      return { eye: eye, x: fx, y: fy, z: fz, tx: tx, ty: ty, ox: ox, oy: oy };
+    }
+    function spot(p){                                   // a point in space → the screen, and whether the Earth hides it
+      var d = add(p, V.eye, -1), z = dot(d, V.z); if (z <= 0) return null;
+      var X = (dot(d, V.x) / z / V.tx + V.ox) * .5 + .5, Y = .5 - (dot(d, V.y) / z / V.ty + V.oy) * .5;
+      var L = Math.sqrt(dot(d, d)), u = [d[0] / L, d[1] / L, d[2] / L], b = dot(V.eye, u), h2 = dot(V.eye, V.eye) - b * b, hid = h2 < 1 && b < 0 && -b - Math.sqrt(1 - h2) < L - .004;
+      return { x: X * W, y: Y * H, hid: hid };
     }
 
-    /* Names: eight places round each mark, and the one that is free of the route, the frame and the other names wins. */
-    function names(){
-      var coast = [], v = view, gap = v.big ? 20 : 15, taken = [], track = route.line.map(function(p){ return [p.x * v.s + v.ox, p.y * v.s + v.oy]; });
-      var spots = cities.map(function(c){ return [c.x * v.s + v.ox, c.y * v.s + v.oy]; });
-      readLand().forEach(function(p){
-        for (var i = 0; i < p.length; i += 2){ var x = p[i] * v.s + v.ox, y = p[i + 1] * v.s + v.oy; if (x > 0 && x < v.w && y > 0 && y < v.h) coast.push([x, y]); }
-      });
-      cities.map(function(c, i){ return i; }).sort(function(a, b){ return cities[a].site - cities[b].site; }).forEach(function(i){
-        var c = cities[i], w = c.el.offsetWidth, h = c.el.offsetHeight, X = spots[i][0], Y = spots[i][1], best = null;
-        [[1, 0], [-1, 0], [0, -1], [0, 1], [.8, .8], [.8, -.8], [-.8, .8], [-.8, -.8]].forEach(function(o, k){
-          var dx = o[0] * gap + (o[0] > 0 ? 0 : o[0] < 0 ? -w : -w / 2), dy = o[1] * gap + (o[1] > 0 ? -h * .1 : o[1] < 0 ? -h * .9 : -h / 2);
-          if (!o[0]) dx = clamp(X + dx, v.left + 14, v.w - w - 14) - X;      // above or below: slide in from the edge
-          var a = X + dx, b = Y + dy, cost = k * .6, e = 7;
-          track.forEach(function(p){ if (p[0] > a - e && p[0] < a + w + e && p[1] > b - e + 4 && p[1] < b + h + e - 4) cost += 4; });
-          coast.forEach(function(p){ if (p[0] > a && p[0] < a + w && p[1] > b && p[1] < b + h) cost += .12; });
-          spots.forEach(function(p, n){ if (n !== i && p[0] > a - 10 && p[0] < a + w + 10 && p[1] > b - 8 && p[1] < b + h + 8) cost += 400; });
-          taken.forEach(function(t){ if (a < t[2] + 10 && a + w > t[0] - 10 && b < t[3] + 4 && b + h > t[1] - 4) cost += 900; });
-          var out = Math.max(0, 14 - a + v.left, a + w + 14 - v.w, 14 + v.h * .06 - b, b + h + 14 + v.h * .04 - v.h);
-          cost += out * 60;
-          if (!best || cost < best.cost) best = {cost: cost, dx: dx, dy: dy, box: [a, b, a + w, b + h]};
-        });
-        c.dx = best.dx; c.dy = best.dy; c.w = w; c.h = h; taken.push(best.box);
-      });
-    }
-
-    /* ── the view leans towards the sun, and comes back when it is home ── */
-    function aim(jump, dt){
-      if (!view) return false;
-      var p = route.point(pos), sx = p.x * view.s + view.ox, sy = p.y * view.s + view.oy;
-      var away = begun && now !== last && now ? 1 : 0;
-      var want = {x: (view.cx - sx) * (view.big ? .13 : .1) * away, y: (view.cy - sy) * .075 * away, z: .075 * away}, W = 1.7, moving = false;
-      ['x', 'y', 'z'].forEach(function(k){
-        var u = 'v' + k;
-        if (jump){ cam[k] = want[k]; cam[u] = 0; return; }
-        cam[u] += (W * W * (want[k] - cam[k]) - 2 * W * cam[u]) * dt;
-        cam[k] += cam[u] * dt;
-        var fine = k === 'z' ? .0001 : .04;
-        if (Math.abs(want[k] - cam[k]) > fine || Math.abs(cam[u]) > fine) moving = true;
-      });
-      return moving;
-    }
-
-    /* ── one picture ── */
+    function line(pts, w, col){ x2.beginPath(); var up = false; pts.forEach(function(s){ if (!s || s.hid) { up = false; return; } if (up) x2.lineTo(s.x, s.y); else x2.moveTo(s.x, s.y); up = true; }); x2.lineWidth = w; x2.strokeStyle = col; x2.stroke(); }
     function draw(){
-      if (!view) return;
-      var v = view, z = 1 + cam.z, q = v.q, i, n, a, b;
-      function X(x){ return (x * v.s + v.ox - v.cx) * z + v.cx + cam.x - v.left; }
-      function Y(y){ return (y * v.s + v.oy - v.cy) * z + v.cy + cam.y; }
-      sea.style.transform = 'translate3d(' + cam.x.toFixed(3) + 'px,' + cam.y.toFixed(3) + 'px,0) scale(' + z.toFixed(5) + ')';
-      cities.forEach(function(c){
-        c.el.style.transform = 'translate3d(' + clamp(X(c.x) + v.left + c.dx, 12, v.w - c.w - 12).toFixed(2) + 'px,' + (Y(c.y) + c.dy).toFixed(2) + 'px,0)';
-      });
-      g.setTransform(q, 0, 0, q, 0, v.up * q);
-      g.clearRect(0, -v.up, v.w, v.h + 2 * v.up);
-      var sun = route.point(pos), sx = X(sun.x), sy = Y(sun.y), r = v.r;
+      var c = cam(pos); V = view(c);
+      /* the sun waits south-east of Europe, under the edge, and rises over the last year abroad */
+      var dawn = ease(clamp(c.at - last + 1, 0, 1)) * clamp(last + 1.2 - c.at, 0, 1);
+      var s = norm(add(vec(mix(10, 18, dawn), mix(118, 150, dawn)), [0, 0, 0], 0));
+      V.sun = s; V.day = c.day; V.near = ready[1]; V.seen = seen; V.px = clamp(1.6 - c.up * 1.8, 0, 1.3);
+      if (g) g.draw(V);
 
-      /* the light on the water and on the coasts near the sun */
-      g.drawImage(halo, sx - r, sy - r, r * 2, r * 2);
-      var lq = v.lq, side = r * 2 / z, fx = (sx + v.left - cam.x - v.cx) / z + v.cx, fy = (sy - cam.y - v.cy) / z + v.cy;
-      pg.globalCompositeOperation = 'copy';
-      pg.drawImage(lit, (fx - side / 2 - v.lx) * lq, (fy - side / 2 + v.m) * lq, side * lq, side * lq, 0, 0, patch.width, patch.height);
-      pg.globalCompositeOperation = 'destination-in';
-      pg.drawImage(falloff, 0, 0, patch.width, patch.height);
-      var k = patch.height / (r * 2), T = (r - sy) * k, soft = pg.createLinearGradient(0, T, 0, T + v.h * k);   // it ends where the chart ends
-      soft.addColorStop(0, 'rgba(0,0,0,0)'); soft.addColorStop(80 / v.h, '#000'); soft.addColorStop(1 - 90 / v.h, '#000'); soft.addColorStop(1, 'rgba(0,0,0,0)');
-      pg.fillStyle = soft; pg.fillRect(0, 0, patch.width, patch.height);
-      g.drawImage(patch, sx - r, sy - r, r * 2, r * 2);
-
-      /* the trail that stays */
-      var line = route.line, end = route.point(seen), w = v.big ? 1.8 : 1.6;
-      if (seen > 0 && veil > 0){
-        g.lineJoin = g.lineCap = 'round';
-        g.beginPath(); g.moveTo(X(line[0].x), Y(line[0].y));
-        for (i = 1; i <= end.i; i++) g.lineTo(X(line[i].x), Y(line[i].y));
-        g.lineTo(X(end.x), Y(end.y));
-        [[7, EMBER, .07], [3.2, EMBER, .15], [1, WARM, .9]].forEach(function(l){
-          g.strokeStyle = 'rgba(' + l[1] + ',' + l[2] * veil + ')'; g.lineWidth = w * l[0]; g.stroke();
-        });
+      x2.setTransform(q, 0, 0, q, 0, 0); x2.clearRect(0, 0, W, H); x2.lineJoin = x2.lineCap = 'round';
+      var at = clamp(c.at, 0, last), fade = clamp(last + 1 - c.at, .0, 1), big = wide ? 1.25 : 1;
+      x2.globalAlpha = seen * (.0 + fade);
+      if (fade > 0 && c.at > 0) for (var i = 0; i < last; i++){
+        var k = clamp(at - i, 0, 1); if (k <= 0) break;
+        var pts = [], n = Math.ceil(k * 48); for (var j = 0; j <= n; j++) pts.push(spot(arcAt(i, k * j / n)));
+        var now = i === Math.ceil(at) - 1; line(pts, 11 * big, 'rgba(' + EMBER + ',.07)'); line(pts, 5 * big, 'rgba(' + EMBER + ',.16)'); line(pts, 1.7 * big, 'rgba(' + WARM + ',' + (now ? 1 : .5) + ')');
       }
-      /* the bright wake behind the sun, as long as it is fast */
-      var tail = clamp(speed * WAKE, -route.len * .16, route.len * .16);
-      if (Math.abs(tail) > 2){
-        var way = [], ax, ay, dl, ww;
-        for (i = 0, n = 18; i <= n; i++){
-          a = pos - tail * (1 - i / n);
-          if (whole) a = (a + route.len) % route.len;
-          else if (a < 0) continue;
-          a = route.point(a); way.push([X(a.x), Y(a.y), i / n]);
-        }
-        if (way.length > 2){                        // one tapered shape, thin at the back and as wide as half a sun in front
-          n = way.length - 1;
-          var edge = [], fire = g.createLinearGradient(way[0][0], way[0][1], way[n][0], way[n][1]);
-          fire.addColorStop(0, 'rgba(' + WARM + ',0)'); fire.addColorStop(.55, 'rgba(255,196,146,.5)'); fire.addColorStop(1, 'rgba(255,214,172,1)');
-          for (i = 0; i <= n; i++){
-            a = way[Math.max(0, i - 1)]; b = way[Math.min(n, i + 1)];
-            ax = b[0] - a[0]; ay = b[1] - a[1]; dl = Math.hypot(ax, ay) || 1; ww = w / 2 + way[i][2] * way[i][2] * (v.big ? 2.4 : 1.8);
-            edge.push([way[i][0] - ay / dl * ww, way[i][1] + ax / dl * ww]);
-            edge.unshift([way[i][0] + ay / dl * ww, way[i][1] - ax / dl * ww]);
-          }
-          g.fillStyle = fire; g.beginPath();
-          edge.forEach(function(e, k){ if (k) g.lineTo(e[0], e[1]); else g.moveTo(e[0], e[1]); });
-          g.closePath(); g.fill();
+      /* the small sun that sails the route */
+      if (fade > 0){
+        var o = c.at <= 0 ? spot(arcs[0][0]) : spot(arcAt(Math.min(last - 1, Math.ceil(at) - 1), at - (Math.min(last - 1, Math.ceil(at) - 1))));
+        if (o && !o.hid){
+          var dot0 = clamp(1.25 - c.up * .34, .55, 1), r = 46 * big * dot0, f = x2.createRadialGradient(o.x, o.y, 0, o.x, o.y, r);
+          f.addColorStop(0, 'rgba(' + EMBER + ',.75)'); f.addColorStop(.18, 'rgba(' + EMBER + ',.28)'); f.addColorStop(1, 'rgba(' + EMBER + ',0)'); x2.fillStyle = f; x2.beginPath(); x2.arc(o.x, o.y, r, 0, 7); x2.fill();
+          f = x2.createRadialGradient(o.x, o.y, 0, o.x, o.y, 8 * big * dot0); f.addColorStop(0, '#fff0dc'); f.addColorStop(.5, '#ffa258'); f.addColorStop(1, '#ff7a1f'); x2.fillStyle = f; x2.beginPath(); x2.arc(o.x, o.y, 8 * big * dot0, 0, 7); x2.fill();
         }
       }
-      /* the marks */
-      cities.forEach(function(c){
-        var x = X(c.x), y = Y(c.y), m = c.site ? 2.2 : v.big ? 4 : 3.4;
-        if (c.site){ g.fillStyle = 'rgba(' + FOAM + ',.6)'; g.beginPath(); g.arc(x, y, m, 0, 7); g.fill(); return; }
-        g.fillStyle = DEEP; g.strokeStyle = 'rgba(' + FOAM + ',.92)'; g.lineWidth = 1.5;
-        g.beginPath(); g.arc(x, y, m, 0, 7); g.fill(); g.stroke();
-      });
-      /* the sun */
-      var R = v.big ? 10 : 8, f = g.createRadialGradient(sx, sy, 0, sx, sy, R);
-      f.addColorStop(0, '#ffb066'); f.addColorStop(.55, '#ff8a35'); f.addColorStop(1, '#ff7a1f');
-      g.fillStyle = f; g.beginPath(); g.arc(sx, sy, R, 0, 7); g.fill();
+      x2.globalAlpha = seen;
+      /* names stand by their places only when the flight is about them */
+      var L = c.at - last - 1;
+      work.forEach(function(m, i){ put(m, fade * (i + 1 === last ? 1 : clamp(1 - Math.abs(c.at - (i + 1)) * 1.1, 0, 1)) * (c.at < .25 ? 0 : 1), 0); });
+      site.forEach(function(m){ put(m, 0, 0); });
+      study.forEach(function(m, i){ var w = clamp(L + 1, 0, 1), me = clamp(1 - Math.abs(L - i) * 1.4, 0, 1), end = clamp(L - N + 1, 0, 1); put(m, w * Math.max(me, wide ? end : 0), w * (.55 + .45 * Math.max(me, end))); });
+      x2.globalAlpha = 1;
+      say(c);
+    }
+    function put(m, a, ring){
+      var o = spot(m.at), on = o && !o.hid && a > .02 && o.x > -40 && o.x < W + 40;
+      if (o && !o.hid && ring > 0){ x2.fillStyle = 'rgba(255,190,130,' + ring * .16 + ')'; x2.beginPath(); x2.arc(o.x, o.y, 13, 0, 7); x2.fill(); x2.fillStyle = 'rgba(255,240,222,' + ring + ')'; x2.beginPath(); x2.arc(o.x, o.y, 3.4, 0, 7); x2.fill(); }
+      m.el.style.opacity = on ? a.toFixed(3) : 0; if (on) m.el.style.transform = 'translate3d(' + o.x.toFixed(1) + 'px,' + o.y.toFixed(1) + 'px,0)';
+    }
+    /* which words are up */
+    function say(c){
+      var p = Math.round(c.at), row = clamp(p - last - 1, 0, N), panel = Math.min(p, last + 1), code = panel * 100 + row; if (c.t < 1 && c.from !== c.to && panel !== Math.min(c.from, last + 1) && c.t < .62) { panel = -1; code = -1; }
+      if (code === shown) return; shown = code;
+      panels.forEach(function(n, i){ n.classList.toggle('on', i === panel); n.classList.toggle('gone', panel >= 0 ? i < panel : i <= c.from); });
+      rows.forEach(function(n, i){ n.classList.toggle('now', panel === last + 1 && (row === i || row === N)); n.classList.toggle('all', row === N); });
+      studied.classList.toggle('all', row === N);
     }
 
     /* ── frames ── */
-    function wake(){ if (!frame && near && !dead){ before = 0; frame = requestAnimationFrame(tick); } }
+    function scroll(){ var r = el.getBoundingClientRect(); want = clamp(-r.top / stage.clientHeight, 0, total); wake(); }
+    function wake(){ if (!frame && near && !dead) { before = 0; frame = requestAnimationFrame(tick); } }
     function tick(t){
-      frame = 0;
-      if (dead || !near) return;
-      var dt = before ? clamp((t - before) / 1000, 0, .05) : 0, p = pos, moving;
-      before = t;
-      try {
-        if (plan){ plan.t += dt; if (!plan.at(plan.t)){ plan = null; if (pos >= route.len - 1) whole = true; } }
-        if (dt){
-          p = pos - p; if (Math.abs(p) > route.len / 2) p -= Math.sign(p) * route.len;
-          if (veil < 1) p = 0;
-          speed += (p / dt - speed) * Math.min(1, dt * 14);
-        }
-        moving = dt ? aim(false, dt) : true;
-        draw();
-      } catch (e){ finish(); return; }
-      if (plan || moving || Math.abs(speed) > 4) frame = requestAnimationFrame(tick);
-      else speed = 0;
+      frame = 0; if (dead || !near) return;
+      var dt = before ? clamp((t - before) / 1000, 0, .05) : .016; before = t;
+      var S = 9; vel += (S * S * (want - pos) - 2 * S * vel) * dt; pos += vel * dt;                 // a critically damped spring: the scroll leads, the camera glides after
+      if (ready[0] && seen < 1) seen = Math.min(1, seen + dt * 1.6);
+      draw();
+      if (Math.abs(want - pos) > .0004 || Math.abs(vel) > .0008 || (ready[0] && seen < 1)) frame = requestAnimationFrame(tick); else { pos = want; vel = 0; }
+    }
+    function size(){
+      if (dead) return; plan(); W = stage.clientWidth; H = stage.clientHeight; if (!W || !H) return;
+      q = Math.min(window.devicePixelRatio || 1, 2); var e = Math.min(q, Math.sqrt((wide ? 3.2e6 : 1.7e6) / (W * H)));
+      cv.width = Math.round(W * e); cv.height = Math.round(H * e); over.width = Math.round(W * q); over.height = Math.round(H * q);
+      scroll(); pos = want; vel = 0; shown = -1; if (near) draw();
     }
 
-    var eye, wide, timer;
-    function begin(){ if (begun) return; if (still.matches) finish(); else { begun = true; start(tour()); } }
-    size();
-    if (still.matches || !('IntersectionObserver' in window)){ near = true; finish(); }
+    var eye, wide0, load0 = false;
+    function load(){
+      if (load0) return; load0 = true;
+      try { g = globe(cv); } catch (e) { g = null; }
+      if (!g || !JJ.img || !JJ.img.earth) { plain(); return; }
+      cv.addEventListener('webglcontextlost', function(e){ e.preventDefault(); plain(); });
+      var small = innerWidth < 700, get = function(n, i, w, ht){ var im = new Image(); im.decoding = 'async'; im.src = JJ.img[n].src; return (im.decode ? im.decode() : new Promise(function(a, b){ im.onload = a; im.onerror = b; })).then(function(){ if (dead || !g) return; g.put(i, im, w, ht); ready[i] = 1; near ? wake() : 0; }); };
+      get('earth', 0, 4096, 2048).then(function(){ return get('europe', 1, small ? 2048 : 4096, small ? 2048 : 4096); }).catch(function(){ if (!ready[0]) { plain(); addEventListener('online', function(){ location.hash || 0; }, { once: true }); } });
+    }
+    function plain(){ g = null; dead = true; el.classList.add('plain'); }
+    if (still.matches || !('IntersectionObserver' in window)) plain();
     else {
-      mark(0); draw();
-      eye = new IntersectionObserver(function(es){
-        var e = es[es.length - 1];
-        near = e.isIntersecting;
-        if (near && (e.intersectionRatio >= (view && view.w >= 700 ? .55 : .9) || e.intersectionRect.height > window.innerHeight * (view && view.w >= 700 ? .55 : .8))) begin();
-        if (near && begun) wake();
-      }, {threshold: [0, .2, .4, .55, .7, .9]});
-      eye.observe(stage);
+      plan(); size();
+      eye = new IntersectionObserver(function(e){ near = e[e.length - 1].isIntersecting; if (near) { load(); size(); wake(); } }, { rootMargin: '120% 0px' }); eye.observe(el);
+      addEventListener('scroll', scroll, { passive: true });
+      wide0 = innerWidth + 'x' + innerHeight;
+      if ('ResizeObserver' in window) new ResizeObserver(function(){ if (stage.clientWidth !== W || stage.clientHeight !== H) size(); }).observe(stage);
     }
-    function resized(){ clearTimeout(timer); if (!view){ size(); return; } timer = setTimeout(function(){ if (view && stage.clientWidth === view.w && stage.clientHeight === view.h) return; size(); }, 120); }
-    if ('ResizeObserver' in window){ wide = new ResizeObserver(resized); wide.observe(stage); }
-    else window.addEventListener('resize', resized);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if (!dead && view){ size(); } });
-    function calm(){ if (still.matches) finish(); }
-    if (still.addEventListener) still.addEventListener('change', calm);
-
-    return {destroy: function(){
-      dead = true; cancelAnimationFrame(frame); clearTimeout(timer);
-      if (eye) eye.disconnect(); if (wide) wide.disconnect();
-      window.removeEventListener('resize', resized);
-      if (still.removeEventListener) still.removeEventListener('change', calm);
-    }};
+    JJ.map.at = function(p){ if (p == null) return { pos: pos, want: want, total: total, keys: keys.map(function(k){ return [k.s, k.on]; }), ready: ready, on: shown }; want = pos = p; vel = 0; draw(); };
+    return { destroy: function(){ dead = true; cancelAnimationFrame(frame); if (eye) eye.disconnect(); removeEventListener('scroll', scroll); } };
   };
 })();
