@@ -30,7 +30,7 @@ content/            plain text and originals, never committed
 v/                  the same, locked, committed (made by tools/vault.mjs)
 src/shell.html      page skeleton
 src/css/*.css       base, lock, profile, map, cv
-src/js/*.js         sea, vault, lock, map, profile, cv, main (plain scripts, one global JJ)
+src/js/*.js         sea, vault, lock, land, map, profile, day, cv, main (plain scripts, one global JJ)
 build.mjs           src + v → index.html, a/   (needs no code)
 tests/              Playwright checks
 ```
@@ -45,4 +45,5 @@ tests/              Playwright checks
 | `map.js` | `JJ.map(el, site.abroad)` |
 | `profile.js` | `JJ.profile(el, data, {go})` |
 | `cv.js` | `JJ.cv(el, data, {go})` |
+| `day.js` | `JJ.day({hero, sea, horizon})` → `{open(ms), place(), pause(on)}`. Uses the sea's extra state `warm` 0..1, the light round sunrise and sunset |
 | `main.js` | start, routes `#cv` and the share link, the page's sea |

@@ -2,11 +2,10 @@
 (function () {
   var JJ = window.JJ = window.JJ || {};
   var $ = function (id) { return document.getElementById(id); };
-  var root = document.documentElement, data = null, sea = null, homeY = 0, cvDone = false;
+  var root = document.documentElement, data = null, sea = null, day = null, homeY = 0, cvDone = false;
   var still = matchMedia('(prefers-reduced-motion:reduce)');
 
   JJ.MIST = { horizon: .6, sun: .34, sunX: .5, mist: 1, night: 0 };
-  function morning() { return { horizon: horizon(), sun: .2, sunX: innerWidth < 760 ? .8 : .3, mist: .12, night: 0 }; }
 
   /* The drawn horizon goes on from the one in the photo. */
   function horizon() {
@@ -28,8 +27,11 @@
     show.ran = true;
     var swap = function () {
       $('home').hidden = cv; $('cv').hidden = !cv;
-      if (!cv && sea) { sea.resize(); sea.set(morning(), 0); }
+      if (day) day.pause(cv);
+      if (!cv && sea) sea.resize();
+      if (!cv && day) day.place();
       scrollTo(0, cv ? 0 : homeY);
+      if (cv) { var t = $('cv').querySelector('h1'); if (t) t.focus({ preventScroll: true }); }
     };
     if (document.startViewTransition && !still.matches && data && show.swapped) document.startViewTransition(swap); else swap();
     show.swapped = true;
@@ -40,27 +42,29 @@
     JJ.profile({ hero: $('hero'), rest: $('rest') }, d, { go: go });
     root.dataset.open = quiet ? 'still' : 'rise';
     $('lock').inert = true;
-    if (sea) sea.set(morning(), quiet ? 0 : 2200);
+    day = JJ.day({ hero: $('hero'), sea: sea, horizon: horizon });
     setTimeout(function () { $('lock').remove(); }, quiet ? 0 : 1400);
     addEventListener('hashchange', show); addEventListener('popstate', show);
-    show();
+    show(); day.open(quiet ? 2200 : 3600);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { day.place(); });
   }
 
   function start() {
     history.scrollRestoration = 'manual';
     if (JJ.sea) try { sea = JJ.sea.mount($('sea')); sea.set(JJ.MIST, 0); } catch (e) { sea = null; }
-    var w = innerWidth, tick = 0;
+    var tick = 0;
     addEventListener('resize', function () {
       cancelAnimationFrame(tick);
-      tick = requestAnimationFrame(function () { if (!sea) return; sea.resize(); if (data) sea.set(morning(), 0); w = innerWidth; });
+      tick = requestAnimationFrame(function () { if (!sea) return; sea.resize(); if (day) day.place(); });
     });
-    if (sea && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { sea.pause(!e[0].isIntersecting); }).observe($('stage'));
+    if (sea && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { sea.pause(!e[0].isIntersecting); if (day && location.hash !== '#cv') day.pause(!e[0].isIntersecting); }).observe($('stage'));
 
     if (window.JJ_PREVIEW && location.hash !== '#lock') return JJ.vault.saved().then(function (d) { open(d, true); });
-    var m = /^#k=(.+)$/.exec(location.hash);
+    var m = /^#k=(.+)$/.exec(location.hash), key = '';
+    if (m) try { key = decodeURIComponent(m[1]); } catch (e) { key = m[1]; }
     if (m) {
       history.replaceState(null, '', location.pathname + location.search);
-      return JJ.vault.open(decodeURIComponent(m[1]), true).then(function (d) { open(d); if (JJ.lock.notify) JJ.lock.notify(d.site, 'Shared link'); }, ask);
+      return JJ.vault.open(key, true).then(function (d) { open(d); if (JJ.lock.notify) JJ.lock.notify(d.site, 'Shared link'); }, ask);
     }
     JJ.vault.saved().then(function (d) { d ? open(d, true) : ask(); }, ask);
   }

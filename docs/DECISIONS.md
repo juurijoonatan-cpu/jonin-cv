@@ -12,6 +12,8 @@
 | 24 Dec 2026 | Stock photos (plant in a banknote, stairs, light bulb) are gone, drawn light instead | They were what dated the page most |
 | 24 Dec 2026 | The running logo strip is gone. Each logo stands once, beside the job or school it belongs to | Movement without meaning |
 | 24 Dec 2026 | "off the clock" stays, photo and handwriting | Joonatan likes it. The sailing text says the photo is at the top of the page, so it must stay there |
+| 24 Dec 2026 | **The living day.** The first screen shows the real light in Suvisaaristo at this minute (sun worked out from the date, no request). Pull sideways and the sun goes through its day, the clock with it. It returns to now by itself | Joonatan: it must be special, not a presentation. It is Joni's own view, and it gives "off the clock" a second meaning |
+| 24 Dec 2026 | One new small line: `Suvisaaristo` and the time | The wallpaper reference has it, and without it nobody would know that the light is real |
 
 ## Open, for Joni or Joonatan
 

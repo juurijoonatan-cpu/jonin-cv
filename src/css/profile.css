@@ -14,6 +14,11 @@ html[data-open=still] #sea{transition:none}
 .h-pic img{width:100%;height:100%;object-fit:cover}
 .h-note{position:absolute;right:104%;bottom:3%;font:600 clamp(30px,2.6vw,42px)/1 Note,cursive;letter-spacing:0;color:var(--white);rotate:-6deg;white-space:nowrap}
 .h-intro{position:absolute;left:calc(var(--edge) + var(--gut));bottom:calc(var(--edge) + var(--gut)*.55);width:min(35ch,44vw);color:var(--white);font-size:clamp(18px,1.55vw,23px);line-height:1.4;letter-spacing:-.015em}
+/* the living day (day.js): pull sideways and the sun follows */
+#hero{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;transition:color .7s}#hero.pull{cursor:grabbing}
+#hero[data-dark=true]{color:var(--foam)}
+.clock{position:absolute;z-index:2;top:calc(var(--edge) + 18px);left:calc(var(--edge) + var(--gut));font-size:16px;letter-spacing:-.01em;border-radius:6px}
+.clock .t{font-variant-numeric:tabular-nums;margin-left:.35em}
 /* the corner: paper comes in, with two round inner edges */
 .notch{--n:clamp(24px,2vw,32px);position:absolute;top:calc(var(--edge) - 1px);right:calc(var(--edge) - 1px);padding:0 0 12px 12px;background:var(--paper);border-bottom-left-radius:calc(27px + 12px)}
 .notch::before,.notch::after{content:"";position:absolute;width:var(--n);height:var(--n);background:radial-gradient(circle at 0 100%,transparent calc(var(--n) - .5px),var(--paper) var(--n))}

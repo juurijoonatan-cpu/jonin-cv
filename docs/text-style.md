@@ -21,8 +21,8 @@ that don't.
 
 If a sentence contains "and" joining two different thoughts, split it or cut one.
 
-- Weak: "As Chief Financial Officer, I hold full P&L responsibility for finance, strategy and transformation at Finland's largest nuclear power producer, generating roughly 30% of the country's electricity, and report directly to the Board and ownership."
-- Better: "I hold full P&L responsibility for finance, strategy and transformation at Finland's largest nuclear power producer. TVO generates roughly 30% of the country's electricity. I report directly to the Board and ownership."
+- Weak: "As harbour master, I run the port, the ferries and the winter storage, serving most of the islands, and report to the city."
+- Better: "I run the port, the ferries and the winter storage. We serve most of the islands. I report to the city."
 
 Three facts, three sentences. Easier to read and each one lands.
 
@@ -153,19 +153,3 @@ before rewriting the first.
 Read the sentence aloud and ask: would he say this to a board member across a table?
 
 If it sounds like a pitch, cut it. If it sounds like a fact, keep it.
-
----
-
-## Specific fixes on the current page
-
-Apply these before anything else.
-
-1. **01 Current role.** Split the long opening sentence into three, as shown in rule 1.
-2. **03 Current priorities.** Normalise every euro figure to `€000M` format. Remove the `+`.
-3. **04 Track record.** Delete the repeated "Fifteen years of senior finance leadership..." line.
-   The heading and the rows carry it.
-4. **05 Outside the role.** Rewrite the broken training sentence. Delete "Few investments
-   compound like getting this right early." and "That is most of the point."
-5. **06 and 07.** Merge into one contact section. Keep "Replies within a week" once.
-6. **Global.** Search for `—` and `--` and replace with commas, colons or full stops.
-7. **Global.** Search for the adjective list in rule 3 and remove every hit.
