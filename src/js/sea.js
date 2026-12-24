@@ -41,7 +41,7 @@
      band: how fast the sky leaves the horizon. r: sun radius in shorter sides, soft: its edge.
      haze: fog in the distance. path: reflection. swell: wave height. */
   var L_MORNING = look({
-    high: '#c9d8df', mid: '#dbe5ea', low: '#eff3f4', far: '#a5b8c1', near: '#5a727d', deep: '#3f5965',
+    high: '#c9d8df', mid: '#dbe5ea', low: '#eff3f4', far: '#a5b8c1', near: '#556d78', deep: '#3a545f',
     fog: '#e6edf0', sun: '#ff9d5a', rim: '#ffbd90', glow: '#ffe6cf',
     band: 0.16, reach: 0.75, r: 0.024, soft: 0.11, melt: 0.2, halo: 0.26, haze: 0.003, path: 0.5,
     glowAmt: 0.6, glowW: 0.42, glowH: 0.12, swell: 0.36, strand: 1, grain: 0.02
@@ -131,7 +131,15 @@
 
   function lookFor(s) {
     var w = s.warm || 0, n = s.night, m = s.mist;
-    function hour(cold, warm) { return w > 0 ? mixLook(cold, warm, w) : cold; }
+    // warmth starts at the horizon and climbs, and the disc turns hot before the sky does:
+    // otherwise half warm is brown and the disc drowns in a sky of its own colour
+    function hour(cold, warm) {
+      if (w <= 0) return cold;
+      var o = mixLook(cold, warm, w);
+      o.mid = lerp3(cold.mid, warm.mid, w * w);
+      o.sun = lerp3(cold.sun, warm.sun, 1 - (1 - w) * (1 - w) * (1 - w));
+      return o;
+    }
     function day() {
       var d = hour(L_MORNING, L_WARM_DAY);
       return m > 0 ? mixLook(d, L_MIST, m) : d;
@@ -142,11 +150,13 @@
     }
     var l = n <= 0 ? day() : n < 0.5 ? mixLook(day(), dim(), n * 2)
       : n < 1 ? mixLook(dim(), hour(L_NIGHT, L_WARM_NIGHT), n * 2 - 1) : hour(L_NIGHT, L_WARM_NIGHT);
-    var k = Math.max(0, Math.min(1, (s.sun - 0.12) / 0.4));
+    var k = Math.max(0, Math.min(1, (s.sun - 0.1) / 0.36));
     k = k * k * (3 - 2 * k) * (1 - m) * (1 - n);
     if (k > 0) {
       l = mixLook(l, l, 0);
-      for (var c in HIGH) l[c] = [0, 1, 2].map(function (i) { return l[c][i] + (HIGH[c][i] - l[c][i]) * k; });
+      l.sun = lerp3(l.sun, HIGH.sun, 1 - (1 - k) * (1 - k) * (1 - k) * (1 - k));
+      l.rim = lerp3(l.rim, HIGH.rim, k);
+      l.glow = lerp3(l.glow, HIGH.glow, k);
       l.halo += (0.5 - l.halo) * k;
       l.soft += (0.3 - l.soft) * k;
       l.path += (0.3 - l.path) * k;
@@ -238,7 +248,7 @@
     '    float broad=mix(b1.g,b2.g,lf)-.5;',
     '    float st=(fine*.55+broad*.75)*B.w;',
     // colour by the angle between the eye and the water
-    '    float g=q+(sl*.62+sx*.10)*(1.-.5*smoothstep(.16,.34,q));',
+    '    float g=q+(sl*.62+sx*.10)*(1.-.7*smoothstep(.14,.3,q));',
     '    g=.5*(g+sqrt(g*g+.014));',
     '    g*=1.+st*.55;',
     '    float t=1.-exp(-g/.26);',
@@ -247,7 +257,7 @@
     // the path of the sun
     '    float pw=sun.z*(.75+.9*fine)+q*.15*(1.+1.6*broad);',
     '    float dx=x-sun.x-sx*q*.4+(fine*.5+broad)*(sun.z*.5+q*.16);',
-    '    float path=exp(-dx*dx/(pw*pw))*exp(-q*4.2);',
+    '    float path=exp(-dx*dx/(pw*pw))*exp(-q*4.2-q*q*8.);',
     '    path*=smoothstep(-.22,.38,st-sl*.35+.10*exp(-q*30.));',
     '    sea=mix(sea,mix(rim,glow,smoothstep(0.,.16,q)*(1.-smoothstep(.35,.65,glow.b))),clamp(path*A.z,0.,1.));',
     '    sea=mix(sea,glow,A.w*.42*exp(-length(vec2((x-sun.x)/B.x,q/(B.y*1.4)))));',
@@ -323,6 +333,9 @@
   /* glow belongs to a sun near the horizon */
   function glowOf(s, l) { return l.glowAmt * Math.exp(-Math.pow(s.sun / (s.sun < 0 ? 0.2 : 0.55), 2)); }
 
+  /* and no reflection from a sun that is well under it */
+  function pathOf(s, l) { return s.sun < 0 ? l.path * Math.exp(-Math.pow(s.sun / 0.13, 2)) : l.path; }
+
   function paint(gl, u, w, h, s, l, t, frame) {
     var g = sunGeo(s, l, w, h);
     gl.viewport(0, 0, w, h);
@@ -332,7 +345,7 @@
     gl.uniform4f(u.sun, g.x, g.y, g.r, g.e);
     ['high', 'mid', 'low', 'far', 'near', 'deep', 'fog', 'rim', 'glow'].forEach(function (k) { gl.uniform3fv(u[k], l[k]); });
     gl.uniform3fv(u.sunC, l.sun);
-    gl.uniform4f(u.A, l.band, l.haze, l.path, glowOf(s, l));
+    gl.uniform4f(u.A, l.band, l.haze, pathOf(s, l), glowOf(s, l));
     gl.uniform4f(u.B, l.glowW * (0.35 + 0.65 * Math.min(1, w / h)), l.glowH, l.swell, l.strand);
     gl.uniform4f(u.T, wrap(t * TAU / 58, TAU), wrap(t * TAU / 89, TAU), wrap(t * TAU / 37, TAU), wrap(t * TAU / 121, TAU));
     gl.uniform4f(u.D, wrap(t * 0.00006, 1), wrap(t * 0.00009, 1), wrap(t * 0.00013, 1), l.melt);
@@ -358,7 +371,7 @@
   }
 
   function flat(ctx, w, h, s, l) {
-    var y = s.horizon * h, g = sunGeo(s, l, w, h), sx = s.sunX * w, sy = g.y * h, r = g.r * h, glow = glowOf(s, l);
+    var y = s.horizon * h, g = sunGeo(s, l, w, h), sx = s.sunX * w, sy = g.y * h, r = g.r * h, glow = glowOf(s, l), path = pathOf(s, l);
     var i, k, gr, n = noisePixels();
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
@@ -435,12 +448,12 @@
         ctx.fillStyle = gr;
         ctx.fillRect(x0, sy2, len, 1 + d * h * 0.006);
       }
-      for (i = 0; i < 22 && l.path > 0.2; i++) {
+      for (i = 0; i < 22 && path > 0.12; i++) {
         var q = Math.pow((i + n[i * 4 + 902] / 255 * 1.6) / 24, 1.7) * 0.4, pw = (g.r * 1.5 + q * 0.3) * h * (0.6 + n[i * 4 + 900] / 255 * 0.7);
         var px = sx + (n[i * 4 + 901] / 255 - 0.5) * pw * 0.5;
         gr = ctx.createLinearGradient(px - pw, 0, px + pw, 0);
         gr.addColorStop(0, css(l.rim, 0));
-        gr.addColorStop(0.5, css(l.rim, l.path * (0.25 + n[i * 4 + 903] / 255 * 0.65) * Math.exp(-q * 6)));
+        gr.addColorStop(0.5, css(l.rim, path * (0.25 + n[i * 4 + 903] / 255 * 0.65) * Math.exp(-q * 6)));
         gr.addColorStop(1, css(l.rim, 0));
         ctx.fillStyle = gr;
         ctx.fillRect(px - pw, y + 2 + q * h, pw * 2, 1 + q * h * 0.045 * n[i * 4 + 904] / 255);

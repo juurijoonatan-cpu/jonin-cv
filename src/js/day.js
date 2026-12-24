@@ -36,13 +36,15 @@
       var a = altitude(ms), long = day.down - day.up, q = (ms - day.up) / long;      /* 0 at sunrise, 1 at sunset */
       var tall = high * (.42 + .58 * clamp(day.top / 45, 0, 1));
       if (innerWidth < 760) tall = high;                                            /* on a phone the sun stands over the photo */
-      var rise = q > 0 && q < 1 ? tall * Math.pow(Math.sin(Math.PI * q), .8) : -Math.min(.3, Math.min(Math.abs(q), Math.abs(q - 1)) * long / H * .11);
-      return { horizon: o.horizon(), sun: rise, sunX: clamp(.1 + .8 * q, -.1, 1.1), mist: .1 * (1 - step(-2, -8, a)), night: step(-1.5, -8.5, a), warm: step(11, .5, a) * step(-9, -2.5, a) };
+      /* After sunset it passes under the horizon from right to left, so the night keeps a glow and the morning begins where the glow ends. */
+      var n = q > 1 ? (ms - day.down) / (24 * H - long) : 1 + (ms - day.up) / (24 * H - long); n = clamp(n % 1, 0, 1);
+      var sunny = q > 0 && q < 1, rise = sunny ? tall * Math.pow(Math.sin(Math.PI * q), .8) : -.035 - .075 * Math.min(1, Math.sin(Math.PI * n) * 3);
+      return { horizon: o.horizon(), sun: rise, sunX: sunny ? .1 + .8 * q : .9 - .8 * step(0, 1, n), mist: .1 * (1 - step(-2, -8, a)), night: step(-1.5, -8.5, a), warm: step(11, .5, a) * step(-9, -2.5, a) };
     }
     function draw() {
       var ms = Date.now() + off, s = state(ms), txt = fmt.format(ms);
       if (sea) sea.set(s, 0);
-      var d = s.night > .45; if (d !== dark) { dark = d; hero.dataset.dark = d; }
+      var d = s.night > .33; if (d !== dark) { dark = d; hero.dataset.dark = d; }
       if (txt !== shown) { shown = txt; digits.textContent = txt; clock.setAttribute('aria-valuetext', txt); clock.setAttribute('aria-valuenow', +txt.slice(0, 2) * 60 + +txt.slice(3)); }
     }
     function frame(now) {

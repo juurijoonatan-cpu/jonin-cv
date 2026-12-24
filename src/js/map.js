@@ -242,7 +242,7 @@
       var xs = cities.map(function(c){ return c.x; }), ys = cities.map(function(c){ return c.y; });
       route.line.forEach(function(p){ xs.push(p.x); ys.push(p.y); });
       var x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), y0 = Math.min.apply(0, ys), y1 = Math.max.apply(0, ys);
-      var pad = beside ? [Math.max(92, h * .115), 96, Math.max(92, h * .115), 40] : [Math.max(58, h * .125), 30, Math.max(74, h * .155), 26];     // top, right, bottom, left: room for the names
+      var pad = beside ? [Math.max(92, h * .115), 96, Math.max(92, h * .115), 40] : [Math.max(58, h * .125), 36, Math.max(74, h * .155), 26];     // top, right, bottom, left: room for the names
       var s = Math.min((room - pad[1] - pad[3]) / (x1 - x0), (h - pad[0] - pad[2]) / (y1 - y0));
       var ox = left + pad[3] + (room - pad[1] - pad[3] - (x1 - x0) * s) / 2 - x0 * s;
       var oy = pad[0] + (h - pad[0] - pad[2] - (y1 - y0) * s) / 2 - y0 * s;
@@ -285,6 +285,7 @@
         var c = cities[i], w = c.el.offsetWidth, h = c.el.offsetHeight, X = spots[i][0], Y = spots[i][1], best = null;
         [[1, 0], [-1, 0], [0, -1], [0, 1], [.8, .8], [.8, -.8], [-.8, .8], [-.8, -.8]].forEach(function(o, k){
           var dx = o[0] * gap + (o[0] > 0 ? 0 : o[0] < 0 ? -w : -w / 2), dy = o[1] * gap + (o[1] > 0 ? -h * .1 : o[1] < 0 ? -h * .9 : -h / 2);
+          if (!o[0]) dx = clamp(X + dx, v.left + 14, v.w - w - 14) - X;      // above or below: slide in from the edge
           var a = X + dx, b = Y + dy, cost = k * .6, e = 7;
           track.forEach(function(p){ if (p[0] > a - e && p[0] < a + w + e && p[1] > b - e + 4 && p[1] < b + h + e - 4) cost += 4; });
           coast.forEach(function(p){ if (p[0] > a && p[0] < a + w && p[1] > b && p[1] < b + h) cost += .12; });
@@ -303,7 +304,7 @@
       if (!view) return false;
       var p = route.point(pos), sx = p.x * view.s + view.ox, sy = p.y * view.s + view.oy;
       var away = begun && now !== last && now ? 1 : 0;
-      var want = {x: (view.cx - sx) * .13 * away, y: (view.cy - sy) * .075 * away, z: .075 * away}, W = 1.7, moving = false;
+      var want = {x: (view.cx - sx) * (view.big ? .13 : .1) * away, y: (view.cy - sy) * .075 * away, z: .075 * away}, W = 1.7, moving = false;
       ['x', 'y', 'z'].forEach(function(k){
         var u = 'v' + k;
         if (jump){ cam[k] = want[k]; cam[u] = 0; return; }
@@ -318,7 +319,7 @@
     /* ── one picture ── */
     function draw(){
       if (!view) return;
-      var v = view, z = 1 + cam.z, q = v.q, i, n, p, a, b;
+      var v = view, z = 1 + cam.z, q = v.q, i, n, a, b;
       function X(x){ return (x * v.s + v.ox - v.cx) * z + v.cx + cam.x - v.left; }
       function Y(y){ return (y * v.s + v.oy - v.cy) * z + v.cy + cam.y; }
       sea.style.transform = 'translate3d(' + cam.x.toFixed(3) + 'px,' + cam.y.toFixed(3) + 'px,0) scale(' + z.toFixed(5) + ')';
@@ -355,16 +356,26 @@
       /* the bright wake behind the sun, as long as it is fast */
       var tail = clamp(speed * WAKE, -route.len * .16, route.len * .16);
       if (Math.abs(tail) > 2){
-        g.lineCap = 'butt';
-        for (i = 0, n = 26; i < n; i++){
-          a = pos - tail * (1 - i / n); b = pos - tail * (1 - (i + 1.15) / n);
-          if (whole){ a = (a + route.len) % route.len; b = (b + route.len) % route.len; }
-          else if (a < 0) a = 0;
-          if (Math.abs(a - b) > route.len / 2 || b < 0) continue;
-          a = route.point(a); b = route.point(b); p = (i + 1) / n;
-          g.strokeStyle = 'rgba(255,' + Math.round(140 + 80 * p) + ',' + Math.round(60 + 110 * p) + ',' + (p * p * .95).toFixed(3) + ')';
-          g.lineWidth = w + p * p * (v.big ? 4.4 : 3.2);
-          g.beginPath(); g.moveTo(X(a.x), Y(a.y)); g.lineTo(X(b.x), Y(b.y)); g.stroke();
+        var way = [], ax, ay, dl, ww;
+        for (i = 0, n = 18; i <= n; i++){
+          a = pos - tail * (1 - i / n);
+          if (whole) a = (a + route.len) % route.len;
+          else if (a < 0) continue;
+          a = route.point(a); way.push([X(a.x), Y(a.y), i / n]);
+        }
+        if (way.length > 2){                        // one tapered shape, thin at the back and as wide as half a sun in front
+          n = way.length - 1;
+          var edge = [], fire = g.createLinearGradient(way[0][0], way[0][1], way[n][0], way[n][1]);
+          fire.addColorStop(0, 'rgba(' + WARM + ',0)'); fire.addColorStop(.55, 'rgba(255,196,146,.5)'); fire.addColorStop(1, 'rgba(255,214,172,1)');
+          for (i = 0; i <= n; i++){
+            a = way[Math.max(0, i - 1)]; b = way[Math.min(n, i + 1)];
+            ax = b[0] - a[0]; ay = b[1] - a[1]; dl = Math.hypot(ax, ay) || 1; ww = w / 2 + way[i][2] * way[i][2] * (v.big ? 2.4 : 1.8);
+            edge.push([way[i][0] - ay / dl * ww, way[i][1] + ax / dl * ww]);
+            edge.unshift([way[i][0] + ay / dl * ww, way[i][1] - ax / dl * ww]);
+          }
+          g.fillStyle = fire; g.beginPath();
+          edge.forEach(function(e, k){ if (k) g.lineTo(e[0], e[1]); else g.moveTo(e[0], e[1]); });
+          g.closePath(); g.fill();
         }
       }
       /* the marks */
@@ -415,7 +426,7 @@
       }, {threshold: [0, .2, .4, .55, .7, .9]});
       eye.observe(stage);
     }
-    function resized(){ clearTimeout(timer); timer = setTimeout(function(){ if (view && stage.clientWidth === view.w && stage.clientHeight === view.h) return; size(); }, 120); }
+    function resized(){ clearTimeout(timer); if (!view){ size(); return; } timer = setTimeout(function(){ if (view && stage.clientWidth === view.w && stage.clientHeight === view.h) return; size(); }, 120); }
     if ('ResizeObserver' in window){ wide = new ResizeObserver(resized); wide.observe(stage); }
     else window.addEventListener('resize', resized);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if (!dead && view){ size(); } });

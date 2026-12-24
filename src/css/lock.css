@@ -1,0 +1,70 @@
+/* The lock: mist, one sheet of glass, the sun behind it. The name stands exactly where it stands on the first screen. */
+html[data-open=no]{overflow:hidden}
+.lk{--x:.5;--up:.3;--line:.6;--r:60px;--ms:0ms;position:fixed;top:0;left:0;right:0;z-index:2;height:var(--h,100dvh);transform:translateY(var(--y,0px));display:flex;flex-direction:column;
+  padding:calc(var(--edge) + env(safe-area-inset-top,0px)) calc(var(--edge) + var(--gut)) calc(var(--edge) + env(safe-area-inset-bottom,0px));overflow:hidden auto;scrollbar-width:none}
+.lk::-webkit-scrollbar{display:none}
+/* Stand-in for a browser without a canvas for the sea: the same picture, still */
+.lk-sky{display:none}
+.alone .lk-sky{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(#d6e0e4,#e4ebee 45%,#eef2f2 calc(var(--line)*100%));transition:opacity 1.4s var(--soft)}
+.lk-sun{position:absolute;left:calc(var(--x)*100% - var(--r));top:calc(var(--line)*100% - var(--r));width:calc(var(--r)*2);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 35%,#ff9b52,#ff7f2a 65%);filter:blur(7px);
+  transform:translateY(calc(var(--up)*-50dvh));transition:transform var(--ms) var(--soft)}
+.lk-water{position:absolute;inset:calc(var(--line)*100%) 0 0;background:linear-gradient(#d3dde1,#b3c2c9 30%,#8fa3ad)}
+
+.lk-top{padding-top:clamp(74px,11svh,120px);transition:opacity .45s var(--soft)}
+.lk-top h1{margin:0 0 0 -.045em;font-weight:330;font-size:var(--t-giant);line-height:.84;letter-spacing:-.062em;white-space:nowrap}
+.lk-top p{margin-top:clamp(16px,2.4svh,30px);font-size:clamp(20px,2vw,30px);line-height:1.2;letter-spacing:-.025em}
+
+.lk-card{position:relative;flex:none;width:min(100%,424px);margin:auto 0 clamp(0px,12vh,150px) auto;padding:14px;border-radius:calc(var(--r-card) + 6px);
+  background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.2) 55%,rgba(255,255,255,.3));
+  -webkit-backdrop-filter:blur(30px) saturate(1.35);backdrop-filter:blur(30px) saturate(1.35);
+  box-shadow:0 40px 90px -30px rgba(20,42,54,.34),0 4px 18px -8px rgba(20,42,54,.14);
+  transition:opacity .9s var(--soft),transform 1.4s var(--out)}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.lk-card{background:rgba(240,244,245,.92)}}
+/* the edge of the glass catches light at the top left and lets go of it again */
+.lk-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.25) 38%,rgba(255,255,255,.12) 62%,rgba(255,255,255,.6));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.lk-field{position:relative;margin-bottom:8px}
+.lk-field input{display:block;width:100%;height:68px;padding:27px 20px 8px;border:0;border-radius:22px;background:rgba(255,255,255,.36);font-size:19px;letter-spacing:-.015em;outline:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);transition:background .35s,box-shadow .35s;-webkit-appearance:none;appearance:none}
+.lk-field input[type=password]:not(:placeholder-shown){letter-spacing:.1em}
+.lk-field input::placeholder{color:transparent}
+@media(hover:hover){.lk-field input:hover{background:rgba(255,255,255,.48)}}
+.lk-field input:focus{background:rgba(255,255,255,.78);box-shadow:inset 0 0 0 1.5px rgba(16,24,29,.72)}
+.lk-field input:is(:autofill,:-webkit-autofill){-webkit-text-fill-color:var(--ink);caret-color:var(--ink);transition:background-color 9999s}
+.lk-field label{position:absolute;left:20px;top:21px;font-size:19px;line-height:26px;letter-spacing:-.015em;color:#33424a;pointer-events:none;transform-origin:0 0;transition:transform .35s var(--out)}
+.lk-field input:is(:focus,:not(:placeholder-shown))+label{transform:translateY(-13px) scale(.79)}
+.lk-field input:is(:autofill,:-webkit-autofill)+label{transform:translateY(-13px) scale(.79)}
+.lk ::selection{background:rgba(255,122,31,.3)}
+.lk-wrong{position:absolute;right:20px;top:9px;font-size:15px;line-height:20px;color:#a13c00;pointer-events:none}
+.lk .go{margin:14px 0 0 0}
+.lk-help{margin:22px 6px 8px;max-width:36ch;font-size:15px;line-height:1.42;color:#2c3a42}
+
+.lk .o svg{transition:opacity .2s,transform .4s var(--out)}
+.lk-turn{position:absolute;inset:16px;border-radius:50%;border:2px solid rgba(255,255,255,.2);border-top-color:var(--ember);opacity:0;transition:opacity .2s}
+.busy .lk-turn{opacity:1;animation:lk-turn .9s linear infinite}
+.lk .busy .o svg{opacity:0;transform:translateX(12px)}.busy{cursor:default}
+@keyframes lk-turn{to{transform:rotate(1turn)}}
+
+.lk.gone{pointer-events:none}
+.gone .lk-card{opacity:0;transform:scale(1.05)}
+.gone .lk-top{opacity:0}
+.gone .lk-sky{opacity:0}
+
+@media(max-width:759px){
+  .lk{padding-left:var(--edge);padding-right:var(--edge)}
+  .lk-top{padding-top:clamp(66px,9.5svh,92px);padding-left:var(--gut);padding-right:var(--gut)}
+  .lk-top h1{font-size:min(19.6vw,13svh)}
+  .lk-top p{margin-top:14px;font-size:clamp(18px,5vw,21px)}
+  .lk-card{width:100%;margin:auto 0 0}
+}
+/* Short windows and a phone with the keyboard up: the fields and the button come first. */
+@media(max-width:759px) and (max-height:620px){.lk-top{padding-top:34px}.lk-field input{height:60px;padding-top:24px}.lk-field label{top:17px}.lk-field input:is(:focus,:not(:placeholder-shown))+label{transform:translateY(-11px) scale(.79)}.lk-wrong{top:6px}.lk-help{margin-top:16px}}
+/* a phone on its side */
+@media(min-width:560px) and (max-width:759px) and (max-height:480px){.lk-top{position:absolute}.lk-card{width:330px;margin:auto 0 auto auto}}
+@media(min-width:760px) and (max-height:620px){.lk-top{position:absolute;padding-top:40px}.lk-top h1{font-size:min(12.4vw,24svh)}}
+.typing .lk-help,.typing .lk-top p{display:none}
+.typing .lk-top{padding-top:12px;flex:0 1 auto;min-height:0;overflow:hidden}
+.tight .lk-top{display:none}
+.typing .lk-card{margin-bottom:0}
+.typing .lk-field input{height:56px;padding-top:22px;border-radius:19px}.typing .lk-field label{top:15px}.typing .lk-field input:is(:focus,:not(:placeholder-shown))+label{transform:translateY(-11px) scale(.79)}.typing .lk-wrong{top:4px}
+.typing .go{margin-top:6px}.typing .go .w{height:48px}.typing .go .o{width:48px;height:48px}.typing .lk-turn{inset:13px}
