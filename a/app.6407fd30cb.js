@@ -1,4 +1,4 @@
-(function(){var JJ=window.JJ=window.JJ||{},i=JJ.img={"coin":{"src":"a/coin.9298721d23.webp","ar":1.7094},"coins-after":{"src":"a/coins-after.e011b29209.webp","ar":0.7142},"coins":{"src":"a/coins.0a9085d7b5.webp","ar":0.7142},"eagle-body":{"src":"a/eagle-body.08d51a508a.webp","ar":0.6452},"eagle-wing":{"src":"a/eagle-wing.d0604ce579.webp","ar":2.4},"earth":{"src":"a/earth.239480d976.webp","ar":2},"europe":{"src":"a/europe.abeb51ce26.webp","ar":1.1429},"flight":{"src":"a/flight.56fa5912e6.webp","ar":0.717},"fortum":{"src":"a/fortum.c50c886669.webp","ar":4.2417},"harvard":{"src":"a/harvard.845f7a089d.webp","ar":3.425},"imd":{"src":"a/imd.30f55353b7.webp","ar":2.725},"neste":{"src":"a/neste.73a2a894f4.webp","ar":5.9417},"nokia":{"src":"a/nokia.bebfc601d3.webp","ar":5.925},"posiva":{"src":"a/posiva.554dd60580.webp","ar":2.3333},"shore-far-sun":{"src":"a/shore-far-sun.77ef83ff94.webp","ar":0.7166},"shore-far":{"src":"a/shore-far.3cc79d181f.webp","ar":0.7166},"shore-mid-sun":{"src":"a/shore-mid-sun.570a6223c2.webp","ar":0.7166},"shore-mid":{"src":"a/shore-mid.8fe91be3d1.webp","ar":0.7166},"shore-near-sun":{"src":"a/shore-near-sun.fa2787f58c.webp","ar":0.7166},"shore-near":{"src":"a/shore-near.6e460c5006.webp","ar":0.7166},"siemens":{"src":"a/siemens.51fdd75ee8.webp","ar":6.25},"tvo":{"src":"a/tvo.88ef1ab388.webp","ar":2.0167},"uhelsinki":{"src":"a/uhelsinki.6ef7ef45ca.webp","ar":1.0417},"wing-shadow":{"src":"a/wing-shadow.ae5506cf55.webp","ar":1},"wing":{"src":"a/wing.f35edde472.webp","ar":1},"winwind":{"src":"a/winwind.145e857b4a.webp","ar":3.0667}};for(var k in i)i[k].src=new URL(i[k].src,document.baseURI).href})();
+(function(){var JJ=window.JJ=window.JJ||{},i=JJ.img={"coin":{"src":"a/coin.9298721d23.webp","ar":1.7094},"coins-after":{"src":"a/coins-after.e011b29209.webp","ar":0.7142},"coins":{"src":"a/coins.0a9085d7b5.webp","ar":0.7142},"eagle-body":{"src":"a/eagle-body.08d51a508a.webp","ar":0.6452},"eagle-wing":{"src":"a/eagle-wing.d0604ce579.webp","ar":2.4},"earth":{"src":"a/earth.239480d976.webp","ar":2},"essex":{"src":"a/essex.c40ec34647.webp","ar":1.925},"europe":{"src":"a/europe.abeb51ce26.webp","ar":1.1429},"flight":{"src":"a/flight.56fa5912e6.webp","ar":0.717},"fortum-colour":{"src":"a/fortum-colour.a505768302.webp","ar":4.2348},"fortum":{"src":"a/fortum.c50c886669.webp","ar":4.2417},"harvard":{"src":"a/harvard.845f7a089d.webp","ar":3.425},"imd":{"src":"a/imd.30f55353b7.webp","ar":2.725},"neste-colour":{"src":"a/neste-colour.42b345813e.webp","ar":5.9437},"neste":{"src":"a/neste.73a2a894f4.webp","ar":5.9417},"nokia-colour":{"src":"a/nokia-colour.386611d40a.webp","ar":5.9242},"nokia":{"src":"a/nokia.bebfc601d3.webp","ar":5.925},"posiva":{"src":"a/posiva.554dd60580.webp","ar":2.3333},"shore-far-sun":{"src":"a/shore-far-sun.77ef83ff94.webp","ar":0.7166},"shore-far":{"src":"a/shore-far.3cc79d181f.webp","ar":0.7166},"shore-mid-sun":{"src":"a/shore-mid-sun.570a6223c2.webp","ar":0.7166},"shore-mid":{"src":"a/shore-mid.8fe91be3d1.webp","ar":0.7166},"shore-near-sun":{"src":"a/shore-near-sun.fa2787f58c.webp","ar":0.7166},"shore-near":{"src":"a/shore-near.6e460c5006.webp","ar":0.7166},"siemens-colour":{"src":"a/siemens-colour.b5a4a9b351.webp","ar":6.25},"siemens":{"src":"a/siemens.51fdd75ee8.webp","ar":6.25},"tvo-colour":{"src":"a/tvo-colour.5acc07a957.webp","ar":2.0198},"tvo":{"src":"a/tvo.88ef1ab388.webp","ar":2.0167},"uhelsinki":{"src":"a/uhelsinki.6ef7ef45ca.webp","ar":1.0417},"valencia":{"src":"a/valencia.59494906ef.webp","ar":1},"wing-shadow":{"src":"a/wing-shadow.ae5506cf55.webp","ar":1},"wing":{"src":"a/wing.f35edde472.webp","ar":1},"winwind-colour":{"src":"a/winwind-colour.f16d25b5e4.webp","ar":3.0703},"winwind":{"src":"a/winwind.145e857b4a.webp","ar":3.0667}};for(var k in i)i[k].src=new URL(i[k].src,document.baseURI).href;JJ.hand=["a/00.1181ba2942.webp","a/01.7d0b0e3f31.webp","a/02.a2331db6ff.webp","a/03.19b4829329.webp","a/04.d22d03efec.webp","a/05.cfecbf947d.webp","a/06.9cd5aaa5b6.webp","a/07.198811467a.webp","a/08.31230c98ac.webp","a/09.2ad97fc8d6.webp","a/10.3c47d1c7ab.webp","a/11.1735f1ac6a.webp","a/12.65334c2876.webp","a/13.2d4a12bb01.webp","a/14.4dd8d1aef4.webp","a/15.2ebe33a315.webp","a/16.78d3c86318.webp","a/17.8d10b5979c.webp","a/18.91588cf2c1.webp","a/19.295faff755.webp","a/20.8fd53ef176.webp","a/21.e1c38a3462.webp","a/22.b1318f89c5.webp","a/23.87450a3ba9.webp","a/24.8a98f186a7.webp","a/25.3f5a85fa2e.webp","a/26.9d49d16820.webp","a/27.488c28d6e7.webp","a/28.b4decd5153.webp","a/29.9ca7fd9e68.webp","a/30.3f26f5add9.webp","a/31.249567a794.webp","a/32.f46d21b5db.webp","a/33.fde82e7b86.webp","a/34.74c81995a3.webp","a/35.c6c91f6a6b.webp","a/36.b56d54b2ed.webp","a/37.24310bcdde.webp","a/38.ac6eb88321.webp","a/39.e87080070d.webp","a/40.069b96d1c0.webp","a/41.80de25ddca.webp","a/42.cab1c918c1.webp","a/43.0cf0bc082d.webp","a/44.e9ead6e193.webp","a/45.a6e2e302f2.webp","a/46.1ee2dce232.webp","a/47.97f0796222.webp"].map(function(s){return{src:new URL(s,document.baseURI).href}})})();
 /* sea.js: the open sea behind the lock, the hero and the contact section.
 
    JJ.sea.mount(canvas)        -> { set(state, ms), get(), resize(), pause(on), destroy() }
@@ -1056,10 +1056,9 @@
 
     /* ── the places ── */
     var by = {}; abroad.cities.forEach(function(c){ by[c.name] = c; });
-    var home = by[legs[last - 1].to], route = [home].concat(legs.map(function(l){ return by[l.to]; }));
+    var home = by[abroad.from] || by[legs[last - 1].to], route = [home].concat(legs.map(function(l){ return by[l.to]; }));
     function mark(c, name, cls){ var n = h('div', 'map-city' + (cls || ''), name); names.appendChild(n); return { at: vec(c.lat, c.lon), el: n, on: 0 }; }
     var work = legs.map(function(l){ return mark(by[l.to], l.to); });
-    var site = abroad.cities.filter(function(c){ return c.site; }).map(function(c){ return mark(c, c.name, ' is-site'); });
     var study = abroad.studied.map(function(s){ return mark({ lat: s[4][0], lon: s[4][1] }, s[0]); });
     /* one arc over the ground for every leg */
     var arcs = legs.map(function(l, i){
@@ -1076,8 +1075,8 @@
       var z = wide ? 1 : innerHeight > innerWidth ? 1.32 : 1.1, c = function(n){ return by[n]; }, s = 0; keys = [];
       function key(hold, go, lat, lon, up, lean, look, day, on){ s += go; keys.push({ s: s, lat: lat, lon: lon, v: vec(lat, lon), up: up * z, lean: lean, look: look, day: day, on: on }); if (hold) { s += hold; keys.push({ s: s, lat: lat, lon: lon, v: vec(lat, lon), up: up * z * .93, lean: lean, look: look + 5, day: day, on: on }); } }
       key(.15, 0, 46, 12, 2.05, 0, 0, .75, 0);
-      var looks = [[.36, 50, -28, .55], [.27, 52, -4, .5], [.30, 58, 128, .85]];
-      legs.forEach(function(leg, i){ var k = i === last - 1 ? [.42, 48, 22, 1] : looks[i % 3], l = c(leg.to); key(.34, i ? .64 : .9, l.lat, l.lon, k[0], k[1], k[2], k[3], i + 1); });
+      var looks = [[.36, 50, -28, .55], [.27, 52, -4, .5], [.30, 58, 128, .85], [.40, 46, -14, .5]];
+      legs.forEach(function(leg, i){ var k = i === last - 1 ? [.40, 49, 34, 1] : looks[i % looks.length], l = c(leg.to); key(.34, i ? .64 : .9, l.lat, l.lon, k[0], k[1], k[2], k[3], i + 1); });
       var P = abroad.studied.map(function(q){ return q[4]; });
       P.forEach(function(q, i){ var far = q[1] < -30; key(.12, i ? .32 : .62, q[0], q[1], far ? .75 : .6, far ? 40 : 34, far ? 40 : 0, .6, last + 1 + i); });
       if (wide) key(.24, .6, 47, -44, 2.15, 0, 0, .85, last + 1 + N); else key(.24, .6, 50, -26, innerHeight > innerWidth ? 3.1 : 2.2, 0, 0, .85, last + 1 + N);
@@ -1142,8 +1141,7 @@
       x2.globalAlpha = seen;
       /* names stand by their places only when the flight is about them */
       var L = c.at - last - 1;
-      work.forEach(function(m, i){ put(m, fade * (i + 1 === last ? 1 : clamp(1 - Math.abs(c.at - (i + 1)) * 1.1, 0, 1)) * (c.at < .25 ? 0 : 1), 0); });
-      site.forEach(function(m){ put(m, 0, 0); });
+      work.forEach(function(m, i){ put(m, fade * clamp(1 - Math.abs(c.at - (i + 1)) * 1.1, 0, 1), 0); });
       study.forEach(function(m, i){ var w = clamp(L + 1, 0, 1), me = clamp(1 - Math.abs(L - i) * 1.4, 0, 1), end = clamp(L - N + 1, 0, 1); put(m, w * Math.max(me, wide ? end : 0), w * (.55 + .45 * Math.max(me, end))); });
       x2.globalAlpha = 1;
       say(c);
@@ -1202,6 +1200,67 @@
     return { destroy: function(){ dead = true; cancelAnimationFrame(frame); if (eye) eye.disconnect(); removeEventListener('scroll', scroll); } };
   };
 })();
+/* AI: a robot hand holds a small sun. The reader's scroll opens it, and the sun rises.
+   JJ.ai(el, data) → {destroy()}. The frames are JJ.hand (made by tools/render/hand.py), drawn on one canvas; two neighbours are mixed, so the hand never steps.
+   The words are ordinary elements: with reduced motion or on paper they stand under one another beside the open hand. */
+(function(){
+  var JJ = window.JJ = window.JJ || {};
+  function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+
+  JJ.ai = function(el, data){
+    var h = JJ.h, still = matchMedia('(prefers-reduced-motion:reduce)'), F = JJ.hand || [], n = F.length;
+    var cv = h('canvas.ai-hand', { width: 1000, height: 1000, 'aria-hidden': 'true' }), g = cv.getContext('2d'), fig = null;
+    var beats = data.beats.map(function(b, i){
+      var big = null;
+      if (b.count) { fig = h('span', { 'aria-hidden': 'true' }, String(b.count[1])); big = h('p.ai-fig', h('span.unseen', b.count[0] + ' to ' + b.count[1] + '%'), fig, h('span.ai-pc', { 'aria-hidden': 'true' }, '%')); }
+      return h('div.ai-p' + (big ? '.is-fig' : ''), big, b.h && h(i ? 'h3' : 'h2', b.h), b.p && h('p.ai-more', b.p));
+    });
+    var stage = h('div.ai-stage', cv, h('div.ai-shade'), h('div.ai-words', beats));
+    el.classList.add('ai'); el.append(stage);
+
+    /* how far the scroll is, in screens: the words change at these points, the hand opens between OPEN[0] and OPEN[1] */
+    var CUTS = [.72, 1.95, 2.85], LONG = 3.65, OPEN = [.42, 2.75];
+    el.style.setProperty('--long', LONG);
+    var pics = [], pos = 0, want = 0, vel = 0, frame = 0, before = 0, near = false, dead = false, asked = false, shown = -1, said = -1, last = '';
+
+    function pic(i){ for (var d = 0; d < n; d++) { if (pics[i - d] && pics[i - d].ok) return pics[i - d]; if (pics[i + d] && pics[i + d].ok) return pics[i + d]; } return null; }
+    function draw(){
+      if (!n) return;
+      var t = clamp((pos - OPEN[0]) / (OPEN[1] - OPEN[0]), 0, 1) * (n - 1), a = Math.floor(t), f = clamp((t - a - .3) / .4, 0, 1), A = pic(a), B = f > 0 && a + 1 < n ? pic(a + 1) : null;
+      if (!A) return; var key = pics.indexOf(A) + '/' + pics.indexOf(B) + '/' + (B && B !== A ? f.toFixed(2) : 0);
+      if (key !== last) { last = key; g.globalAlpha = 1; g.drawImage(A, 0, 0); if (B && B !== A) { g.globalAlpha = f; g.drawImage(B, 0, 0); } cv.classList.add('seen'); }
+      var b = 0; CUTS.forEach(function(c){ if (pos > c) b++; }); b = Math.min(b, beats.length - 1);
+      if (b !== shown) { shown = b; beats.forEach(function(e, i){ e.classList.toggle('on', i === b); e.classList.toggle('gone', i < b); }); }
+      if (fig) { var c = Math.round(100 * clamp((pos - CUTS[0] - .1) / .85, 0, 1)); if (c !== said) { said = c; fig.textContent = c; } }
+    }
+    function wake(){ if (!frame && near && !dead) { before = 0; frame = requestAnimationFrame(tick); } }
+    function tick(t){
+      frame = 0; if (dead || !near) return;
+      var dt = before ? clamp((t - before) / 1000, 0, .05) : .016, S = 10; before = t;
+      vel += (S * S * (want - pos) - 2 * S * vel) * dt; pos += vel * dt; draw();
+      if (Math.abs(want - pos) > .0006 || Math.abs(vel) > .001) frame = requestAnimationFrame(tick); else { pos = want; vel = 0; draw(); }
+    }
+    function scroll(){ if (dead || !stage.clientHeight) return; want = clamp(-el.getBoundingClientRect().top / stage.clientHeight, 0, LONG); wake(); }
+    /* the frames come coarse first: the ends, the middle, then what lies between. A phone takes every second one */
+    function load(){
+      if (asked) return; asked = true; var step = innerWidth < 700 ? 2 : 1, order = [], s, i;
+      for (s = 16; s >= step; s /= 2) for (i = 0; i < n; i += s) if (order.indexOf(i) < 0) order.push(i);
+      if (order.indexOf(n - 1) < 0) order.splice(1, 0, n - 1);
+      var next = function(){ var k = order.shift(); if (k == null || dead) return; var im = new Image(); im.decoding = 'async'; im.src = F[k].src; (im.decode ? im.decode() : Promise.resolve()).then(function(){ im.ok = true; pics[k] = im; last = ''; wake(); }, function(){}).then(next); };
+      for (i = 0; i < 4; i++) next();
+    }
+    function plain(){ dead = true; el.classList.add('plain'); if (n) { var im = new Image(); im.onload = function(){ g.drawImage(im, 0, 0); cv.classList.add('seen'); }; im.src = F[n - 1].src; } }
+
+    var eye;
+    if (still.matches || !n || !('IntersectionObserver' in window)) plain();
+    else {
+      eye = new IntersectionObserver(function(e){ near = e[e.length - 1].isIntersecting; if (near) { load(); scroll(); } }, { rootMargin: '150% 0px' }); eye.observe(el);
+      addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', scroll); draw();
+    }
+    JJ.ai.at = function(){ return { pos: pos, want: want, cuts: CUTS, long: LONG, loaded: pics.filter(Boolean).length, all: n, beat: shown }; };
+    return { destroy: function(){ dead = true; if (eye) eye.disconnect(); removeEventListener('scroll', scroll); removeEventListener('resize', scroll); } };
+  };
+})();
 /* The front page. Words come from the locked content and go in as text. */
 (function () {
   var JJ = window.JJ = window.JJ || {};
@@ -1231,8 +1290,23 @@
     return e;
   };
   /* The same optical weight for every mark: wide words lower, compact marks higher. */
-  var LH = { tvo: 34, neste: 17, siemens: 18, fortum: 25, winwind: 26, nokia: 17, posiva: 32, harvard: 32, imd: 26, uhelsinki: 34 };
+  var LH = { tvo: 34, neste: 17, siemens: 18, fortum: 25, winwind: 26, nokia: 17, posiva: 32, harvard: 32, imd: 26, uhelsinki: 34, essex: 44, valencia: 54 };
   JJ.logoFor = function (n) { return JJ.logo(n, LH[n]); };
+  /* The same mark in the company's own colours, on paper */
+  function inColour(n) {
+    var i = JJ.img && JJ.img[n + '-colour']; if (!i) return JJ.logoFor(n);
+    var e = h('img.logo-c', { src: i.src, alt: '', decoding: 'async' }); e.style.setProperty('--lh', LH[n] + 'px'); e.style.setProperty('--ar', i.ar); return e;
+  }
+  /* A dark stage comes in as a card with round corners and grows until it is the whole screen. It leaves the same way. */
+  JJ.grow = function (el) {
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) { el.classList.add('as-card'); return; }
+    var was = '', f = function () {
+      var r = el.getBoundingClientRect(), H = innerHeight; if (!r.height || r.top > H * 1.2 || r.bottom < -H * .2) return;
+      var k = Math.max(0, Math.min(1, Math.max(r.top / H, (H - r.bottom) / H))), m = Math.max(12, Math.min(90, innerWidth * .055)), now = k < .001 ? '' : 'inset(0 ' + (m * k * (2 - k)).toFixed(1) + 'px round ' + (Math.min(1, k * 3.2) * Math.max(28, Math.min(52, innerWidth * .034))).toFixed(1) + 'px)';
+      if (now !== was) { was = now; el.style.clipPath = now; }
+    };
+    addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f();
+  };
 
   JJ.profile = function (at, data, api) {
     var s = data.site, cv = function () { api.go('cv'); };
@@ -1255,6 +1329,8 @@
     /* The years abroad */
     var abroad = h('section.abroad', { 'aria-label': s.abroad.title });
     if (JJ.map) JJ.map(abroad, s.abroad);
+    var ai = s.ai && JJ.ai ? h('section.ai', { 'aria-label': s.ai.name }) : null;
+    if (ai) JJ.ai(ai, s.ai);
 
     /* Three lights */
     var cards = h('ul.cards', { 'aria-label': s.priorities.title });
@@ -1265,7 +1341,7 @@
 
     /* Jobs before */
     var track = h('section.track', h('h2', s.track.title), h('ol', s.track.rows.map(function (r) {
-      return h('li', h('span.when', r[0]), h('div', h('h3', r[1]), h('p', r[2])), h('span.marks', r[3].map(JJ.logoFor)));
+      return h('li', h('span.when', r[0]), h('div', h('h3', r[1]), h('p', r[2])), h('span.marks', r[3].map(inColour)));
     })));
 
     /* The rest of life */
@@ -1276,17 +1352,23 @@
     })));
 
     /* Night */
-    var c = s.contact, sheet = message(s), night = h('canvas', { 'aria-hidden': 'true' });
+    var c = s.contact, night = h('canvas', { 'aria-hidden': 'true' }), OUT = 'M7 17 17 7M9 7h8v8', COPY = 'M9 9h10v10H9zM5 15V5h10', TICK = 'M5 12.5l4.5 4.5L19 7.5';
+    var copy = h('button.way-c', { type: 'button', 'aria-label': 'Copy email', title: 'Copy email', onclick: function () {
+      var done = function () { copy.replaceChildren(icon(TICK)); copy.setAttribute('aria-label', 'Copied'); clearTimeout(copy.t); copy.t = setTimeout(function () { copy.replaceChildren(icon(COPY)); copy.setAttribute('aria-label', 'Copy email'); }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c.email).then(done, function () {});
+    } }, icon(COPY));
+    if (!(navigator.clipboard && navigator.clipboard.writeText)) copy = null;
     var touch = h('section.touch', night,
       h('div.touch-in',
-        h('h2', c.title),
-        h('div.touch-mid', h('a.mail', { href: 'mailto:' + c.email }, c.email), h('p', c.reply)),
-        h('div.touch-do', JJ.goBtn(c.message, { onclick: function () { sheet.say.textContent = ''; sheet.showModal(); } }, '.lite'), h('button.link', { type: 'button', onclick: cv }, c.cv)),
-        h('div.touch-end', h('a.link', { href: c.linkedin[1], target: '_blank', rel: 'noopener noreferrer' }, 'LinkedIn'), h('span', c.location),
-          h('span.credit', s.credit))),
-      sheet);
+        h('div.touch-top', h('h2', c.title), h('p', c.reply)),
+        h('ul.ways', { role: 'list' },
+          h('li.way.mail', h('a', { href: 'mailto:' + c.email }, h('span', c.email), h('i', icon(JJ.ARROW))), copy),
+          h('li.way', h('a', { href: c.linkedin[1], target: '_blank', rel: 'noopener noreferrer' }, h('span', 'LinkedIn'), h('i', icon(OUT)))),
+          h('li.way', h('button', { type: 'button', onclick: cv }, h('span', c.cv), h('i', icon(JJ.ARROW))))),
+        h('div.touch-end', h('span', c.location), h('span.credit', s.credit))));
 
-    at.rest.append(role, abroad, pri, track, out, touch);
+    [role, abroad, pri, track, ai, out, touch].forEach(function (n) { if (n) at.rest.append(n); });
+    JJ.grow(abroad); if (ai) JJ.grow(ai);
 
     /* Pictures of light are drawn when they come near; the night sea runs only while it is seen. */
     if (JJ.sea) {
@@ -1343,34 +1425,6 @@
       var e = pic('coin', '.' + c[0] + '.c' + i); if (e) { e.style.left = c[1] + '%'; e.style.top = c[2] + '%'; } return e;
     })));
   }
-
-  /* The message sheet */
-  function message(s) {
-    var c = s.contact, say = h('p.say', { role: 'status' }), why = h('div.why', { role: 'radiogroup', 'aria-label': 'Topic' }, c.reasons.map(function (r, i) {
-      var o = h('input', { type: 'radio', name: 'why', value: r }); if (!i) o.checked = true;
-      return h('label', o, h('span', r));
-    }));
-    var f = h('form', { novalidate: '' }, why,
-      field('Your name', h('input', { name: 'name', autocomplete: 'name', required: '' })),
-      field('Email', h('input', { name: 'email', type: 'email', autocomplete: 'email', required: '' })),
-      field('Message', h('textarea', { name: 'message', rows: 4, required: '' })),
-      h('div.sheet-do', JJ.goBtn('Send', { type: 'submit' }), say));
-    var d = h('dialog.sheet', { 'aria-label': c.message }, h('div.sheet-in', h('div.sheet-top', h('h3', c.message), h('button.x', { type: 'button', 'aria-label': 'Close', onclick: function () { d.close(); } }, JJ.icon('M6 6l12 12M18 6L6 18'))), f));
-    d.addEventListener('click', function (e) { if (e.target === d && down === d) d.close(); }); var down = null; d.addEventListener('pointerdown', function (e) { down = e.target; });
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      ['name', 'message'].forEach(function (k) { f.elements[k].value = f.elements[k].value.trim(); });
-      var bad = f.querySelector('input:invalid,textarea:invalid'); if (bad) { bad.focus(); say.textContent = bad.type === 'email' && bad.value ? 'Check the email address.' : 'Fill in every field.'; return; }
-      var b = f.querySelector('.go'); b.disabled = true; say.textContent = 'Sending';
-      fetch('https://api.web3forms.com/submit', { method: 'POST', signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: s.mailKey, subject: '[juuri.me] ' + f.why.value, from_name: 'juuri.me contact form', name: f.elements.name.value, email: f.email.value, message: f.message.value }) })
-        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw 0; }); })
-        .then(function () { say.textContent = 'Message sent.'; f.reset(); }, function () { say.textContent = 'Could not send. Email ' + c.email + ' directly.'; })
-        .then(function () { b.disabled = false; });
-    });
-    d.say = say; return d;
-  }
-  function field(name, input) { return h('label.field', h('span', name), input); }
 })();
 /* The living day. The first screen shows the light in Suvisaaristo at this minute: the real sun, worked out from the date.
    Pull sideways anywhere on it and the sun goes through its day, the clock with it. Let go, and it finds its way back to now.
@@ -1483,8 +1537,9 @@
 (function(){
   var JJ = window.JJ = window.JJ || {};
 
-  /* h('p', 'class', text | node | [text, node …]). A word with a hyphen is never broken at the hyphen. */
+  /* h('p', 'class', text | node | [text, node …]). A word with a hyphen is never broken at the hyphen, an "&" never ends a line. */
   function text(n, t){
+    t = t.replace(/ & /g, ' &\u00a0').replace(/(\w)'/g, '$1\u2019');
     t.split(/([^\s\/]*[^\s\/]-[^\s\/]+)/).forEach(function(part, i){
       if (!part) return;
       if (i % 2) { var s = document.createElement('span'); s.className = 'cv-word'; s.textContent = part; n.appendChild(s); }
@@ -1526,7 +1581,7 @@
     pic.alt = cv.name; pic.width = 271; pic.height = 319; pic.decoding = 'async';
     return h('header', 'cv-head', [
       h1, pic,
-      h('div', 'cv-under', cv.under.map(function(t){ return h('p', '', t); })),
+      h('div', 'cv-under', cv.under.map(function(t){ return h('p', '', lines(t.match(/&?[^,&]+,?/g), 'cv-part')); })),
       h('div', 'cv-avail', cv.availability.map(function(t){ return h('p', '', t); })),
       list('cv-contact', cv.contact.map(function(c){
         var v = h(c[2] ? 'a' : 'span', 'cv-val', c[1]);
@@ -1577,22 +1632,26 @@
     ]);
   }
 
-  /* ---------- round the sheet: back, the PDF, the link ---------- */
+  /* ---------- the toolbar: back, the name once the title is gone, the link, the PDF ---------- */
 
-  function pill(tag, cls, label){
-    var b = h(tag, 'cv-act ' + cls, label);
-    if (tag === 'button') b.type = 'button';
+  var BACK = 'M19 12H5M11 6l-6 6 6 6', DOWN = 'M12 5v14M6 13l6 6 6-6', DONE = 'M5 12.5l4.5 4.5L19 7.5',
+      SHARE = 'M12 14.5V3.5M8 7l4-3.8L16 7M8 10.5H7A1.5 1.5 0 0 0 5.5 12v7A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1',
+      CHAIN = 'M10 13.2a4.6 4.6 0 0 0 6.9.5l2.8-2.8a4.6 4.6 0 0 0-6.5-6.5l-1.6 1.5M14 10.8a4.6 4.6 0 0 0-6.9-.5l-2.8 2.8a4.6 4.6 0 0 0 6.5 6.5l1.6-1.5';
+
+  function tool(cls, label, kids){
+    var b = h('button', 'cv-act ' + cls, kids);
+    b.type = 'button'; b.setAttribute('aria-label', label);
     return b;
   }
 
   function pdfButton(cv, data, say){
-    var a = pill('a', 'cv-pdf', [h('span', 'cv-long', 'Download CV ('), 'PDF', h('span', 'cv-long', ')')]);
+    var a = JJ.goBtn('PDF', {href: '#cv', 'aria-label': 'Download CV (PDF)'}, '.cv-pdf', DOWN);
     var url = null, file = null, asking = null;
     /* Safari on iPhone saves a blob link with a name. The browsers inside other apps, and a page opened from the
        home screen, show it with no way back or do nothing: there the phone's own sheet takes the file. */
     var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
     var weak = ios && (navigator.standalone || !/Version\/.*Safari\//.test(navigator.userAgent)) && !!navigator.canShare;
-    a.href = '#cv'; a.setAttribute('download', cv.pdfName);
+    a.setAttribute('download', cv.pdfName);
 
     function get(){
       return asking || (asking = data.url(cv.pdf).then(function(u){
@@ -1620,9 +1679,14 @@
   function shareButton(cv, data, say){
     var link = location.origin + location.pathname + '#k=' + data.site.share;
     var sheet = !!navigator.share && matchMedia('(pointer:coarse)').matches;
-    var b = pill('button', 'cv-share', sheet ? 'Share link' : 'Copy share link');
+    var label = sheet ? 'Share link' : 'Copy share link', timer;
+    var b = tool('cv-share', label, [JJ.icon(sheet ? SHARE : CHAIN), JJ.icon(DONE)]);
+    if (!sheet) b.title = label;
 
-    function copied(){ say.text('Link copied'); }
+    function copied(){
+      say.text('Link copied'); b.classList.add('done');
+      clearTimeout(timer); timer = setTimeout(function(){ b.classList.remove('done'); }, 2400);
+    }
     function refused(){ say.link(link); }
     function byHand(){
       var t = h('textarea', 'unseen'), ok = false;
@@ -1642,14 +1706,14 @@
     return b;
   }
 
-  /* One small answer over the page's foot: "Link copied", or the link itself when the browser will not copy. */
+  /* One small answer beside the toolbar: "Link copied", or the link itself when the browser will not copy. */
   function answer(){
     var live = h('p', 'cv-say'), field = h('input', 'cv-link'), timer;
     live.setAttribute('role', 'status');
     field.type = 'text'; field.readOnly = true; field.hidden = true; field.setAttribute('aria-label', 'Share link');
     field.addEventListener('focus', function(){ field.select(); });
     field.addEventListener('blur', function(){ field.hidden = true; });
-    field.addEventListener('keydown', function(e){ if (e.key === 'Escape') field.blur(); });
+    field.addEventListener('keydown', function(e){ if (e.key === 'Escape') { e.stopPropagation(); field.blur(); } });
     return {
       live: live, field: field,
       text: function(t){
@@ -1661,17 +1725,23 @@
   }
 
   JJ.cv = function(el, data, opt){
-    var cv = data.cv, say = answer(), back = pill('button', 'cv-back', '← Back');
-    back.addEventListener('click', function(){ opt.go('profile'); });
-    var root = h('div', 'cv', h('div', 'cv-wrap', [
-      h('div', 'cv-bar', [h('span', 'cv-mark', cv.name), pdfButton(cv, data, say), back]),
-      page(cv),
-      h('div', 'cv-bar cv-foot', [data.site.share ? shareButton(cv, data, say) : null, pdfButton(cv, data, say), say.field]),
-      say.live
-    ]));
+    var cv = data.cv, say = answer(), back = tool('cv-back', 'Back', [JJ.icon(BACK), h('span', '', 'Back')]);
+    var mark = h('span', 'cv-mark', cv.name), doc = page(cv);
+    var leave = function(){ opt.go('profile'); };
+    mark.setAttribute('aria-hidden', 'true');
+    back.addEventListener('click', leave);
+    var bar = h('div', 'cv-bar', [back, mark, data.site.share ? shareButton(cv, data, say) : null, pdfButton(cv, data, say), say.live, say.field]);
     el.textContent = '';
-    el.appendChild(root);
-    var face = root.querySelector('.cv-face');
+    el.appendChild(h('div', 'cv', [bar, doc]));
+
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && !e.defaultPrevented && !el.hidden && !document.querySelector('dialog[open]')) leave();
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(e){
+      e = e[e.length - 1]; bar.classList.toggle('past', !e.isIntersecting && e.boundingClientRect.height > 0 && e.boundingClientRect.top < 200);
+    }, {rootMargin: '-84px 0px 0px'}).observe(doc.querySelector('h1'));
+
+    var face = doc.querySelector('.cv-face');
     data.url(cv.portrait).then(function(u){ face.src = u; }, function(){ face.hidden = true; });
   };
 })();

@@ -16,13 +16,12 @@
 .map-year{display:block;font-size:clamp(84px,min(30vw,34vh),250px);font-weight:260;line-height:.8;letter-spacing:-.075em;margin-left:-.05em;font-variant-numeric:lining-nums}
 .map-stop h3{margin-top:22px;font-size:clamp(34px,4.2vw,64px);font-weight:340;line-height:1;letter-spacing:-.045em}
 .map-stop .logo{margin-top:22px;height:calc(var(--lh)*1.35)}.map-who{display:block;margin-top:14px}
-.map-stop:last-child{padding-bottom:46px}
 
 .map-studied h3{font-size:clamp(28px,3vw,46px);font-weight:340;line-height:1.02;letter-spacing:-.045em}
-.map-places{position:relative;height:176px;margin-top:20px}
+.map-places{position:relative;height:192px;margin-top:16px}
 .map-place{position:absolute;inset:0;display:grid;align-content:start;gap:3px;opacity:0;transform:translate3d(0,18px,0);transition:opacity .35s,transform .7s var(--out)}
 .map-place.now{opacity:1;transform:none;transition:opacity .6s .08s,transform .8s var(--out)}
-.map-mark{display:flex;align-items:center;height:62px;margin-bottom:10px}.map-mark .logo{height:calc(var(--lh)*1.55)}.map-mark b{font-size:28px;font-weight:360;letter-spacing:-.04em;line-height:1.05}
+.map-mark{display:flex;align-items:center;height:84px;margin-bottom:8px}.map-mark .logo{height:calc(var(--lh)*1.55)}.map-mark b{font-size:28px;font-weight:360;letter-spacing:-.04em;line-height:1.05}
 .map-where strong{font-weight:520}.map-what{color:rgba(232,239,241,.78)}
 
 @media(max-width:959px){
@@ -35,7 +34,7 @@
   .map-shade{background:linear-gradient(90deg,rgba(7,13,17,.9),rgba(7,13,17,.55) 32%,transparent 58%),linear-gradient(transparent 80%,rgba(7,13,17,.55))}
   .map-p{right:auto;bottom:auto;top:50%;width:min(44vw,680px);translate:0 -50%}
   .map-city{font-size:20px;padding:13px 0 0 19px}
-  .map-year{font-size:clamp(170px,19vw,310px)}.map-stop h3{margin-top:34px}.map-stop .logo{margin-top:30px;height:calc(var(--lh)*1.6)}.map-stop:last-child{padding-bottom:0}
+  .map-year{font-size:clamp(170px,19vw,310px)}.map-stop h3{margin-top:34px}.map-stop .logo{margin-top:30px;height:calc(var(--lh)*1.6)}
   .map-studied{width:min(46vw,720px)}
   .map-places{height:auto;margin-top:clamp(18px,3vh,38px)}
   .map-place{position:relative;inset:auto;grid-template-columns:150px 1fr;column-gap:34px;row-gap:1px;align-items:center;padding:clamp(9px,1.5vh,16px) 0;opacity:.34;transform:none;transition:opacity .5s}

@@ -22,6 +22,10 @@
 | 24 Dec 2026 | **The years abroad and the studies are one flight over the real Earth at night**, steered by the scroll. Free data, baked into two pictures, no map service | Joonatan, 15.07: the map was too simple, dive through while scrolling, logos for every place studied |
 | 24 Dec 2026 | **The CV is the old layout for now**, in the new code | Joonatan, 15.07: the new one was messy |
 | 24 Dec 2026 | The credit is only "Family made", small | Joonatan, 15.07 |
+| 24 Dec 2026 | **An AI section with a robot hand**, four short beats. The first three are taken from the CV; **the fourth, about people, is new and needs Joni's yes** | Joonatan, 15.39: flex the AI part, a robot hand, barriers and the future, super simple texts |
+| 24 Dec 2026 | Logos in colour on paper (track record), white on the dark stages | Joonatan asked, 15.39 |
+| 24 Dec 2026 | No message form: email, LinkedIn and the CV are enough | Joonatan, 15.39 |
+| 24 Dec 2026 | The flight goes on to 2025, Olkiluoto, TVO, and the sun rises there | Joonatan, 15.39: 2020 said only Espoo |
 
 ## Open, for Joni or Joonatan
 

@@ -27,8 +27,23 @@
     return e;
   };
   /* The same optical weight for every mark: wide words lower, compact marks higher. */
-  var LH = { tvo: 34, neste: 17, siemens: 18, fortum: 25, winwind: 26, nokia: 17, posiva: 32, harvard: 32, imd: 26, uhelsinki: 34 };
+  var LH = { tvo: 34, neste: 17, siemens: 18, fortum: 25, winwind: 26, nokia: 17, posiva: 32, harvard: 32, imd: 26, uhelsinki: 34, essex: 44, valencia: 54 };
   JJ.logoFor = function (n) { return JJ.logo(n, LH[n]); };
+  /* The same mark in the company's own colours, on paper */
+  function inColour(n) {
+    var i = JJ.img && JJ.img[n + '-colour']; if (!i) return JJ.logoFor(n);
+    var e = h('img.logo-c', { src: i.src, alt: '', decoding: 'async' }); e.style.setProperty('--lh', LH[n] + 'px'); e.style.setProperty('--ar', i.ar); return e;
+  }
+  /* A dark stage comes in as a card with round corners and grows until it is the whole screen. It leaves the same way. */
+  JJ.grow = function (el) {
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) { el.classList.add('as-card'); return; }
+    var was = '', f = function () {
+      var r = el.getBoundingClientRect(), H = innerHeight; if (!r.height || r.top > H * 1.2 || r.bottom < -H * .2) return;
+      var k = Math.max(0, Math.min(1, Math.max(r.top / H, (H - r.bottom) / H))), m = Math.max(12, Math.min(90, innerWidth * .055)), now = k < .001 ? '' : 'inset(0 ' + (m * k * (2 - k)).toFixed(1) + 'px round ' + (Math.min(1, k * 3.2) * Math.max(28, Math.min(52, innerWidth * .034))).toFixed(1) + 'px)';
+      if (now !== was) { was = now; el.style.clipPath = now; }
+    };
+    addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f();
+  };
 
   JJ.profile = function (at, data, api) {
     var s = data.site, cv = function () { api.go('cv'); };
@@ -51,6 +66,8 @@
     /* The years abroad */
     var abroad = h('section.abroad', { 'aria-label': s.abroad.title });
     if (JJ.map) JJ.map(abroad, s.abroad);
+    var ai = s.ai && JJ.ai ? h('section.ai', { 'aria-label': s.ai.name }) : null;
+    if (ai) JJ.ai(ai, s.ai);
 
     /* Three lights */
     var cards = h('ul.cards', { 'aria-label': s.priorities.title });
@@ -61,7 +78,7 @@
 
     /* Jobs before */
     var track = h('section.track', h('h2', s.track.title), h('ol', s.track.rows.map(function (r) {
-      return h('li', h('span.when', r[0]), h('div', h('h3', r[1]), h('p', r[2])), h('span.marks', r[3].map(JJ.logoFor)));
+      return h('li', h('span.when', r[0]), h('div', h('h3', r[1]), h('p', r[2])), h('span.marks', r[3].map(inColour)));
     })));
 
     /* The rest of life */
@@ -72,17 +89,23 @@
     })));
 
     /* Night */
-    var c = s.contact, sheet = message(s), night = h('canvas', { 'aria-hidden': 'true' });
+    var c = s.contact, night = h('canvas', { 'aria-hidden': 'true' }), OUT = 'M7 17 17 7M9 7h8v8', COPY = 'M9 9h10v10H9zM5 15V5h10', TICK = 'M5 12.5l4.5 4.5L19 7.5';
+    var copy = h('button.way-c', { type: 'button', 'aria-label': 'Copy email', title: 'Copy email', onclick: function () {
+      var done = function () { copy.replaceChildren(icon(TICK)); copy.setAttribute('aria-label', 'Copied'); clearTimeout(copy.t); copy.t = setTimeout(function () { copy.replaceChildren(icon(COPY)); copy.setAttribute('aria-label', 'Copy email'); }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c.email).then(done, function () {});
+    } }, icon(COPY));
+    if (!(navigator.clipboard && navigator.clipboard.writeText)) copy = null;
     var touch = h('section.touch', night,
       h('div.touch-in',
-        h('h2', c.title),
-        h('div.touch-mid', h('a.mail', { href: 'mailto:' + c.email }, c.email), h('p', c.reply)),
-        h('div.touch-do', JJ.goBtn(c.message, { onclick: function () { sheet.say.textContent = ''; sheet.showModal(); } }, '.lite'), h('button.link', { type: 'button', onclick: cv }, c.cv)),
-        h('div.touch-end', h('a.link', { href: c.linkedin[1], target: '_blank', rel: 'noopener noreferrer' }, 'LinkedIn'), h('span', c.location),
-          h('span.credit', s.credit))),
-      sheet);
+        h('div.touch-top', h('h2', c.title), h('p', c.reply)),
+        h('ul.ways', { role: 'list' },
+          h('li.way.mail', h('a', { href: 'mailto:' + c.email }, h('span', c.email), h('i', icon(JJ.ARROW))), copy),
+          h('li.way', h('a', { href: c.linkedin[1], target: '_blank', rel: 'noopener noreferrer' }, h('span', 'LinkedIn'), h('i', icon(OUT)))),
+          h('li.way', h('button', { type: 'button', onclick: cv }, h('span', c.cv), h('i', icon(JJ.ARROW))))),
+        h('div.touch-end', h('span', c.location), h('span.credit', s.credit))));
 
-    at.rest.append(role, abroad, pri, track, out, touch);
+    [role, abroad, pri, track, ai, out, touch].forEach(function (n) { if (n) at.rest.append(n); });
+    JJ.grow(abroad); if (ai) JJ.grow(ai);
 
     /* Pictures of light are drawn when they come near; the night sea runs only while it is seen. */
     if (JJ.sea) {
@@ -139,32 +162,4 @@
       var e = pic('coin', '.' + c[0] + '.c' + i); if (e) { e.style.left = c[1] + '%'; e.style.top = c[2] + '%'; } return e;
     })));
   }
-
-  /* The message sheet */
-  function message(s) {
-    var c = s.contact, say = h('p.say', { role: 'status' }), why = h('div.why', { role: 'radiogroup', 'aria-label': 'Topic' }, c.reasons.map(function (r, i) {
-      var o = h('input', { type: 'radio', name: 'why', value: r }); if (!i) o.checked = true;
-      return h('label', o, h('span', r));
-    }));
-    var f = h('form', { novalidate: '' }, why,
-      field('Your name', h('input', { name: 'name', autocomplete: 'name', required: '' })),
-      field('Email', h('input', { name: 'email', type: 'email', autocomplete: 'email', required: '' })),
-      field('Message', h('textarea', { name: 'message', rows: 4, required: '' })),
-      h('div.sheet-do', JJ.goBtn('Send', { type: 'submit' }), say));
-    var d = h('dialog.sheet', { 'aria-label': c.message }, h('div.sheet-in', h('div.sheet-top', h('h3', c.message), h('button.x', { type: 'button', 'aria-label': 'Close', onclick: function () { d.close(); } }, JJ.icon('M6 6l12 12M18 6L6 18'))), f));
-    d.addEventListener('click', function (e) { if (e.target === d && down === d) d.close(); }); var down = null; d.addEventListener('pointerdown', function (e) { down = e.target; });
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      ['name', 'message'].forEach(function (k) { f.elements[k].value = f.elements[k].value.trim(); });
-      var bad = f.querySelector('input:invalid,textarea:invalid'); if (bad) { bad.focus(); say.textContent = bad.type === 'email' && bad.value ? 'Check the email address.' : 'Fill in every field.'; return; }
-      var b = f.querySelector('.go'); b.disabled = true; say.textContent = 'Sending';
-      fetch('https://api.web3forms.com/submit', { method: 'POST', signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: s.mailKey, subject: '[juuri.me] ' + f.why.value, from_name: 'juuri.me contact form', name: f.elements.name.value, email: f.email.value, message: f.message.value }) })
-        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw 0; }); })
-        .then(function () { say.textContent = 'Message sent.'; f.reset(); }, function () { say.textContent = 'Could not send. Email ' + c.email + ' directly.'; })
-        .then(function () { b.disabled = false; });
-    });
-    d.say = say; return d;
-  }
-  function field(name, input) { return h('label.field', h('span', name), input); }
 })();

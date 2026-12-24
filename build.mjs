@@ -17,7 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url)), SRC = path.join(ROOT, 'src');
-const CSS = ['base', 'lock', 'profile', 'map', 'cv'], JS = ['sea', 'vault', 'lock', 'map', 'profile', 'day', 'cv', 'main'];
+const CSS = ['base', 'lock', 'profile', 'map', 'ai', 'cv'], JS = ['sea', 'vault', 'lock', 'map', 'ai', 'profile', 'day', 'cv', 'main'];
 const MIME = { woff2: 'font/woff2', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', svg: 'image/svg+xml' };
 
 const CSP = ["default-src 'none'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' blob: data:", "font-src 'self'",
@@ -61,8 +61,8 @@ export function make({ preview = false } = {}) {
     return p;
   };
 
-  const urls = {}, img = {}, font = {}; // file name -> address
-  for (const [dir, into] of [['img', img], ['fonts', font]]) {
+  const urls = {}, img = {}, font = {}, hand = {}; // file name -> address
+  for (const [dir, into] of [['img', img], ['fonts', font], ['hand', hand]]) {
     const d = path.join(SRC, dir);
     for (const f of fs.existsSync(d) ? fs.readdirSync(d).sort() : []) {
       const ext = path.extname(f).slice(1), name = path.basename(f, '.' + ext);
@@ -83,7 +83,7 @@ export function make({ preview = false } = {}) {
     if (!f) throw new Error('CSS asks for a file that is not in src/fonts or src/img: ' + u);
     return `url(${preview ? f : f.replace(/^a\//, '')})`;
   });
-  const images = `(function(){var JJ=window.JJ=window.JJ||{},i=JJ.img=${JSON.stringify(img)};for(var k in i)i[k].src=new URL(i[k].src,document.baseURI).href})();\n`;
+  const images = `(function(){var JJ=window.JJ=window.JJ||{},i=JJ.img=${JSON.stringify(img)};for(var k in i)i[k].src=new URL(i[k].src,document.baseURI).href;JJ.hand=${JSON.stringify(Object.keys(hand).sort().map((k) => hand[k].src))}.map(function(s){return{src:new URL(s,document.baseURI).href}})})();\n`;
   const js = images + join('js', JS, 'js').filter(Boolean).map((s) => s.replace(/;?\n$/, ';\n')).join('');
 
   const shellPath = path.join(SRC, 'shell.html');

@@ -9,10 +9,12 @@ The page is one view over the sea, from morning mist to night. A single line, th
 | Lock | Mist. The sun is a blurred disc behind the glass. It sinks as the code is typed and rises when it opens |
 | Hero | Clear pale morning. The horizon in Joni's sailing photo continues as the drawn horizon across the whole frame |
 | Current role | Paper. Only words and one figure |
-| Seven years abroad | The Earth at night. The scroll flies the camera from space to every place, the sun is the dot that travels, and it rises over Espoo |
+| Seven years abroad | The Earth at night. The scroll flies the camera from space to every place, the sun is the dot that travels, and it rises over Olkiluoto |
 | Priorities | Three pictures in one light: a shore in mist, a butterfly with an eagle's shadow, a stack of coins that becomes three projects |
-| Track record, outside the role | Paper |
-| Get in touch | Night, the sun just under the horizon |
+| Track record | Paper, logos in colour |
+| AI | Dark. A robot hand holds the small sun and opens with the scroll |
+| Outside the role | Paper |
+| Get in touch | Night, the sun just under the horizon. Three large ways: email, LinkedIn, CV |
 
 ## Look
 
@@ -44,7 +46,8 @@ tests/              lock.py and site.py, Playwright in Chrome
 | `vault.js` | `JJ.vault.open(code, remember)` → Promise `{site, cv, url(name)}`, rejects with `Error('code')` on a wrong code. `JJ.vault.saved()` → same or null. `JJ.vault.forget()`. `url(name)` → Promise of a blob URL |
 | `lock.js` | `JJ.lock.show(el, {sea, onOpen(data)})` |
 | `map.js` | `JJ.map(el, site.abroad)` |
-| `profile.js` | `JJ.profile(el, data, {go})` |
+| `ai.js` | `JJ.ai(el, site.ai)`, frames in `JJ.hand` |
+| `profile.js` | `JJ.profile(el, data, {go})`; also `JJ.grow(el)`: a dark stage grows from a card to the whole screen |
 | `cv.js` | `JJ.cv(el, data, {go})` |
 | `day.js` | `JJ.day({hero, sea, horizon})` → `{open(ms), place(), pause(on)}`. Uses the sea's extra state `warm` 0..1, the light round sunrise and sunset |
 | `main.js` | start, routes `#cv` and the share link, the page's sea |

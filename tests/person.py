@@ -24,8 +24,9 @@ SITE = {
                "studiedTitle": "Studied", "studied": [["Oslo", "Norway", "Course, School", "", [59.91, 10.75]], ["Lyon", "France", "Another course", "imd", [45.76, 4.84]]]},
     "priorities": {"title": "Three things", "items": [{"art": k, "title": k.title(), "body": T % 5} for k in ("shore", "flight", "coins")]},
     "track": {"title": "Earlier", "rows": [["2001–2003", "Tester", "Example Ltd", ["nokia"]]]},
+    "ai": {"name": "AI", "beats": [{"h": "First words."}, {"count": [0, 100], "p": "Counted words."}, {"h": "Third words."}, {"h": "Last words."}]},
     "outside": {"title": "Outside", "items": [{"title": "Thing", "body": T % 6}]},
-    "contact": {"title": "Contact", "reply": "Replies some day.", "email": "test@example.com", "linkedin": ["Profile", "https://example.com/"], "location": "Nowhere", "cv": "The CV", "message": "Message", "reasons": ["One", "Two"]},
+    "contact": {"title": "Contact", "reply": "Replies some day.", "email": "test@example.com", "linkedin": ["Profile", "https://example.com/"], "location": "Nowhere", "cv": "The CV"},
     "credit": ["Made by ", "Nobody", "https://example.com/", "."],
     "mailKey": "00000000-0000-0000-0000-000000000000",
 }

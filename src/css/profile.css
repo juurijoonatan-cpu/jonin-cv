@@ -34,7 +34,7 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
 .role-who p{margin-top:18px;color:var(--slate)}
 .lead{font-weight:350;font-size:var(--t-lead);line-height:1.24;letter-spacing:-.03em}
 .role-txt p+p{margin-top:1.6em;max-width:52ch;font-size:clamp(18px,1.5vw,23px);line-height:1.45}
-.abroad{margin:0}
+.abroad{margin:0}.as-card{margin-inline:var(--edge)!important;border-radius:var(--r-frame);overflow:clip}
 
 .pri{padding-left:0;padding-right:0}.pri h2{padding:0 calc(var(--edge) + var(--gut))}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--edge);margin-top:clamp(40px,5vw,80px);padding:0 var(--edge)}
@@ -99,6 +99,7 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
 .track li{display:grid;grid-template-columns:clamp(150px,17vw,250px) minmax(0,1fr) auto;gap:8px clamp(20px,3vw,48px);align-items:center;padding:clamp(20px,2vw,30px) 0;border-top:1px solid var(--line)}
 .track h3{font-weight:400;font-size:clamp(22px,2.3vw,34px);letter-spacing:-.035em}
 .track p,.when{color:var(--slate)}.when{font-variant-numeric:tabular-nums}
+.logo-c{display:block;width:auto;height:var(--lh);aspect-ratio:var(--ar)}
 .marks{display:flex;gap:26px;align-items:center;justify-content:flex-end}
 
 .out{padding-top:0}
@@ -110,29 +111,25 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
 .touch{min-height:max(100vh,680px);min-height:max(100svh,680px);margin:0 var(--edge) var(--edge);border-radius:var(--r-frame);overflow:clip;background:var(--deep);color:var(--foam);display:grid;isolation:isolate}
 .touch>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .touch-in{display:flex;flex-direction:column;padding:clamp(56px,8vw,120px) var(--gut) clamp(28px,3vw,44px)}
-.touch-mid{margin-top:clamp(30px,4vw,60px)}
-.mail{font-weight:350;font-size:clamp(33px,5vw,76px);letter-spacing:-.045em;line-height:1.05;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em;text-decoration-color:var(--foam-2)}
-.touch-mid p{margin-top:20px}
-.touch-do{display:flex;flex-wrap:wrap;align-items:center;gap:22px 34px;margin-top:auto;padding-top:80px}
-.touch-do .link{min-height:44px;font-size:17px}
-.touch-end{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:clamp(36px,4vw,60px);font-size:var(--t-small);color:var(--foam-2)}
-.touch-end a{color:var(--foam)}.credit{margin-left:auto}
-
-.sheet{width:min(560px,100vw);max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:var(--r-card);background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
-.sheet::backdrop{background:rgba(8,16,20,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.sheet[open]{animation:come .6s var(--out)}.sheet[open]::backdrop{animation:fade .4s}
-.sheet-in{padding:clamp(24px,5vw,40px)}
-.sheet-top{display:flex;justify-content:space-between;align-items:center}
-.sheet h3{font-weight:350;font-size:clamp(30px,5vw,40px);letter-spacing:-.045em}
-.x{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px}.x svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
-.why{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 10px}.why label{position:relative;cursor:pointer}
-.why input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.why span{display:grid;place-items:center;height:44px;padding:0 17px;border-radius:99px;background:rgba(16,24,29,.07);font-size:16px;transition:background .25s,color .25s}
-.why :checked+span{background:var(--ink);color:var(--white)}.why :focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
-.field{display:block;margin-top:14px}.field span{display:block;font-size:var(--t-small);color:var(--slate)}
-.field input,.field textarea{width:100%;min-height:46px;padding:7px 0 11px;border:0;border-bottom:1px solid var(--slate);border-radius:0;background:none;font-size:19px;outline:0;resize:vertical;transition:border-color .2s,box-shadow .2s}
-.field :focus{border-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
-.sheet-do{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px;margin-top:28px}.go:disabled{opacity:.5}
+.touch-top p{margin-top:clamp(14px,1.6vw,24px);color:rgba(232,239,241,.8)}
+.touch h2{font-size:clamp(52px,9vw,148px);line-height:.92;letter-spacing:-.055em}
+/* three ways, each as wide as a thumb needs */
+.ways{margin-top:auto;padding-top:clamp(200px,34vh,420px)}
+.way{position:relative;border-top:1px solid rgba(232,239,241,.26)}.way:last-child{border-bottom:1px solid rgba(232,239,241,.26)}
+.way>a,.way>button:not(.way-c){display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:86px;text-align:left;font-weight:350;font-size:clamp(27px,7.4vw,34px);line-height:1.1;letter-spacing:-.04em}
+.way i{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:rgba(232,239,241,.13);transition:background .3s,color .3s,transform .5s var(--out)}
+.way svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.way-c{position:absolute;right:60px;top:50%;margin-top:-25px;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;color:var(--foam)}
+.mail>a{padding-right:0}.mail span{padding-right:56px}
+.way>:active i{background:var(--white);color:var(--ink)}
+@media(hover:hover){.way>a:hover i,.way>button:hover i{background:var(--white);color:var(--ink);transform:translateX(4px)}.way-c:hover{background:rgba(232,239,241,.13)}.way>.way-c:hover svg{color:inherit}}
+@media(min-width:960px){
+  .ways{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:clamp(24px,2.6vw,48px)}
+  .way,.way:last-child{border-bottom:0}
+  .way>a,.way>button:not(.way-c){align-items:flex-start;padding-top:24px;min-height:120px;font-size:clamp(30px,2.75vw,50px)}
+  .way i{width:56px;height:56px}.way-c{right:66px;top:24px;margin:3px 0 0}.mail span{padding-right:64px}
+}
+.touch-end{display:flex;justify-content:space-between;gap:10px 34px;margin-top:clamp(28px,3vw,48px);font-size:var(--t-small);color:var(--foam-2)}
 
 @media(max-width:759px){
   .h-top{padding-top:clamp(66px,calc(9.5*var(--sh)),92px)}
@@ -150,9 +147,7 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
   .card{flex:0 0 min(82vw,340px);min-height:530px;scroll-snap-align:center}
   .track li{grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:start}
   .track li>div{grid-column:1/-1;grid-row:2}.track .marks{grid-row:1;grid-column:2;min-height:26px;--k:.8}
-  .track .marks .logo{height:calc(var(--lh)*.78)}
-  .credit{margin-left:0;width:100%}
-  .sheet{width:100%;margin:auto 0 0;border-radius:var(--r-card) var(--r-card) 0 0}
+  .track .marks .logo,.track .marks .logo-c{height:calc(var(--lh)*.82)}
 }
 @media(max-width:359px){.clock{letter-spacing:-.03em}.clock .t{margin-left:.1em}.notch .w{padding:0 14px}}
 @media(min-width:760px) and (max-width:1099px){.card{min-height:630px}.role{grid-template-columns:minmax(0,1fr)}.h-photo{--w:min(46vw,calc(44*var(--sh)))}.cards .card p{font-size:16px}}
@@ -161,9 +156,9 @@ html[data-open=rise] .h-photo{animation-delay:.5s}html[data-open=rise] .h-intro{
   #stage{height:auto;min-height:max(100svh,calc(620px + env(safe-area-inset-top,0px)))}#hero{position:relative;min-height:max(100svh,calc(620px + env(safe-area-inset-top,0px)))}
 }
 /* colours chosen by the system */
-@media(forced-colors:active){.go .w,.go .o,.why span,.cv-act{border:1px solid ButtonText}.why :checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}.logo{forced-color-adjust:none;background:CanvasText}}
+@media(forced-colors:active){.go .w,.go .o,.way i,.cv-act{border:1px solid ButtonText}.logo{forced-color-adjust:none;background:CanvasText}}
 /* on paper: only the words and the photo */
-@media print{#sea,.touch>canvas,.art,.notch,.touch-do,.clock,.h-note,#hero::before{display:none!important}
+@media print{#sea,.touch>canvas,.art,.notch,.way i,.way-c,.clock,.h-note,#hero::before{display:none!important}
 #stage,#hero{height:auto;min-height:0;position:static;display:block}#hero,#hero *,#rest,#rest *{color:#000!important;text-shadow:none!important}
 .h-top{padding:0}.h-photo{position:static;width:60mm;margin:8mm 0}.h-intro{position:static;width:auto}
 .abroad,.touch,.card{background:none!important}.role,.pri,.track,.out,.touch-in{padding:8mm 0 0!important}.card,.touch{min-height:0!important}.card,.track li,.out article,.map-p{break-inside:avoid}}

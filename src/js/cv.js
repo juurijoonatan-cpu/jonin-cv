@@ -3,8 +3,9 @@
 (function(){
   var JJ = window.JJ = window.JJ || {};
 
-  /* h('p', 'class', text | node | [text, node …]). A word with a hyphen is never broken at the hyphen. */
+  /* h('p', 'class', text | node | [text, node …]). A word with a hyphen is never broken at the hyphen, an "&" never ends a line. */
   function text(n, t){
+    t = t.replace(/ & /g, ' &\u00a0').replace(/(\w)'/g, '$1\u2019');
     t.split(/([^\s\/]*[^\s\/]-[^\s\/]+)/).forEach(function(part, i){
       if (!part) return;
       if (i % 2) { var s = document.createElement('span'); s.className = 'cv-word'; s.textContent = part; n.appendChild(s); }
@@ -46,7 +47,7 @@
     pic.alt = cv.name; pic.width = 271; pic.height = 319; pic.decoding = 'async';
     return h('header', 'cv-head', [
       h1, pic,
-      h('div', 'cv-under', cv.under.map(function(t){ return h('p', '', t); })),
+      h('div', 'cv-under', cv.under.map(function(t){ return h('p', '', lines(t.match(/&?[^,&]+,?/g), 'cv-part')); })),
       h('div', 'cv-avail', cv.availability.map(function(t){ return h('p', '', t); })),
       list('cv-contact', cv.contact.map(function(c){
         var v = h(c[2] ? 'a' : 'span', 'cv-val', c[1]);
@@ -97,22 +98,26 @@
     ]);
   }
 
-  /* ---------- round the sheet: back, the PDF, the link ---------- */
+  /* ---------- the toolbar: back, the name once the title is gone, the link, the PDF ---------- */
 
-  function pill(tag, cls, label){
-    var b = h(tag, 'cv-act ' + cls, label);
-    if (tag === 'button') b.type = 'button';
+  var BACK = 'M19 12H5M11 6l-6 6 6 6', DOWN = 'M12 5v14M6 13l6 6 6-6', DONE = 'M5 12.5l4.5 4.5L19 7.5',
+      SHARE = 'M12 14.5V3.5M8 7l4-3.8L16 7M8 10.5H7A1.5 1.5 0 0 0 5.5 12v7A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1',
+      CHAIN = 'M10 13.2a4.6 4.6 0 0 0 6.9.5l2.8-2.8a4.6 4.6 0 0 0-6.5-6.5l-1.6 1.5M14 10.8a4.6 4.6 0 0 0-6.9-.5l-2.8 2.8a4.6 4.6 0 0 0 6.5 6.5l1.6-1.5';
+
+  function tool(cls, label, kids){
+    var b = h('button', 'cv-act ' + cls, kids);
+    b.type = 'button'; b.setAttribute('aria-label', label);
     return b;
   }
 
   function pdfButton(cv, data, say){
-    var a = pill('a', 'cv-pdf', [h('span', 'cv-long', 'Download CV ('), 'PDF', h('span', 'cv-long', ')')]);
+    var a = JJ.goBtn('PDF', {href: '#cv', 'aria-label': 'Download CV (PDF)'}, '.cv-pdf', DOWN);
     var url = null, file = null, asking = null;
     /* Safari on iPhone saves a blob link with a name. The browsers inside other apps, and a page opened from the
        home screen, show it with no way back or do nothing: there the phone's own sheet takes the file. */
     var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
     var weak = ios && (navigator.standalone || !/Version\/.*Safari\//.test(navigator.userAgent)) && !!navigator.canShare;
-    a.href = '#cv'; a.setAttribute('download', cv.pdfName);
+    a.setAttribute('download', cv.pdfName);
 
     function get(){
       return asking || (asking = data.url(cv.pdf).then(function(u){
@@ -140,9 +145,14 @@
   function shareButton(cv, data, say){
     var link = location.origin + location.pathname + '#k=' + data.site.share;
     var sheet = !!navigator.share && matchMedia('(pointer:coarse)').matches;
-    var b = pill('button', 'cv-share', sheet ? 'Share link' : 'Copy share link');
+    var label = sheet ? 'Share link' : 'Copy share link', timer;
+    var b = tool('cv-share', label, [JJ.icon(sheet ? SHARE : CHAIN), JJ.icon(DONE)]);
+    if (!sheet) b.title = label;
 
-    function copied(){ say.text('Link copied'); }
+    function copied(){
+      say.text('Link copied'); b.classList.add('done');
+      clearTimeout(timer); timer = setTimeout(function(){ b.classList.remove('done'); }, 2400);
+    }
     function refused(){ say.link(link); }
     function byHand(){
       var t = h('textarea', 'unseen'), ok = false;
@@ -162,14 +172,14 @@
     return b;
   }
 
-  /* One small answer over the page's foot: "Link copied", or the link itself when the browser will not copy. */
+  /* One small answer beside the toolbar: "Link copied", or the link itself when the browser will not copy. */
   function answer(){
     var live = h('p', 'cv-say'), field = h('input', 'cv-link'), timer;
     live.setAttribute('role', 'status');
     field.type = 'text'; field.readOnly = true; field.hidden = true; field.setAttribute('aria-label', 'Share link');
     field.addEventListener('focus', function(){ field.select(); });
     field.addEventListener('blur', function(){ field.hidden = true; });
-    field.addEventListener('keydown', function(e){ if (e.key === 'Escape') field.blur(); });
+    field.addEventListener('keydown', function(e){ if (e.key === 'Escape') { e.stopPropagation(); field.blur(); } });
     return {
       live: live, field: field,
       text: function(t){
@@ -181,17 +191,23 @@
   }
 
   JJ.cv = function(el, data, opt){
-    var cv = data.cv, say = answer(), back = pill('button', 'cv-back', '← Back');
-    back.addEventListener('click', function(){ opt.go('profile'); });
-    var root = h('div', 'cv', h('div', 'cv-wrap', [
-      h('div', 'cv-bar', [h('span', 'cv-mark', cv.name), pdfButton(cv, data, say), back]),
-      page(cv),
-      h('div', 'cv-bar cv-foot', [data.site.share ? shareButton(cv, data, say) : null, pdfButton(cv, data, say), say.field]),
-      say.live
-    ]));
+    var cv = data.cv, say = answer(), back = tool('cv-back', 'Back', [JJ.icon(BACK), h('span', '', 'Back')]);
+    var mark = h('span', 'cv-mark', cv.name), doc = page(cv);
+    var leave = function(){ opt.go('profile'); };
+    mark.setAttribute('aria-hidden', 'true');
+    back.addEventListener('click', leave);
+    var bar = h('div', 'cv-bar', [back, mark, data.site.share ? shareButton(cv, data, say) : null, pdfButton(cv, data, say), say.live, say.field]);
     el.textContent = '';
-    el.appendChild(root);
-    var face = root.querySelector('.cv-face');
+    el.appendChild(h('div', 'cv', [bar, doc]));
+
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && !e.defaultPrevented && !el.hidden && !document.querySelector('dialog[open]')) leave();
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(e){
+      e = e[e.length - 1]; bar.classList.toggle('past', !e.isIntersecting && e.boundingClientRect.height > 0 && e.boundingClientRect.top < 200);
+    }, {rootMargin: '-84px 0px 0px'}).observe(doc.querySelector('h1'));
+
+    var face = doc.querySelector('.cv-face');
     data.url(cv.portrait).then(function(u){ face.src = u; }, function(){ face.hidden = true; });
   };
 })();

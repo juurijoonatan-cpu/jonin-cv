@@ -13,21 +13,14 @@ def home(b, c, **kw):
     v = Page(b, c, **kw); p = v.go("#k=" + c.code); v.opened(); p.wait_for_timeout(300); return v, p
 
 
-@test
-def cv_with_an_open_message(b, c):
-    v, p = home(b, c); p.click(".notch .go"); p.wait_for_selector("#cv h1"); p.go_back(); p.wait_for_selector("#hero h1")
-    p.locator(".touch-do .go").click(); p.wait_for_selector("dialog[open]"); p.go_forward(); p.wait_for_selector("#cv h1")
-    assert p.locator("dialog[open]").count() == 0
-    p.click(".cv-back", timeout=3000); p.wait_for_selector("#hero h1"); v.clean()
-
 
 @test
 def place_and_focus_come_back(b, c):
     v, p = home(b, c); p.evaluate("scrollTo(0,900)"); p.wait_for_timeout(200)
-    p.evaluate("document.querySelector('.touch-do .link').focus({preventScroll:true});document.querySelector('.touch-do .link').click()"); p.wait_for_selector("#cv h1")
+    p.evaluate("document.querySelector('.way button:not(.way-c)').focus({preventScroll:true});document.querySelector('.way button:not(.way-c)').click()"); p.wait_for_selector("#cv h1")
     until(lambda: p.evaluate("document.activeElement.tagName") == "H1"); assert p.title().endswith(", CV")
     p.go_back(); p.wait_for_selector("#hero h1"); until(lambda: abs(p.evaluate("scrollY") - 900) < 3)
-    until(lambda: p.evaluate("document.activeElement.className") == "link"); v.clean()
+    until(lambda: p.evaluate("document.activeElement.matches('.way button')")); v.clean()
 
 
 @test
@@ -66,16 +59,6 @@ def every_day_has_a_sun(b, c):
     p.wait_for_timeout(300); assert p.locator("#hero h1").is_visible(); v.clean()
 
 
-@test
-def the_form_says_what_happens(b, c):
-    v, p = home(b, c); sent = []
-    v.x.route("https://api.web3forms.com/**", lambda r: (sent.append(r.request.post_data_json), r.fulfill(json={"success": len(sent) > 1}, headers={"Access-Control-Allow-Origin": "*"})))
-    p.locator(".touch-do .go").click(); say = lambda: p.inner_text(".say"); f = p.locator(".sheet form")
-    f.locator("[name=name]").fill("   "); f.locator(".go").click(); assert say() == "Fill in every field." and not sent
-    f.locator("[name=name]").fill("Testi"); f.locator("[name=email]").fill("x"); f.locator("[name=message]").fill("Hei"); f.locator(".go").click(); assert say() == "Check the email address." and not sent
-    f.locator("[name=email]").fill("testi@example.com"); f.locator(".go").click(); until(lambda: say().startswith("Could not send.")); f.locator(".go").click(); until(lambda: say() == "Message sent.")
-    p.keyboard.press("Escape"); p.locator(".touch-do .go").click(); assert say() == ""; v.x.close()
-
 
 @test
 def no_screen_is_wider_than_itself(b, c):
@@ -100,6 +83,23 @@ def the_flight_says_every_place(b, c):
         for s, on in p.evaluate("JJ.map.at().keys"):
             p.evaluate("s=>scrollTo(0,document.querySelector('.map').getBoundingClientRect().top+scrollY+s*document.querySelector('.map-stage').clientHeight)", s); until(lambda: p.evaluate("s=>Math.abs(JJ.map.at().pos-s)<.02&&document.querySelectorAll('.map-p.on').length===1", s), 40); said.append(p.inner_text(".map-p.on"))
         assert all(any(t in q for q in said) for t in ("Some years away", "2001", "2003", "2005", "Studied")), said; assert not err, err; x.close()
+
+
+@test
+def the_hand_opens(b, c):
+    v, p = home(b, c); assert p.locator(".ai.plain").count() and all(p.locator(".ai-p").nth(i).is_visible() for i in range(4)) and "100" in p.inner_text(".ai-fig"); v.x.close()
+    for w, h in ((1440, 900), (390, 844)):
+        x = b.new_context(viewport={"width": w, "height": h}); p = x.new_page(); err = []; p.on("pageerror", lambda e: err.append(str(e))); p.goto(c.url + "#k=" + c.code); p.wait_for_selector("#hero h1"); p.wait_for_timeout(4500)
+        go = lambda s: p.evaluate("s=>scrollTo(0,document.querySelector('.ai').getBoundingClientRect().top+scrollY+s*document.querySelector('.ai-stage').clientHeight)", s); go(0)
+        until(lambda: p.evaluate("JJ.ai.at().loaded>=(innerWidth<700?24:JJ.ai.at().all)"), 40)
+        for s, t in ((.3, "First"), (1.8, "Counted"), (2.4, "Third"), (3.5, "Last")): go(s); until(lambda: p.locator(".ai-p.on").count() == 1 and t in p.inner_text(".ai-p.on") and p.evaluate("s=>Math.abs(JJ.ai.at().pos-s)<.01", s), 20)
+        go(1.8); until(lambda: p.evaluate("document.querySelector('.ai-fig>span:nth-child(2)').textContent") == "100", 20); assert not err, err; x.close()
+
+
+@test
+def three_ways_to_reach_him(b, c):
+    v, p = home(b, c); assert p.get_attribute(".way.mail a", "href") == "mailto:test@example.com" and p.locator(".way a[target=_blank]").count() == 1
+    assert all(p.locator(".way").nth(i).bounding_box()["height"] >= 64 for i in range(3)); p.locator(".way button:not(.way-c)").click(); p.wait_for_selector("#cv h1"); v.clean()
 
 
 @test

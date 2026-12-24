@@ -1,14 +1,14 @@
 # Handoff: start here
 
-Last changed 24 Dec 2026, 15.40 (Paris).
+Last changed 24 Dec 2026, 16.20 (Paris).
 
-**State:** the new site is whole on the branch `redesign` and has 28 tests in Chrome (16 for the lock, 12 for the site; after the last change only those it touches were run). A design review (12 findings) and a break test (15 faults) are done and mended. The live site (`main`) is untouched. After that: new priority cards (shore, butterfly and eagle, coins), the map became a flight over the Earth at night, the CV went back to the old layout. Nobody works on any file right now.
+**State:** the new site is whole on the branch `redesign` and has 28 tests in Chrome (16 for the lock, 12 for the site; after the last change only those it touches were run). A design review (12 findings) and a break test (15 faults) are done and mended. The live site (`main`) is untouched. After that: new priority cards (shore, butterfly and eagle, coins), the map became a flight over the Earth at night, the CV went back to the old layout, a robot hand for AI, colour logos, a contact part without a form. Nobody works on any file right now.
 
 **Next**
 1. Joonatan tries the private preview on his own iPhone: is the water smooth, does everything fit, is the map smooth?
 2. Mend what the real phone shows. Safari has never been tested: its engine could not be installed here.
-3. Joni reads it and decides the open questions in `DECISIONS.md`.
-4. Go live: merge `redesign` into `main` when Joonatan says so. The new code starts to work, the old code and old links stop. Send Joni the new code or a share link. Then send one real message and sign in once, to see that both mails arrive.
+3. Joni reads it and decides the open questions in `DECISIONS.md`. New among them: the fourth line of the AI section, and Olkiluoto as the place for 2025.
+4. Go live: merge `redesign` into `main` when Joonatan says so. The new code starts to work, the old code and old links stop. Send Joni the new code or a share link. Then sign in once, to see that the mail arrives.
 5. Real photos (list below).
 
 **Known and left as it is**
@@ -24,6 +24,7 @@ Last changed 24 Dec 2026, 15.40 (Paris).
 | Sea and lights | `sea.js` | done. Not tested: speed on a real phone |
 | Vault, lock, build, checks | `tools/vault.mjs`, `tools/check.mjs`, `vault.js`, `lock.*`, `build.mjs`, `tests/` | done |
 | Earth and the flight | `map.*`, `tools/render/earth.py` | done, looked at in 6 sizes. Not tested: speed on a real phone |
+| AI, the hand | `ai.*`, `src/hand/`, `tools/render/hand.py` | done, looked at at 390 and 1440. Not tested: speed on a real phone |
 | CV | `cv.*` | the old layout, prints on 3 pages |
 
 **Not tested anywhere yet: Safari, a real phone, a screen reader, a real mail.**

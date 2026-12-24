@@ -124,10 +124,9 @@
 
     /* ── the places ── */
     var by = {}; abroad.cities.forEach(function(c){ by[c.name] = c; });
-    var home = by[legs[last - 1].to], route = [home].concat(legs.map(function(l){ return by[l.to]; }));
+    var home = by[abroad.from] || by[legs[last - 1].to], route = [home].concat(legs.map(function(l){ return by[l.to]; }));
     function mark(c, name, cls){ var n = h('div', 'map-city' + (cls || ''), name); names.appendChild(n); return { at: vec(c.lat, c.lon), el: n, on: 0 }; }
     var work = legs.map(function(l){ return mark(by[l.to], l.to); });
-    var site = abroad.cities.filter(function(c){ return c.site; }).map(function(c){ return mark(c, c.name, ' is-site'); });
     var study = abroad.studied.map(function(s){ return mark({ lat: s[4][0], lon: s[4][1] }, s[0]); });
     /* one arc over the ground for every leg */
     var arcs = legs.map(function(l, i){
@@ -144,8 +143,8 @@
       var z = wide ? 1 : innerHeight > innerWidth ? 1.32 : 1.1, c = function(n){ return by[n]; }, s = 0; keys = [];
       function key(hold, go, lat, lon, up, lean, look, day, on){ s += go; keys.push({ s: s, lat: lat, lon: lon, v: vec(lat, lon), up: up * z, lean: lean, look: look, day: day, on: on }); if (hold) { s += hold; keys.push({ s: s, lat: lat, lon: lon, v: vec(lat, lon), up: up * z * .93, lean: lean, look: look + 5, day: day, on: on }); } }
       key(.15, 0, 46, 12, 2.05, 0, 0, .75, 0);
-      var looks = [[.36, 50, -28, .55], [.27, 52, -4, .5], [.30, 58, 128, .85]];
-      legs.forEach(function(leg, i){ var k = i === last - 1 ? [.42, 48, 22, 1] : looks[i % 3], l = c(leg.to); key(.34, i ? .64 : .9, l.lat, l.lon, k[0], k[1], k[2], k[3], i + 1); });
+      var looks = [[.36, 50, -28, .55], [.27, 52, -4, .5], [.30, 58, 128, .85], [.40, 46, -14, .5]];
+      legs.forEach(function(leg, i){ var k = i === last - 1 ? [.40, 49, 34, 1] : looks[i % looks.length], l = c(leg.to); key(.34, i ? .64 : .9, l.lat, l.lon, k[0], k[1], k[2], k[3], i + 1); });
       var P = abroad.studied.map(function(q){ return q[4]; });
       P.forEach(function(q, i){ var far = q[1] < -30; key(.12, i ? .32 : .62, q[0], q[1], far ? .75 : .6, far ? 40 : 34, far ? 40 : 0, .6, last + 1 + i); });
       if (wide) key(.24, .6, 47, -44, 2.15, 0, 0, .85, last + 1 + N); else key(.24, .6, 50, -26, innerHeight > innerWidth ? 3.1 : 2.2, 0, 0, .85, last + 1 + N);
@@ -210,8 +209,7 @@
       x2.globalAlpha = seen;
       /* names stand by their places only when the flight is about them */
       var L = c.at - last - 1;
-      work.forEach(function(m, i){ put(m, fade * (i + 1 === last ? 1 : clamp(1 - Math.abs(c.at - (i + 1)) * 1.1, 0, 1)) * (c.at < .25 ? 0 : 1), 0); });
-      site.forEach(function(m){ put(m, 0, 0); });
+      work.forEach(function(m, i){ put(m, fade * clamp(1 - Math.abs(c.at - (i + 1)) * 1.1, 0, 1), 0); });
       study.forEach(function(m, i){ var w = clamp(L + 1, 0, 1), me = clamp(1 - Math.abs(L - i) * 1.4, 0, 1), end = clamp(L - N + 1, 0, 1); put(m, w * Math.max(me, wide ? end : 0), w * (.55 + .45 * Math.max(me, end))); });
       x2.globalAlpha = 1;
       say(c);
