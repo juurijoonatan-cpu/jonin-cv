@@ -27,6 +27,9 @@
 | 24 Dec 2026 | No message form: email, LinkedIn and the CV are enough | Joonatan, 15.39 |
 | 24 Dec 2026 | The flight goes on to 2025, Olkiluoto, TVO, and the sun rises there | Joonatan, 15.39: 2020 said only Espoo |
 | 24 Dec 2026 | The butterfly and the coin renders are to be replaced, the hand gets a sharper version. Joonatan makes the pictures, prompts in `IMAGES.md` | Joonatan, 16.21: the two do not match the theme; the hand fits but the quality is not high enough |
+| 24 Dec 2026 | The two card pictures from Higgsfield are not used (watermark, cut-out eagle), only the idea; the hand film is | `IMAGES.md` |
+| 24 Dec 2026 | A timeline ends today: the studies stand before the years on the map, never after 2025 | Joonatan, 16.59: it looks as if he studied now |
+| 24 Dec 2026 | One big sentence walks sideways and lights up, as in the Pinterest pin | Joonatan, 16.59 |
 
 ## Open, for Joni or Joonatan
 

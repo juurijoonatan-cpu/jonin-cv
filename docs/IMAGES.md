@@ -5,7 +5,11 @@
 - **Hand video: used.** Far better than our own render: real material, one even movement, camera still, black ground, no watermark. It is 1280x720, so the frames are sharpened (`tools/render/sharpen.py`), mirrored, and the yellow plasma ball is replaced with the site's own small sun.
 - **Butterfly and coins: not used.** The mood is right, but the eagle lies in the water like a cut-out instead of being a reflection, coins float beside the stacks, and both carry the Higgsfield watermark (do not crop or paint it away; a clean download from a paid plan would be fine). Drawn by ourselves instead, on one misty lake (`tools/render/lake.py`, `tools/render/coins.py`), so that they can move: the reflection really turns into the eagle, the coins land and the first sun takes the tallest stack.
 
-**In progress if you read this and the cards still show the old gold coins:** 1) `lake.py` done; 2) `coins.py before|after|sun|coin 1 72`, then `finish`; 3) new `flight` art in `card()`: a canvas over `lake.webp` that draws the reflection row by row; 4) hand frames into `src/hand/`, then place the canvas in `ai.css` (the picture is 1300x900 now, the arm comes in from the right and from below).
+**All in place.** To make them again:
+
+- Lake and butterfly wing: `python3 tools/render/lake.py` (4 s).
+- Coins: `for k in after before sun coin; do python3 tools/render/coins.py $k 1 72; done` (about 5 minutes each on two cores), then `coins.py finish`. It prints where the coins stand: that is `LAND` in `src/js/profile.js`, and the coin's width in `.fall img`.
+- Hand: `python3 tools/render/hand_film.py film.mp4 pick`, then `... grade`. The film itself (4 MB) is not in the repo; Joonatan has it (Higgsfield, 24 Dec 2026, 15.43).
 
 ## The prompts that were used
 
