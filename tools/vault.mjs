@@ -1,6 +1,7 @@
 // The lock. Turns content/ (plain, never committed) into v/ (encrypted, committed) and back.
 //
 //   node tools/vault.mjs new      new random code into .pass, new salt, everything locked again with it
+//   node tools/vault.mjs set      the same with a code of your own, read from standard input
 //   node tools/vault.mjs lock     content/ -> v/   (files that did not change stay as they are)
 //   node tools/vault.mjs link     sets the key of the share link juuri.me/?k=<key>, read from standard input
 //   node tools/vault.mjs unlock   v/ -> content/   (--force overwrites local edits in content/)
@@ -139,7 +140,8 @@ async function unlock(code, force) {
   console.log(`Unlocked: content/ has the texts and ${Object.keys(vault.index.files).length} files.`);
 }
 
-async function renew() {
+async function renew(own) {
+  if (own !== undefined && norm(own).length < MIN) stop(`The code is too short: ${MIN} letters or digits or more.`);
   if (process.env.SITE_PASS) stop('SITE_PASS is set and would win over .pass. Unset it first.');
   const was = readKeyFile() && readCode() ? await openVault(readCode()).catch(() => null) : null, link = was && linkOf(was.index.site);
   if (readKeyFile()?.link && !link) stop('The share link would be lost: the old code is needed to carry it over.');
@@ -152,7 +154,7 @@ async function renew() {
     if (lost?.length) stop(`v/ has ${lost.length} files that content/ does not. Lock or unlock first.`);
   }
   const s = Array.from({ length: 12 }, () => LETTERS[randomInt(LETTERS.length)]).join('');
-  const code = s.match(/.{4}/g).join('-');
+  const code = own || s.match(/.{4}/g).join('-');
   fs.writeFileSync(PASS, code + '\n', { mode: 0o600 });
   fs.chmodSync(PASS, 0o600);
   await lock(code, true, link);
@@ -171,7 +173,8 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import
     if (cmd === 'lock') await lock(needCode());
     else if (cmd === 'unlock') await unlock(needCode(), flag === '--force');
     else if (cmd === 'new') await renew();
+    else if (cmd === 'set') await renew(fs.readFileSync(0, 'utf8').trim());
     else if (cmd === 'link') await setLink();
-    else stop('Use: node tools/vault.mjs lock | unlock [--force] | new | link');
+    else stop('Use: node tools/vault.mjs lock | unlock [--force] | new | set | link');
   } catch (e) { if (!(e instanceof Stop)) throw e; console.error(e.message); process.exitCode = 1; }
 }
