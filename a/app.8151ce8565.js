@@ -1114,7 +1114,9 @@
   JJ.map = function(el, abroad){
     var still = matchMedia('(prefers-reduced-motion:reduce)'), legs = abroad.legs, last = legs.length, N = abroad.studied.length;
     /* The chapters: 0 the places studied, 1 the title, then one for every year. How long each lasts, in screens of scroll */
-    var C = last + 2, LONG = [.6, 1.25].concat(legs.map(function(l, i){ return i < last - 1 ? .5 : .7; })).map(function(n){ return innerWidth < 700 ? n * .84 : n; }), START = [0], long = 0;
+    var C = last + 2, LONG = [.6, 1.25].concat(legs.map(function(l, i){ return i < last - 1 ? .5 : .7; })), START = [0], long = 0, HAND = innerWidth < 700 && matchMedia('(pointer:coarse)').matches, MID = HAND ? .5 : .4;
+    /* in the hand one swipe is one place: the stops lie .6 of a screen apart, a little more than a finger's way */
+    if (HAND) LONG = [.3, .62].concat(legs.map(function(l, i){ return i < last - 1 ? .6 : .66; }));
     LONG.forEach(function(n, i){ long += n; START[i + 1] = long; });
 
     /* ── the words ── */
@@ -1230,7 +1232,7 @@
     function read(){
       if (dead || !H) return;
       var s = (scrollY - top) / H, c = 0, was = seenNow; seenNow = s > -1 && s < long + 1; if (s < -.95) stops.forEach(function(o){ clearTimeout(o.t); o.t = 0; o.e.classList.add('hold'); }); if (!seenNow) return;
-      stops.forEach(function(o){ if (!o.t && Math.abs(s - o.s) < .012) o.t = setTimeout(function(){ o.e.classList.remove('hold'); }, 220); });
+      stops.forEach(function(o){ if (!o.t && Math.abs(s - o.s) < .012) o.t = setTimeout(function(){ if (Math.abs((scrollY - top) / H - o.s) < .02) o.e.classList.remove('hold'); else o.t = 0; }, 220); });
       while (c < C - 1 && s >= START[c + 1]) c++;
       var p = clamp((s - START[c]) / LONG[c], 0, 1), start = begun; begun = begun || s > -.5;
       if (sent >= 0) { if (c === sent || performance.now() - sentAt > 1800) sent = -1; else { c = sent; p = .4; } }      // on the way after a tap: straight there
@@ -1261,7 +1263,7 @@
       if (dead) return; c = clamp(c, 0, C - 1); sent = c; sentAt = performance.now(); begun = true;
       scrollTo({ top: rest(c), behavior: 'smooth' }); read(); if (rail.contains(document.activeElement) && c !== 1) items[item(c)].focus({ preventScroll: true });
     }
-    function rest(c){ return Math.round(top + H * (c ? START[c] + LONG[c] * .4 : .02)); }
+    function rest(c){ return Math.round(top + H * (c ? START[c] + LONG[c] * MID : .02)); }
 
     /* ── frames: every one while something flies, every second one at rest, none when nobody is there ── */
     var level = 0, slow = 16, count = 0, kept = 0, fixed = false, skip = false, SCALE = [1, .82, .66, .52];
@@ -1284,7 +1286,7 @@
       kept = 0; if (slow > 21 && level < SCALE.length - 1) { kept = slow; level++; count = 0; sharpness(); }
     }
     function sharpness(){
-      e = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt((wide ? 3e6 : 1.5e6) / (W * H))) * SCALE[level]; var w = Math.round(W * e), ht = Math.round(H * e); if (cv.width !== w || cv.height !== ht) { cv.width = w; cv.height = ht; }
+      e = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt((wide ? 3e6 : 1.25e6) / (W * H))) * SCALE[level]; var w = Math.round(W * e), ht = Math.round(H * e); if (cv.width !== w || cv.height !== ht) { cv.width = w; cv.height = ht; }
     }
 
     /* ── the only place that measures the page ── */
@@ -1334,8 +1336,8 @@
     var ears = [[window, 'scroll', read], [window, 'wheel', own], [window, 'touchstart', own], [document, 'keydown', keys]];
     if (still.matches || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) plain();
     else {
-      /* a flick of the finger stops at the first place and at the title. Each holds once and lets go, so that a small swipe is never pulled back */
-      stops = [0, START[1] + LONG[1] * .4].map(function(s){ var e = h('i', 'map-rest hold'); e.style.top = (s / (long + 1) * 100).toFixed(3) + '%'; el.appendChild(e); return { e: e, s: s, t: 0 }; });
+      /* a flick of the finger stops at the first place and at the title, on a phone at every place. Each holds once and lets go, so that a small swipe is never pulled back */
+      stops = START.slice(0, HAND ? C : 2).map(function(s, i){ return i ? s + LONG[i] * MID : 0; }).map(function(s){ var e = h('i', 'map-rest hold'); e.style.top = (s / (long + 1) * 100).toFixed(3) + '%'; el.appendChild(e); return { e: e, s: s, t: 0 }; });
       document.documentElement.classList.add('stops');
       size();
       eye = new IntersectionObserver(function(x){ near = x[x.length - 1].isIntersecting; if (near) { load(); size(); wake(); } }, { rootMargin: '200% 0px' }); eye.observe(el);
@@ -1350,7 +1352,7 @@
     /* For the tests: at() says how things stand, at(i) puts the page and the camera at rest in chapter i */
     JJ.map.at = function(c){
       if (c != null && !dead) { sent = -1; begun = told = true; scrollTo({ top: rest(c), behavior: 'instant' }); read(); aim(chapter, part); snap(); stir = 9; lit = N + 3; say(true); draw(); }
-      return { chapter: chapter, target: sent < 0 ? chapter : sent, moving: stir < 2.6, ready: ready, on: shown, keys: ['studies', 'title'].concat(legs.map(function(l){ return l.year; })), long: long, level: level,
+      return { chapter: chapter, target: sent < 0 ? chapter : sent, moving: stir < 2.6, ready: ready, on: shown, keys: ['studies', 'title'].concat(legs.map(function(l){ return l.year; })), long: long, rests: START.slice(0, C).map(function(s, i){ return i ? s + LONG[i] * MID : 0; }), level: level,
         cam: [s4[0], s4[1], s4[2], Math.exp(s4[UP]), s4[LOOK], s4[AT], fast] };
     };
     return { destroy: function(){ dead = true; cancelAnimationFrame(frame); clearTimeout(later); clearTimeout(wait); document.documentElement.classList.remove('stops'); if (eye) eye.disconnect(); if (body) body.disconnect(); ears.forEach(function(x){ x[0].removeEventListener(x[1], x[2]); }); } };

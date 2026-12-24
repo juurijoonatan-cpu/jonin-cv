@@ -84,7 +84,7 @@ def the_flight_says_every_place(b, c):
         go = lambda s: p.evaluate("s=>scrollTo(0,document.querySelector('.map').getBoundingClientRect().top+scrollY+s*document.querySelector('.map-stage').clientHeight)", s)
         go(0); until(lambda: at("ready")[0] and at("on") == 0 and "Studied" in on(), 60)      # the scroll chooses the chapter
         go(at("long")); until(lambda: at("on") == 1 and "Some years away" in on(), 5); p.wait_for_timeout(700); assert at("on") == 1, "a flick skips the title"      # it has its time even then
-        until(lambda: at("on") == 4 and at("chapter") == 4 and "2005" in on(), 30); go(at("long") * .3); until(lambda: at("on") == 1 and "Some years away" in on(), 30)
+        until(lambda: at("on") == 4 and at("chapter") == 4 and "2005" in on(), 30); go(at("rests")[1]); until(lambda: at("on") == 1 and "Some years away" in on(), 30)
         assert p.locator(".map-go[aria-current]").count() == 0
         p.locator(".map-years .map-go").nth(1).click(); until(lambda: at("on") == 3 and "2003" in on() and p.locator(".map-go[aria-current]").inner_text() == "2003", 30)      # a tap scrolls the page there
         def still():

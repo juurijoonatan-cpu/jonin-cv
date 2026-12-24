@@ -133,16 +133,16 @@
 @media(max-width:759px){
   .track{padding-bottom:clamp(88px,24vw,104px)}
   .track ol{margin-top:26px}
-  .track li{grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:start;padding:17px 0 19px}
+  .track li{grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;align-items:start;padding:16px 0 18px}
   .track .when,.track li p{font-size:calc(15px*var(--tz,1));line-height:1.4}
   .track .when{grid-row:1;grid-column:1;align-self:center;white-space:nowrap}
   .track li>div{grid-row:2;grid-column:1/-1}
-  .track h3{font-weight:450;font-size:calc(clamp(19px,5vw,22px)*var(--tz,1));line-height:1.2;letter-spacing:-.03em}
+  .track h3{font-weight:500;font-size:calc(17px*var(--tz,1));line-height:1.25;letter-spacing:-.015em}
   .track li p{margin-top:4px;text-wrap:balance}
   /* every mark in the same box, flush right: long words end up equally wide, compact marks equally high */
-  .track .marks{grid-row:1;grid-column:2;align-self:center;gap:18px;height:25px;min-height:0}
-  .track .marks .logo,.track .marks .logo-c{width:82px;height:25px;aspect-ratio:auto;object-fit:contain;object-position:100% 50%}
-  .track .marks>:not(:only-child){width:min(70px,18.5vw)}
+  .track .marks{grid-row:1;grid-column:2;align-self:center;gap:16px;height:32px;min-height:0}
+  .track .marks .logo,.track .marks .logo-c{width:112px;height:32px;aspect-ratio:auto;object-fit:contain;object-position:100% 50%}
+  .track .marks>:not(:only-child){width:min(86px,21vw)}
 }
 
 /* ---- ai ---- */
