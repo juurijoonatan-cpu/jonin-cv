@@ -2,7 +2,7 @@
 .cv{
   --fig:clamp(29px,2.7vw,40px);--gap:clamp(108px,9.4vw,152px);--bar:50px;
   position:relative;background:var(--paper);color:var(--ink);
-  padding:clamp(34px,5vw,56px) max(var(--gut),env(safe-area-inset-right,0px)) calc(var(--bar) + 88px + env(safe-area-inset-bottom,0px)) max(var(--gut),env(safe-area-inset-left,0px));
+  padding:calc(clamp(34px,5vw,56px) + env(safe-area-inset-top,0px)) max(var(--gut),env(safe-area-inset-right,0px)) calc(var(--bar) + 88px + env(safe-area-inset-bottom,0px)) max(var(--gut),env(safe-area-inset-left,0px));
 }
 .cv-doc{max-width:1360px;margin:0 auto}
 .cv h1,.cv h2,.cv h3{text-wrap:balance}
