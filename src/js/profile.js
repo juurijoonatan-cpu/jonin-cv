@@ -1,0 +1,129 @@
+/* The front page. Words come from the locked content and go in as text. */
+(function () {
+  var JJ = window.JJ = window.JJ || {};
+  JJ.PHOTO_HORIZON = .688;                       /* where the sea meets the sky in the sailing photo */
+  JJ.ARROW = 'M5 12h14M13 6l6 6-6 6';
+
+  /* h('p.lead', {id:'x'}, 'text', child …) */
+  var NS = 'http://www.w3.org/2000/svg';
+  var h = JJ.h = function (tag, at) {
+    var p = tag.split('.'), e = document.createElement(p[0] || 'div'), i = 1;
+    if (p.length > 1) e.className = p.slice(1).join(' ');
+    if (at && at.constructor === Object) { i = 2; for (var k in at) if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), at[k]); else if (at[k] != null) e.setAttribute(k, at[k]); }
+    for (; i < arguments.length; i++) [].concat(arguments[i]).forEach(function (c) { if (c != null && c !== '') e.append(c); });
+    return e;
+  };
+  var icon = JJ.icon = function (d) {
+    var s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', d); s.append(p); return s;
+  };
+  JJ.goBtn = function (text, at, cls, d) {
+    return h((at.href ? 'a' : 'button') + '.go' + (cls || ''), Object.assign(at.href ? {} : { type: 'button' }, at), h('span.w', text), h('span.o', icon(d || JJ.ARROW)));
+  };
+  JJ.logo = function (name, px) {
+    var i = JJ.img && JJ.img[name]; if (!i) return null;
+    var e = h('span.logo', { 'aria-hidden': 'true' });
+    e.style.setProperty('--src', 'url("' + i.src + '")'); e.style.setProperty('--ar', i.ar); if (px) e.style.setProperty('--lh', px + 'px');
+    return e;
+  };
+  /* The same optical weight for every mark: wide words lower, compact marks higher. */
+  var LH = { tvo: 34, neste: 17, siemens: 18, fortum: 25, winwind: 26, nokia: 17, posiva: 32, harvard: 32, imd: 26, uhelsinki: 34 };
+  JJ.logoFor = function (n) { return JJ.logo(n, LH[n]); };
+
+  JJ.profile = function (at, data, api) {
+    var s = data.site, cv = function () { api.go('cv'); };
+
+    /* First screen */
+    var img = h('img', { alt: s.hero.photoAlt, width: 1100, height: 1001 });
+    data.url(s.hero.photo).then(function (u) { img.src = u; });
+    at.hero.append(
+      h('div.h-top', h('h1', s.hero.title), h('p', s.hero.lines[0], h('br'), s.hero.lines[1])),
+      h('div.h-photo', h('div.h-pic', img), h('span.h-note', s.hero.note)),
+      h('p.h-intro', s.hero.intro),
+      h('div.notch', JJ.goBtn('The CV', { onclick: cv }))
+    );
+
+    /* The job */
+    var role = h('section.role', { 'aria-labelledby': 't-role' },
+      h('div.role-who', JJ.logo('tvo', 58), h('h2', { id: 't-role' }, s.role.title), h('p', s.role.company)),
+      h('div.role-txt', h('p.lead', s.role.body[0]), h('p', s.role.body[1])));
+
+    /* The years abroad */
+    var abroad = h('section.abroad');
+    if (JJ.map) JJ.map(abroad, s.abroad);
+
+    /* Three lights */
+    var cards = h('ul.cards', { tabindex: '0', 'aria-label': s.priorities.title });
+    s.priorities.items.forEach(function (it) {
+      var c = h('canvas', { 'aria-hidden': 'true' });
+      cards.append(h('li.card.' + it.light, c, h('div.card-t', h('h3', it.title), h('p', it.body))));
+    });
+    var pri = h('section.pri', h('h2', s.priorities.title), cards);
+
+    /* Jobs before */
+    var track = h('section.track', h('h2', s.track.title), h('ol', s.track.rows.map(function (r) {
+      return h('li', h('span.when', r[0]), h('div', h('h3', r[1]), h('p', r[2])), h('span.marks', r[3].map(JJ.logoFor)));
+    })));
+
+    /* The rest of life */
+    var out = h('section.out', h('h2', s.outside.title), h('div.out-g', s.outside.items.map(function (it) {
+      return h('article', h('h3', it.title), h('p', it.body), it.tags ? h('p.tags', it.tags.join(', ')) : null);
+    })));
+
+    /* Night */
+    var c = s.contact, sheet = message(s), night = h('canvas', { 'aria-hidden': 'true' });
+    var touch = h('section.touch', night,
+      h('div.touch-in',
+        h('h2', c.title),
+        h('div.touch-mid', h('a.mail', { href: 'mailto:' + c.email }, c.email), h('p', c.reply)),
+        h('div.touch-do', JJ.goBtn(c.cv, { onclick: cv }, '.lite'), h('button.link', { type: 'button', onclick: function () { sheet.showModal(); } }, c.message)),
+        h('div.touch-end', h('a.link', { href: c.linkedin[1], target: '_blank', rel: 'noopener noreferrer' }, 'LinkedIn'), h('span', c.location),
+          h('span.credit', s.credit[0], h('a.link', { href: s.credit[2], target: '_blank', rel: 'noopener noreferrer' }, s.credit[1]), s.credit[3]))),
+      sheet);
+
+    at.rest.append(role, abroad, pri, track, out, touch);
+
+    /* Pictures of light are drawn when they come near; the night sea runs only while it is seen. */
+    if (JJ.sea) {
+      var draw = function () { cards.querySelectorAll('canvas').forEach(function (e, i) { try { JJ.sea.light(e, s.priorities.items[i].light); } catch (x) {} }); };
+      near(cards, draw, '900px');
+      var w = innerWidth; addEventListener('resize', function () { if (innerWidth !== w) { w = innerWidth; clearTimeout(draw.t); draw.t = setTimeout(draw, 250); } });
+      var n = null;
+      new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting && !n) try { n = JJ.sea.mount(night); n.set(nightState(), 0); addEventListener('resize', function () { n.resize(); n.set(nightState(), 0); }); } catch (x) { return; }
+        if (n) n.pause(!e[0].isIntersecting);
+      }, { rootMargin: '120px' }).observe(touch);
+    }
+  };
+  function nightState() { return { horizon: innerWidth < 760 ? .5 : .56, sun: -.1, sunX: innerWidth < 760 ? .72 : .74, mist: .1, night: 1 }; }
+  function near(el, fn, m) {
+    var o = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { o.disconnect(); fn(); } }, { rootMargin: m }); o.observe(el);
+  }
+
+  /* The message sheet */
+  function message(s) {
+    var c = s.contact, say = h('p.say', { role: 'status' }), why = h('div.why', { role: 'radiogroup', 'aria-label': 'Topic' }, c.reasons.map(function (r, i) {
+      var o = h('input', { type: 'radio', name: 'why', value: r }); if (!i) o.checked = true;
+      return h('label', o, h('span', r));
+    }));
+    var f = h('form', { novalidate: '' }, why,
+      field('Your name', h('input', { name: 'name', autocomplete: 'name', required: '' })),
+      field('Email', h('input', { name: 'email', type: 'email', autocomplete: 'email', required: '' })),
+      field('Message', h('textarea', { name: 'message', rows: 4, required: '' })),
+      h('div.sheet-do', JJ.goBtn('Send', { type: 'submit' }), say));
+    var d = h('dialog.sheet', { 'aria-label': c.message }, h('div.sheet-in', h('div.sheet-top', h('h3', c.message), h('button.x', { type: 'button', 'aria-label': 'Close', onclick: function () { d.close(); } }, JJ.icon('M6 6l12 12M18 6L6 18'))), f));
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = f.querySelector('input:invalid,textarea:invalid'); if (bad) { bad.focus(); say.textContent = bad.type === 'email' && bad.value ? 'Check the email address.' : 'Fill in every field.'; return; }
+      var b = f.querySelector('.go'); b.disabled = true; say.textContent = 'Sending';
+      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: s.mailKey, subject: '[juuri.me] ' + f.why.value, from_name: 'juuri.me contact form', name: f.elements.name.value, email: f.email.value, message: f.message.value }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw 0; }); })
+        .then(function () { say.textContent = 'Message sent.'; f.reset(); }, function () { say.textContent = 'Could not send. Email ' + c.email + ' directly.'; })
+        .then(function () { b.disabled = false; });
+    });
+    return d;
+  }
+  function field(name, input) { return h('label.field', h('span', name), input); }
+})();
