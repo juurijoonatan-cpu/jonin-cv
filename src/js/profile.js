@@ -34,7 +34,7 @@
     var s = data.site, cv = function () { api.go('cv'); };
 
     /* First screen */
-    var img = h('img', { alt: s.hero.photoAlt, width: 1100, height: 1001 });
+    var img = h('img', { alt: s.hero.photoAlt, width: 1100, height: 1001, draggable: 'false' });
     data.url(s.hero.photo).then(function (u) { img.src = u; });
     at.hero.append(
       h('div.h-top', h('h1', s.hero.title), h('p', s.hero.lines[0], h('br'), s.hero.lines[1])),
@@ -45,7 +45,7 @@
 
     /* The job */
     var role = h('section.role', { 'aria-labelledby': 't-role' },
-      h('div.role-who', JJ.logo('tvo', 58), h('h2', { id: 't-role' }, s.role.title), h('p', s.role.company)),
+      h('div.role-who', h('h2', { id: 't-role' }, s.role.title), h('p', s.role.company)),
       h('div.role-txt', h('p.lead', s.role.body[0]), h('p', s.role.body[1])));
 
     /* The years abroad */
@@ -66,7 +66,9 @@
     })));
 
     /* The rest of life */
-    var out = h('section.out', h('h2', s.outside.title), h('div.out-g', s.outside.items.map(function (it) {
+    var pic = null;
+    if (s.outside.photo) { pic = h('img', { alt: s.outside.photoAlt || '', loading: 'lazy' }); data.url(s.outside.photo).then(function (u) { pic.src = u; }); }
+    var out = h('section.out', pic && h('figure.out-pic', pic), h('h2', s.outside.title), h('div.out-g', s.outside.items.map(function (it) {
       return h('article', h('h3', it.title), h('p', it.body), it.tags ? h('p.tags', it.tags.join(', ')) : null);
     })));
 
@@ -76,9 +78,9 @@
       h('div.touch-in',
         h('h2', c.title),
         h('div.touch-mid', h('a.mail', { href: 'mailto:' + c.email }, c.email), h('p', c.reply)),
-        h('div.touch-do', JJ.goBtn(c.cv, { onclick: cv }, '.lite'), h('button.link', { type: 'button', onclick: function () { sheet.showModal(); } }, c.message)),
+        h('div.touch-do', JJ.goBtn(c.message, { onclick: function () { sheet.showModal(); } }, '.lite'), h('button.link', { type: 'button', onclick: cv }, c.cv)),
         h('div.touch-end', h('a.link', { href: c.linkedin[1], target: '_blank', rel: 'noopener noreferrer' }, 'LinkedIn'), h('span', c.location),
-          h('span.credit', s.credit[0], h('a.link', { href: s.credit[2], target: '_blank', rel: 'noopener noreferrer' }, s.credit[1]), s.credit[3]))),
+          h('span.credit', s.credit))),
       sheet);
 
     at.rest.append(role, abroad, pri, track, out, touch);
@@ -88,9 +90,15 @@
       var draw = function () { cards.querySelectorAll('canvas').forEach(function (e, i) { try { JJ.sea.light(e, s.priorities.items[i].light); } catch (x) {} }); };
       near(cards, draw, '900px');
       var w = innerWidth; addEventListener('resize', function () { if (innerWidth !== w) { w = innerWidth; clearTimeout(draw.t); draw.t = setTimeout(draw, 250); } });
-      var n = null;
+      /* The page opened with a sunrise. It ends with a sunset, at the pace of the reader's own hand. */
+      var n = null, calm = matchMedia('(prefers-reduced-motion:reduce)');
+      var setting = function () {
+        var r = touch.getBoundingClientRect(); if (!n || !r.height || r.top > innerHeight) return;
+        var p = calm.matches ? 1 : Math.min(1, Math.max(0, ((innerHeight - r.top) / Math.min(r.height, innerHeight) - .35) / .65)), t = nightState();
+        t.sun = .13 - .23 * p; t.night = .62 + .38 * p; t.warm = 1 - p; n.set(t, 0);
+      };
       new IntersectionObserver(function (e) {
-        if (e[0].isIntersecting && !n) try { n = JJ.sea.mount(night); n.set(nightState(), 0); addEventListener('resize', function () { n.resize(); n.set(nightState(), 0); }); } catch (x) { return; }
+        if (e[0].isIntersecting && !n) try { n = JJ.sea.mount(night); setting(); addEventListener('resize', function () { n.resize(); setting(); }); addEventListener('scroll', setting, { passive: true }); } catch (x) { return; }
         if (n) n.pause(!e[0].isIntersecting);
       }, { rootMargin: '120px' }).observe(touch);
     }

@@ -197,7 +197,7 @@
         }
         for (var i = 0; i < parts.length && t >= parts[i].t; i++){
           pos = parts[i].a + (parts[i].b - parts[i].a) * smooth((t - parts[i].t) / parts[i].d);
-          if (now !== i + 1) mark(i + 1);
+          if (now !== i + 1 && t >= parts[i].t + parts[i].d * .8) mark(i + 1);   // a year is said when the sun gets there
         }
         seen = Math.max(seen, pos);
         return t < parts[last - 1].t + parts[last - 1].d;
@@ -421,7 +421,7 @@
       eye = new IntersectionObserver(function(es){
         var e = es[es.length - 1];
         near = e.isIntersecting;
-        if (near && (e.intersectionRatio >= .55 || e.intersectionRect.height > window.innerHeight * .55)) begin();
+        if (near && (e.intersectionRatio >= (view && view.w >= 700 ? .55 : .9) || e.intersectionRect.height > window.innerHeight * (view && view.w >= 700 ? .55 : .8))) begin();
         if (near && begun) wake();
       }, {threshold: [0, .2, .4, .55, .7, .9]});
       eye.observe(stage);

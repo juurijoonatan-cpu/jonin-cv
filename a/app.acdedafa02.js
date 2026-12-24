@@ -1,4 +1,4 @@
-(function(){var JJ=window.JJ=window.JJ||{},i=JJ.img={"fortum":{"src":"a/fortum.c50c886669.webp","ar":4.2417},"harvard":{"src":"a/harvard.845f7a089d.webp","ar":3.425},"imd":{"src":"a/imd.30f55353b7.webp","ar":2.725},"neste":{"src":"a/neste.73a2a894f4.webp","ar":5.9417},"nokia":{"src":"a/nokia.bebfc601d3.webp","ar":5.925},"posiva":{"src":"a/posiva.554dd60580.webp","ar":2.3333},"siemens":{"src":"a/siemens.51fdd75ee8.webp","ar":6.25},"tvo":{"src":"a/tvo.88ef1ab388.webp","ar":2.0167},"uhelsinki":{"src":"a/uhelsinki.38b4ded347.webp","ar":3.275},"winwind":{"src":"a/winwind.145e857b4a.webp","ar":3.0667}};for(var k in i)i[k].src=new URL(i[k].src,document.baseURI).href})();
+(function(){var JJ=window.JJ=window.JJ||{},i=JJ.img={"fortum":{"src":"a/fortum.c50c886669.webp","ar":4.2417},"harvard":{"src":"a/harvard.845f7a089d.webp","ar":3.425},"imd":{"src":"a/imd.30f55353b7.webp","ar":2.725},"neste":{"src":"a/neste.73a2a894f4.webp","ar":5.9417},"nokia":{"src":"a/nokia.bebfc601d3.webp","ar":5.925},"posiva":{"src":"a/posiva.554dd60580.webp","ar":2.3333},"siemens":{"src":"a/siemens.51fdd75ee8.webp","ar":6.25},"tvo":{"src":"a/tvo.88ef1ab388.webp","ar":2.0167},"uhelsinki":{"src":"a/uhelsinki.6ef7ef45ca.webp","ar":1.0417},"winwind":{"src":"a/winwind.145e857b4a.webp","ar":3.0667}};for(var k in i)i[k].src=new URL(i[k].src,document.baseURI).href})();
 /* sea.js: the open sea behind the lock, the hero and the contact section, and the three still lights.
 
    JJ.sea.mount(canvas)        -> { set(state, ms), get(), resize(), pause(on), destroy() }
@@ -92,7 +92,7 @@
   /* the three cards: same water, same single sun, an edge of it, all of it, half of it */
   var LIGHTS = {
     dawn: {
-      state: { horizon: 0.5, sun: -0.058, sunX: 0.64, mist: 0, night: 0 }, t: 25,
+      state: { horizon: 0.44, sun: -0.058, sunX: 0.64, mist: 0, night: 0 }, t: 25,
       look: look({
         high: '#081620', mid: '#113141', low: '#3d6a7b', far: '#2f5767', near: '#10303f', deep: '#081c27',
         fog: '#3d6a7b', sun: '#ff9147', rim: '#ff7a1f', glow: '#ff8a45',
@@ -101,7 +101,7 @@
       })
     },
     noon: {
-      state: { horizon: 0.66, sun: 0.78, sunX: 0.5, mist: 1, night: 0 }, t: 30,
+      state: { horizon: 0.44, sun: 0.4, sunX: 0.5, mist: 0.6, night: 0 }, t: 30,
       look: look({
         high: '#a9bbc3', mid: '#c3d0d5', low: '#e6ebec', far: '#ced9dd', near: '#9fb1b9', deep: '#7d929b',
         fog: '#e4eaeb', sun: '#fffdf8', rim: '#ffdcbc', glow: '#fff4ea',
@@ -110,7 +110,7 @@
       })
     },
     dusk: {
-      state: { horizon: 0.58, sun: 0.03, sunX: 0.4, mist: 0, night: 0 }, t: 40,
+      state: { horizon: 0.44, sun: 0.03, sunX: 0.4, mist: 0, night: 0 }, t: 40,
       look: look({
         high: '#0a151c', mid: '#8c2a17', low: '#f79a5c', far: '#85351f', near: '#1b2124', deep: '#0a151b',
         fog: '#e89a63', sun: '#fff3df', rim: '#ffc78c', glow: '#ff8d4a',
@@ -1192,7 +1192,7 @@
         }
         for (var i = 0; i < parts.length && t >= parts[i].t; i++){
           pos = parts[i].a + (parts[i].b - parts[i].a) * smooth((t - parts[i].t) / parts[i].d);
-          if (now !== i + 1) mark(i + 1);
+          if (now !== i + 1 && t >= parts[i].t + parts[i].d * .8) mark(i + 1);   // a year is said when the sun gets there
         }
         seen = Math.max(seen, pos);
         return t < parts[last - 1].t + parts[last - 1].d;
@@ -1416,7 +1416,7 @@
       eye = new IntersectionObserver(function(es){
         var e = es[es.length - 1];
         near = e.isIntersecting;
-        if (near && (e.intersectionRatio >= .55 || e.intersectionRect.height > window.innerHeight * .55)) begin();
+        if (near && (e.intersectionRatio >= (view && view.w >= 700 ? .55 : .9) || e.intersectionRect.height > window.innerHeight * (view && view.w >= 700 ? .55 : .8))) begin();
         if (near && begun) wake();
       }, {threshold: [0, .2, .4, .55, .7, .9]});
       eye.observe(stage);
@@ -1472,7 +1472,7 @@
     var s = data.site, cv = function () { api.go('cv'); };
 
     /* First screen */
-    var img = h('img', { alt: s.hero.photoAlt, width: 1100, height: 1001 });
+    var img = h('img', { alt: s.hero.photoAlt, width: 1100, height: 1001, draggable: 'false' });
     data.url(s.hero.photo).then(function (u) { img.src = u; });
     at.hero.append(
       h('div.h-top', h('h1', s.hero.title), h('p', s.hero.lines[0], h('br'), s.hero.lines[1])),
@@ -1483,7 +1483,7 @@
 
     /* The job */
     var role = h('section.role', { 'aria-labelledby': 't-role' },
-      h('div.role-who', JJ.logo('tvo', 58), h('h2', { id: 't-role' }, s.role.title), h('p', s.role.company)),
+      h('div.role-who', h('h2', { id: 't-role' }, s.role.title), h('p', s.role.company)),
       h('div.role-txt', h('p.lead', s.role.body[0]), h('p', s.role.body[1])));
 
     /* The years abroad */
@@ -1504,7 +1504,9 @@
     })));
 
     /* The rest of life */
-    var out = h('section.out', h('h2', s.outside.title), h('div.out-g', s.outside.items.map(function (it) {
+    var pic = null;
+    if (s.outside.photo) { pic = h('img', { alt: s.outside.photoAlt || '', loading: 'lazy' }); data.url(s.outside.photo).then(function (u) { pic.src = u; }); }
+    var out = h('section.out', pic && h('figure.out-pic', pic), h('h2', s.outside.title), h('div.out-g', s.outside.items.map(function (it) {
       return h('article', h('h3', it.title), h('p', it.body), it.tags ? h('p.tags', it.tags.join(', ')) : null);
     })));
 
@@ -1514,9 +1516,9 @@
       h('div.touch-in',
         h('h2', c.title),
         h('div.touch-mid', h('a.mail', { href: 'mailto:' + c.email }, c.email), h('p', c.reply)),
-        h('div.touch-do', JJ.goBtn(c.cv, { onclick: cv }, '.lite'), h('button.link', { type: 'button', onclick: function () { sheet.showModal(); } }, c.message)),
+        h('div.touch-do', JJ.goBtn(c.message, { onclick: function () { sheet.showModal(); } }, '.lite'), h('button.link', { type: 'button', onclick: cv }, c.cv)),
         h('div.touch-end', h('a.link', { href: c.linkedin[1], target: '_blank', rel: 'noopener noreferrer' }, 'LinkedIn'), h('span', c.location),
-          h('span.credit', s.credit[0], h('a.link', { href: s.credit[2], target: '_blank', rel: 'noopener noreferrer' }, s.credit[1]), s.credit[3]))),
+          h('span.credit', s.credit))),
       sheet);
 
     at.rest.append(role, abroad, pri, track, out, touch);
@@ -1526,9 +1528,15 @@
       var draw = function () { cards.querySelectorAll('canvas').forEach(function (e, i) { try { JJ.sea.light(e, s.priorities.items[i].light); } catch (x) {} }); };
       near(cards, draw, '900px');
       var w = innerWidth; addEventListener('resize', function () { if (innerWidth !== w) { w = innerWidth; clearTimeout(draw.t); draw.t = setTimeout(draw, 250); } });
-      var n = null;
+      /* The page opened with a sunrise. It ends with a sunset, at the pace of the reader's own hand. */
+      var n = null, calm = matchMedia('(prefers-reduced-motion:reduce)');
+      var setting = function () {
+        var r = touch.getBoundingClientRect(); if (!n || !r.height || r.top > innerHeight) return;
+        var p = calm.matches ? 1 : Math.min(1, Math.max(0, ((innerHeight - r.top) / Math.min(r.height, innerHeight) - .35) / .65)), t = nightState();
+        t.sun = .13 - .23 * p; t.night = .62 + .38 * p; t.warm = 1 - p; n.set(t, 0);
+      };
       new IntersectionObserver(function (e) {
-        if (e[0].isIntersecting && !n) try { n = JJ.sea.mount(night); n.set(nightState(), 0); addEventListener('resize', function () { n.resize(); n.set(nightState(), 0); }); } catch (x) { return; }
+        if (e[0].isIntersecting && !n) try { n = JJ.sea.mount(night); setting(); addEventListener('resize', function () { n.resize(); setting(); }); addEventListener('scroll', setting, { passive: true }); } catch (x) { return; }
         if (n) n.pause(!e[0].isIntersecting);
       }, { rootMargin: '120px' }).observe(touch);
     }
@@ -1593,7 +1601,7 @@
 
   JJ.day = function (o) {
     var hero = o.hero, sea = o.sea, still = matchMedia('(prefers-reduced-motion:reduce)');
-    var day, off = 0, goal = 0, raf = 0, back = 0, sweep = null, paused = false, dark = null, shown = '', high = .5;
+    var day, off = 0, goal = 0, raf = 0, back = 0, sweep = null, paused = false, dark = null, shown = '', high = .5, L0 = .1, L1 = .9;
 
     var clock = JJ.h('div.clock', { role: 'slider', tabindex: '0', 'aria-label': 'Time of day in Suvisaaristo', 'aria-valuemin': 0, 'aria-valuemax': 1439 });
     var place = JJ.h('span', 'Suvisaaristo'), digits = JJ.h('span.t');
@@ -1606,12 +1614,13 @@
       /* After sunset it passes under the horizon from right to left, so the night keeps a glow and the morning begins where the glow ends. */
       var n = q > 1 ? (ms - day.down) / (24 * H - long) : 1 + (ms - day.up) / (24 * H - long); n = clamp(n % 1, 0, 1);
       var sunny = q > 0 && q < 1, rise = sunny ? tall * Math.pow(Math.sin(Math.PI * q), .8) : -.035 - .075 * Math.min(1, Math.sin(Math.PI * n) * 3);
-      return { horizon: o.horizon(), sun: rise, sunX: sunny ? .1 + .8 * q : .9 - .8 * step(0, 1, n), mist: .1 * (1 - step(-2, -8, a)), night: step(-1.5, -8.5, a), warm: step(11, .5, a) * step(-9, -2.5, a) };
+      return { horizon: o.horizon(), sun: rise, sunX: sunny ? L0 + (L1 - L0) * q : L1 - (L1 - L0) * step(0, 1, n), mist: .1 * (1 - step(-2, -8, a)), night: step(-1.5, -8.5, a), warm: step(11, .5, a) * step(-9, -2.5, a) };
     }
     function draw() {
       var ms = Date.now() + off, s = state(ms), txt = fmt.format(ms);
       if (sea) sea.set(s, 0);
       var d = s.night > .33; if (d !== dark) { dark = d; hero.dataset.dark = d; }
+      hero.style.setProperty('--night', s.night.toFixed(2));
       if (txt !== shown) { shown = txt; digits.textContent = txt; clock.setAttribute('aria-valuetext', txt); clock.setAttribute('aria-valuenow', +txt.slice(0, 2) * 60 + +txt.slice(3)); }
     }
     function frame(now) {
@@ -1636,7 +1645,7 @@
       if (!from || e.pointerId !== from.id) return;
       var dx = e.clientX - from.x;
       if (!from.on) { if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(e.clientY - from.y)) return; from.on = true; hero.classList.add('pull'); try { hero.setPointerCapture(e.pointerId); } catch (x) {} }
-      to(from.off + dx / hero.clientWidth * (day.down - day.up) / .8);
+      to(from.off + dx / hero.clientWidth * (day.down - day.up) / (L1 - L0));
     });
     function drop(e) { if (!from || e.pointerId !== from.id) return; if (from.on) { hero.classList.remove('pull'); later(); } from = null; }
     addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
@@ -1650,6 +1659,7 @@
     function measure() {
       day = dayOf(Date.now());
       var h = hero.getBoundingClientRect(), t = hero.querySelector('.h-top').getBoundingClientRect(), p = hero.querySelector('.h-photo').getBoundingClientRect();
+      var wide = innerWidth >= 760; L0 = wide ? .08 : .1; L1 = wide ? (p.left - h.left) / h.width - .05 : .88;   /* beside the photo, never only behind it */
       var line = o.horizon() * h.height, y = innerWidth < 760 ? (t.bottom + p.top) / 2 - h.top : t.bottom - h.top + 30;
       high = clamp((line - y) / h.height * 2, .15, .9);
     }

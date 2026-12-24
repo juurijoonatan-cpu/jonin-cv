@@ -26,7 +26,7 @@
 
   JJ.day = function (o) {
     var hero = o.hero, sea = o.sea, still = matchMedia('(prefers-reduced-motion:reduce)');
-    var day, off = 0, goal = 0, raf = 0, back = 0, sweep = null, paused = false, dark = null, shown = '', high = .5;
+    var day, off = 0, goal = 0, raf = 0, back = 0, sweep = null, paused = false, dark = null, shown = '', high = .5, L0 = .1, L1 = .9;
 
     var clock = JJ.h('div.clock', { role: 'slider', tabindex: '0', 'aria-label': 'Time of day in Suvisaaristo', 'aria-valuemin': 0, 'aria-valuemax': 1439 });
     var place = JJ.h('span', 'Suvisaaristo'), digits = JJ.h('span.t');
@@ -39,12 +39,13 @@
       /* After sunset it passes under the horizon from right to left, so the night keeps a glow and the morning begins where the glow ends. */
       var n = q > 1 ? (ms - day.down) / (24 * H - long) : 1 + (ms - day.up) / (24 * H - long); n = clamp(n % 1, 0, 1);
       var sunny = q > 0 && q < 1, rise = sunny ? tall * Math.pow(Math.sin(Math.PI * q), .8) : -.035 - .075 * Math.min(1, Math.sin(Math.PI * n) * 3);
-      return { horizon: o.horizon(), sun: rise, sunX: sunny ? .1 + .8 * q : .9 - .8 * step(0, 1, n), mist: .1 * (1 - step(-2, -8, a)), night: step(-1.5, -8.5, a), warm: step(11, .5, a) * step(-9, -2.5, a) };
+      return { horizon: o.horizon(), sun: rise, sunX: sunny ? L0 + (L1 - L0) * q : L1 - (L1 - L0) * step(0, 1, n), mist: .1 * (1 - step(-2, -8, a)), night: step(-1.5, -8.5, a), warm: step(11, .5, a) * step(-9, -2.5, a) };
     }
     function draw() {
       var ms = Date.now() + off, s = state(ms), txt = fmt.format(ms);
       if (sea) sea.set(s, 0);
       var d = s.night > .33; if (d !== dark) { dark = d; hero.dataset.dark = d; }
+      hero.style.setProperty('--night', s.night.toFixed(2));
       if (txt !== shown) { shown = txt; digits.textContent = txt; clock.setAttribute('aria-valuetext', txt); clock.setAttribute('aria-valuenow', +txt.slice(0, 2) * 60 + +txt.slice(3)); }
     }
     function frame(now) {
@@ -69,7 +70,7 @@
       if (!from || e.pointerId !== from.id) return;
       var dx = e.clientX - from.x;
       if (!from.on) { if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(e.clientY - from.y)) return; from.on = true; hero.classList.add('pull'); try { hero.setPointerCapture(e.pointerId); } catch (x) {} }
-      to(from.off + dx / hero.clientWidth * (day.down - day.up) / .8);
+      to(from.off + dx / hero.clientWidth * (day.down - day.up) / (L1 - L0));
     });
     function drop(e) { if (!from || e.pointerId !== from.id) return; if (from.on) { hero.classList.remove('pull'); later(); } from = null; }
     addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
@@ -83,6 +84,7 @@
     function measure() {
       day = dayOf(Date.now());
       var h = hero.getBoundingClientRect(), t = hero.querySelector('.h-top').getBoundingClientRect(), p = hero.querySelector('.h-photo').getBoundingClientRect();
+      var wide = innerWidth >= 760; L0 = wide ? .08 : .1; L1 = wide ? (p.left - h.left) / h.width - .05 : .88;   /* beside the photo, never only behind it */
       var line = o.horizon() * h.height, y = innerWidth < 760 ? (t.bottom + p.top) / 2 - h.top : t.bottom - h.top + 30;
       high = clamp((line - y) / h.height * 2, .15, .9);
     }

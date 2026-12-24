@@ -91,7 +91,7 @@
   /* the three cards: same water, same single sun, an edge of it, all of it, half of it */
   var LIGHTS = {
     dawn: {
-      state: { horizon: 0.5, sun: -0.058, sunX: 0.64, mist: 0, night: 0 }, t: 25,
+      state: { horizon: 0.44, sun: -0.058, sunX: 0.64, mist: 0, night: 0 }, t: 25,
       look: look({
         high: '#081620', mid: '#113141', low: '#3d6a7b', far: '#2f5767', near: '#10303f', deep: '#081c27',
         fog: '#3d6a7b', sun: '#ff9147', rim: '#ff7a1f', glow: '#ff8a45',
@@ -100,7 +100,7 @@
       })
     },
     noon: {
-      state: { horizon: 0.66, sun: 0.78, sunX: 0.5, mist: 1, night: 0 }, t: 30,
+      state: { horizon: 0.44, sun: 0.4, sunX: 0.5, mist: 0.6, night: 0 }, t: 30,
       look: look({
         high: '#a9bbc3', mid: '#c3d0d5', low: '#e6ebec', far: '#ced9dd', near: '#9fb1b9', deep: '#7d929b',
         fog: '#e4eaeb', sun: '#fffdf8', rim: '#ffdcbc', glow: '#fff4ea',
@@ -109,7 +109,7 @@
       })
     },
     dusk: {
-      state: { horizon: 0.58, sun: 0.03, sunX: 0.4, mist: 0, night: 0 }, t: 40,
+      state: { horizon: 0.44, sun: 0.03, sunX: 0.4, mist: 0, night: 0 }, t: 40,
       look: look({
         high: '#0a151c', mid: '#8c2a17', low: '#f79a5c', far: '#85351f', near: '#1b2124', deep: '#0a151b',
         fog: '#e89a63', sun: '#fff3df', rim: '#ffc78c', glow: '#ff8d4a',
